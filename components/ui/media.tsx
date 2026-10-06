@@ -28,7 +28,8 @@ export function Media({ image, aspect, sizes, className, imageClassName, priorit
         alt={decorative ? "" : image.alt}
         fill
         sizes={sizes}
-        priority={priority}
+        preload={priority}
+        fetchPriority={priority ? "high" : undefined}
         quality={75}
         className={cn("object-cover", imageClassName)}
         style={image.position ? { objectPosition: image.position } : undefined}

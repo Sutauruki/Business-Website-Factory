@@ -348,8 +348,9 @@ export function Showcase() {
           <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-flow-dense lg:grid-cols-3 lg:[&>li:nth-child(1)]:col-span-2 lg:[&>li:nth-child(7)]:col-span-2">
             {demoList.map((demo) => (
               <li key={demo.slug} className="group flex flex-col overflow-hidden rounded-[1.4rem] border border-line bg-bg transition-shadow hover:shadow-[0_24px_50px_-30px_rgba(0,0,0,0.35)]">
-                <Link href={`/demo/${demo.slug}/${demo.recommendedTemplate}`} className="block">
-                  <div className="relative aspect-[16/10] overflow-hidden bg-surface">
+                <Link href={`/demo/${demo.slug}/${demo.recommendedTemplate}`} className="flex flex-1 flex-col">
+                  {/* Grows to fill rows stretched by the wide cards instead of leaving a gap. */}
+                  <div className="relative aspect-[16/10] flex-1 overflow-hidden bg-surface">
                     <Image
                       src={demo.content.hero.image.src}
                       alt=""
@@ -364,7 +365,7 @@ export function Showcase() {
                     <p className="mt-1 text-sm text-muted">{demo.business.tagline}</p>
                   </div>
                 </Link>
-                <div className="mt-auto px-6 pt-5 pb-6">
+                <div className="px-6 pt-5 pb-6">
                   <ul className="flex flex-wrap gap-1.5" aria-label={`${demo.business.name} in each template`}>
                     {templateList.map((template) => (
                       <li key={template.id}>

@@ -25,3 +25,7 @@ pnpm-debug.log*
 .netlify
 coverage/
 qa/
+
+# python
+__pycache__/
+*.pyc

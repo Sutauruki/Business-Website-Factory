@@ -298,7 +298,29 @@ python3 scripts/generate-demo-images.py            # all categories
 python3 scripts/generate-demo-images.py salon      # one category
 ```
 
-For photographic demo images you may generate your own with an AI image tool whose terms grant you commercial rights, saving them with the same file names (`hero.jpg`, `hero-2.jpg`, `about.jpg`, `01.jpg`–`06.jpg`) in `public/demo/<category>/`. Example prompts:
+### Photographic demo images (fal.ai)
+
+`scripts/generate-demo-photos.py` generates a realistic photo for every demo image slot with [fal.ai](https://fal.ai) and crops it to the exact size the templates expect. The prompts live in `scripts/demo-photo-prompts.json`, one per slot, each matching what that image illustrates in `data/demos/<category>.ts` (a dish, a garment, a listing…).
+
+```bash
+pip install pillow
+echo "FAL_KEY=your-key" >> .env.local       # never commit this file
+pnpm demo:photos --dry-run                  # see what would be generated
+pnpm demo:photos                            # every slot not generated yet
+pnpm demo:photos restaurant                 # one category
+pnpm demo:photos salon/hero --force         # redo one image
+```
+
+Finished images are recorded with their model, seed and prompt in `scripts/demo-photos.lock.json`, so re-running only fills the gaps. The default model is FLUX1.1 [pro] ultra; pass `--model <fal endpoint>` to use another. Check that the model's licence allows commercial use before shipping its images.
+
+After regenerating images, refresh the template previews on the showcase page:
+
+```bash
+pnpm build && pnpm start                    # in one terminal
+node scripts/capture-showcase.mjs           # in another (needs Playwright)
+```
+
+To use another AI image tool instead, save its images with the same file names (`hero.jpg`, `hero-2.jpg`, `about.jpg`, `01.jpg`–`06.jpg`) in `public/demo/<category>/`. Example prompts:
 
 | Category    | Prompt idea                                                                                              |
 | ----------- | -------------------------------------------------------------------------------------------------------- |

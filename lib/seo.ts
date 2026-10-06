@@ -47,6 +47,6 @@ export function buildMetadata(site: ResolvedSite, page: PageMeta = {}): Metadata
       ...(seo.twitterHandle ? { site: `@${seo.twitterHandle}`, creator: `@${seo.twitterHandle}` } : {}),
     },
     robots: index ? { index: true, follow: true } : { index: false, follow: true },
-    icons: seo.favicon ? { icon: seo.favicon } : undefined,
+    icons: { icon: seo.favicon || "/favicon.svg", apple: "/apple-icon" },
   };
 }
