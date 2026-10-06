@@ -10,7 +10,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
+    "demo:photos": "python3 scripts/generate-demo-photos.py",
     "check": "pnpm typecheck && pnpm lint && pnpm build"
   },
   "dependencies": {

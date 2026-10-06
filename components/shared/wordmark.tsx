@@ -37,7 +37,7 @@ export function Wordmark({ site, onDark, className, asText }: WordmarkProps) {
       width={logo.width}
       height={logo.height}
       className="h-9 w-auto sm:h-10"
-      priority
+      preload
     />
   ) : (
     <span className={cn("block leading-[1.05] text-balance", wordmarkStyles[site.template.id])}>{business.name}</span>

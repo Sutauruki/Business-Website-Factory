@@ -5,7 +5,7 @@ import "@/styles/globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteSettings.url),
-  icons: { icon: siteConfig.seo.favicon || "/favicon.svg" },
+  icons: { icon: siteConfig.seo.favicon || "/favicon.svg", apple: "/apple-icon" },
 };
 
 export const viewport: Viewport = {

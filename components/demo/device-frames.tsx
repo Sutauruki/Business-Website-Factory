@@ -28,7 +28,7 @@ export function BrowserFrame({ src, alt, className, priority, sizes = "(min-widt
           <span className="mx-auto hidden max-w-[60%] truncate rounded-md bg-white/5 px-3 py-0.5 text-[0.68rem] text-white/50 sm:block">{url}</span>
         ) : null}
       </div>
-      <Image src={src} alt={alt} width={1280} height={800} sizes={sizes} priority={priority} className="block h-auto w-full" />
+      <Image src={src} alt={alt} width={1280} height={800} sizes={sizes} preload={priority} className="block h-auto w-full" />
     </div>
   );
 }
@@ -43,7 +43,7 @@ export function PhoneFrame({ src, alt, className, priority, sizes = "(min-width:
       )}
     >
       <span aria-hidden="true" className="absolute top-1.5 left-1/2 z-10 h-4 w-[34%] -translate-x-1/2 rounded-full bg-[#16171a] sm:top-2 sm:h-5" />
-      <Image src={src} alt={alt} width={420} height={910} sizes={sizes} priority={priority} className="block h-auto w-full rounded-[1.6rem] sm:rounded-[1.9rem]" />
+      <Image src={src} alt={alt} width={420} height={910} sizes={sizes} preload={priority} className="block h-auto w-full rounded-[1.6rem] sm:rounded-[1.9rem]" />
     </div>
   );
 }
