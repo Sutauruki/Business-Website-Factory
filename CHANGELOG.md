@@ -6,7 +6,7 @@ All notable changes to Business Website Factory are documented here. This projec
 
 ### Added
 
-- `pnpm demo:photos`: generates photographic demo images with fal.ai from per-slot prompts (`scripts/demo-photo-prompts.json`), cropped to each template's exact sizes and recorded in a lock file so re-runs only fill gaps.
+- `pnpm demo:photos`: generates photographic demo images for free with pollinations.ai (Z-Image Turbo, Apache-2.0; fal.ai optional via `--provider fal`) from per-slot prompts (`scripts/demo-photo-prompts.json`), cropped to each template's exact sizes and recorded in a lock file so re-runs only fill gaps.
 - `scripts/capture-showcase.mjs`: regenerates the showcase's desktop and phone previews from the live demos.
 - Home-screen icon (`/apple-icon`), generated from the business name and brand colour, and a web app manifest.
 

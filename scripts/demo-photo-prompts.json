@@ -1,5 +1,5 @@
 {
-  "_note": "Prompts for the photographic demo images in public/demo/<category>/, used by scripts/generate-demo-photos.py (fal.ai). Output sizes: hero 1800x1200, about and hero-2 1000x1250, 01-06 1200x900. `_style` is appended to every prompt. Each prompt matches what the slot illustrates in data/demos/<category>.ts.",
+  "_note": "Prompts for the photographic demo images in public/demo/<category>/, used by scripts/generate-demo-photos.py. Output sizes: hero 1800x1200, about and hero-2 1000x1250, 01-06 1200x900. `_style` is appended to every prompt. Each prompt matches what the slot illustrates in data/demos/<category>.ts.",
   "_style": "Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks.",
   "salon": {
     "hero": "Calm modern hair salon interior with arched mirrors, sage green styling chairs, warm oak counters and potted plants, soft morning light, no people",

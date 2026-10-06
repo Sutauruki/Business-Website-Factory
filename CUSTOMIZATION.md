@@ -298,20 +298,20 @@ python3 scripts/generate-demo-images.py            # all categories
 python3 scripts/generate-demo-images.py salon      # one category
 ```
 
-### Photographic demo images (fal.ai)
+### Photographic demo images (free, pollinations.ai)
 
-`scripts/generate-demo-photos.py` generates a realistic photo for every demo image slot with [fal.ai](https://fal.ai) and crops it to the exact size the templates expect. The prompts live in `scripts/demo-photo-prompts.json`, one per slot, each matching what that image illustrates in `data/demos/<category>.ts` (a dish, a garment, a listing…).
+`scripts/generate-demo-photos.py` generates a realistic photo for every demo image slot with [pollinations.ai](https://pollinations.ai) and saves it at the exact size the templates expect. A free pollinations.ai account is enough: create a key at [enter.pollinations.ai/keys](https://enter.pollinations.ai/keys). The prompts live in `scripts/demo-photo-prompts.json`, one per slot, each matching what that image illustrates in `data/demos/<category>.ts` (a dish, a garment, a listing…).
 
 ```bash
 pip install pillow
-echo "FAL_KEY=your-key" >> .env.local       # never commit this file
+echo "POLLINATIONS_KEY=your-key" >> .env.local   # never commit this file
 pnpm demo:photos --dry-run                  # see what would be generated
 pnpm demo:photos                            # every slot not generated yet
 pnpm demo:photos restaurant                 # one category
 pnpm demo:photos salon/hero --force         # redo one image
 ```
 
-Finished images are recorded with their model, seed and prompt in `scripts/demo-photos.lock.json`, so re-running only fills the gaps. The default model is FLUX1.1 [pro] ultra; pass `--model <fal endpoint>` to use another. Check that the model's licence allows commercial use before shipping its images.
+Finished images are recorded with their provider, model, seed and prompt in `scripts/demo-photos.lock.json`, so re-running only fills the gaps. The default model is Z-Image Turbo (Apache-2.0, safe to ship commercially); `--model flux` uses FLUX.1 [schnell], also Apache-2.0. To use paid fal.ai instead, set `FAL_KEY` and pass `--provider fal` (default model FLUX1.1 [pro] ultra). Check that any other model's licence allows commercial use before shipping its images.
 
 After regenerating images, refresh the template previews on the showcase page:
 
