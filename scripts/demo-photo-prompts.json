@@ -1,0 +1,113 @@
+{
+  "_note": "Prompts used to generate the photographic demo images in public/demo/<category>/ with Canva's AI image generator. Aspect ratios: hero 3:2 (1800x1200), about and hero-2 4:5 (1000x1250), 01-06 4:3 (1200x900). Every prompt implicitly adds: realistic editorial photograph, natural light, no text, no logos, no watermarks.",
+  "salon": {
+    "hero": "Calm modern hair salon interior with arched mirrors, sage green styling chairs and potted plants, soft morning light",
+    "hero-2": "Amber glass hair care product bottles on a wooden shelf in a salon, shallow depth of field",
+    "about": "Arched salon mirror with combs, brushes and a hair dryer on a marble counter",
+    "01": "Natural hair care products, oils and wide-tooth comb arranged on a salon counter",
+    "02": "Neatly lined up salon shampoo and conditioner bottles on a backlit shelf",
+    "03": "Braiding station in a salon with a styling chair, braiding hair extensions and clips",
+    "04": "Close-up of an arched mirror reflecting a calm salon interior with plants",
+    "05": "Barber station with clippers, straight razor, brushes and a leather barber chair",
+    "06": "Clean nail bar with pastel gel polish bottles, manicure tools and a padded hand rest"
+  },
+  "restaurant": {
+    "hero": "Nigerian jollof rice, grilled chicken, fried plantain, pepper soup and chilled drinks on a terracotta table, overhead angle",
+    "hero-2": "Close-up of a plate of jollof rice with grilled chicken and plantain",
+    "about": "Single plated Nigerian dish on a ceramic plate beside a small bowl of stew",
+    "01": "Nigerian small chops platter with puff-puff, samosas, spring rolls and peppered gizzard",
+    "02": "Jollof rice with coleslaw, moi moi and fried plantain on a dining table",
+    "03": "Kraft takeaway rice bowls with lids packed and ready for delivery",
+    "04": "Grilled suya-spiced fish with sliced onions, tomatoes and plantain",
+    "05": "Catering chafing dishes of rice, stew and proteins arranged on a buffet table",
+    "06": "Bowl of egusi soup with a side of pounded yam on a wooden table"
+  },
+  "fashion": {
+    "hero": "Studio fashion photograph of a woman in a hand-dyed indigo adire dress, warm neutral backdrop with an arch, soft light",
+    "hero-2": "Detail of indigo adire fabric draped over a plaster pedestal in a studio",
+    "about": "Fashion designer's atelier with a dress form, fabric bolts and a cutting table, soft window light",
+    "01": "Close-up of hand-dyed adire textile pattern and stitching detail",
+    "02": "Woman wearing a flowing printed wrap dress, neutral studio backdrop, full length",
+    "03": "Fashion lookbook photograph of a man in a tailored linen two-piece, warm studio light",
+    "04": "Woman in a tailored cream blazer and trousers, minimalist studio",
+    "05": "Woman wearing an ankara print shirt dress in a sunlit studio",
+    "06": "Wide-leg trousers and a silk top styled on a model, neutral backdrop"
+  },
+  "shortlet": {
+    "hero": "Bright serviced apartment bedroom in Lagos with linen bedding, large arched window and soft daylight, architectural photography",
+    "hero-2": "Bedside table with a lamp, book and plant in a serviced apartment",
+    "about": "Living room with warm wood floors, a linen sofa and large windows",
+    "01": "Compact studio apartment with bed, kitchenette and work desk, bright and tidy",
+    "02": "Modern apartment living room with sofa, rug and smart TV",
+    "03": "Close-up of a neatly made bed with folded towels and pillows",
+    "04": "Spacious apartment lounge and dining area with modern furniture",
+    "05": "Apartment interior bathed in afternoon window light with sheer curtains",
+    "06": "Cozy reading corner with an armchair, floor lamp and bookshelf"
+  },
+  "school": {
+    "hero": "Bright primary school classroom with wooden desks, books and colourful learning materials, no people",
+    "hero-2": "Stacked books, a globe and pencils on a classroom desk",
+    "about": "Shelves of children's books and learning materials in a nursery classroom",
+    "01": "Playgroup learning corner with soft mats, wooden toys and alphabet blocks, no people",
+    "02": "Crayons, paints, paper and art materials on a classroom table",
+    "03": "School library with bookshelves and reading tables, no people",
+    "04": "Science corner with microscopes, beakers and a plant model on a table",
+    "05": "Open picture books on a reading rug in a classroom, no people",
+    "06": "Craft table with paper cutouts, scissors and glue in a classroom"
+  },
+  "realEstate": {
+    "hero": "Modern terrace houses in a gated estate at golden hour, landscaped street, architectural photography",
+    "hero-2": "Facade detail of a modern residential building with balconies",
+    "about": "Contemporary apartment buildings with landscaped grounds, blue sky",
+    "01": "Modern two-storey terrace duplex with a driveway",
+    "02": "Close-up of a modern residential building facade with glass and timber",
+    "03": "Modern mid-rise apartment block with balconies at dusk",
+    "04": "Row of new semi-detached homes in a quiet estate",
+    "05": "Cleared, fenced land plot ready for development with a survey beacon",
+    "06": "Detached modern house with a garden and gate"
+  },
+  "logistics": {
+    "hero": "Neatly stacked cardboard delivery parcels in a clean warehouse with a dispatch motorbike, daylight",
+    "hero-2": "Stacked shipping boxes with labels on a pallet",
+    "about": "Stack of taped parcels on a wooden table ready for dispatch",
+    "01": "Packed and sealed cardboard boxes on a packing table",
+    "02": "Parcel sorting area with labelled bins in a warehouse",
+    "03": "Organised warehouse shelving with boxes",
+    "04": "Outgoing parcels loaded in the back of a delivery van",
+    "05": "Packaging station with tape dispenser, bubble wrap and boxes",
+    "06": "Delivery motorbike with a cargo box parked outside a warehouse"
+  },
+  "cleaning": {
+    "hero": "Spotless modern kitchen with cleaning supplies on the counter, bright clean light",
+    "hero-2": "Spray bottles, microfibre cloths and a bucket of cleaning supplies",
+    "about": "Cleaning supplies arranged neatly in a caddy on a white counter",
+    "01": "Sparkling clean bathroom sink and mirror",
+    "02": "Clean modern office with tidy desks and polished floor, no people",
+    "03": "Deep-cleaned kitchen with gleaming hob and oven",
+    "04": "Professional cleaning and fumigation equipment neatly arranged",
+    "05": "Upholstery cleaning machine on a fabric sofa",
+    "06": "Freshly cleaned empty living room ready for move-in"
+  },
+  "events": {
+    "hero": "Elegant wedding reception with a tiered cake, gold accents, blush flowers and balloons, warm evening light",
+    "hero-2": "Close-up of gold cutlery, flowers and a place card on a reception table",
+    "about": "Celebration setup with a balloon arch in gold and blush and a decorated backdrop",
+    "01": "Wedding table centrepiece with roses and candles",
+    "02": "Decor detail of draped fabric and hanging flowers",
+    "03": "Wide shot of a decorated reception hall with round tables",
+    "04": "Elegant long table setting with gold chargers and floral runner",
+    "05": "Organic balloon garland installation in pastel colours",
+    "06": "Dessert and cake table with cupcakes and a three-tier cake"
+  },
+  "church": {
+    "hero": "Peaceful church sanctuary with tall arched windows and warm light across wooden pews",
+    "hero-2": "Sunlight streaming through a tall sanctuary window",
+    "about": "Sanctuary interior with soft window light and a simple altar",
+    "01": "Congregation worshipping in a church service, seen from behind, warm light",
+    "02": "Church at dusk with interior lights glowing through windows",
+    "03": "Church choir in robes singing, seen from a distance",
+    "04": "Church fellowship meal with people at tables, seen from behind",
+    "05": "Volunteers packing food donation boxes for community outreach, hands only",
+    "06": "Lit candles in a dim sanctuary with warm light"
+  }
+}
