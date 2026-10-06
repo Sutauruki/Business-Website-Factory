@@ -2,6 +2,19 @@
 
 All notable changes to Business Website Factory are documented here. This project uses [semantic versioning](https://semver.org/).
 
+## [1.1.0] — 2026-10-06
+
+### Added
+
+- Redesigned product showcase: dark hero with device mockups, interactive template explorer (keyboard accessible), bento feature grid, step-by-step guide, FAQ and optional store buttons (`PURCHASE_LINKS` in `components/demo/showcase.tsx`).
+- Desktop and mobile preview images for every template in `public/showcase/`.
+- CSS-only motion system: hero entrance, scroll-revealed sections and a header that gains a shadow on scroll. No JavaScript, and fully disabled for visitors who prefer reduced motion.
+- Scrolling highlights ticker under the Bold template hero.
+
+### Fixed
+
+- Mobile menu now locks page scrolling while open.
+
 ## [1.0.0] — 2026-10-06
 
 First public release.

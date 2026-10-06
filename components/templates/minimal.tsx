@@ -21,7 +21,7 @@ export function MinimalHeader({ site }: { site: ResolvedSite }) {
   return (
     <>
       <AnnouncementBar site={site} />
-      <header className="sticky top-0 z-30 bg-bg/85 backdrop-blur-md">
+      <header data-scroll-header className="sticky top-0 z-30 bg-bg/85 backdrop-blur-md">
         <div className="container-site flex h-16 items-center justify-between gap-6">
           <Wordmark site={site} />
           <div className="flex items-center gap-8">
@@ -56,7 +56,7 @@ export function MinimalHero({ site }: { site: ResolvedSite }) {
     <section aria-labelledby="hero-title" className="container-site pt-14 pb-16 sm:pt-24 sm:pb-24">
       <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
         <p className="text-sm text-muted lg:col-span-3 lg:pt-4">{hero.eyebrow ?? site.business.tagline}</p>
-        <div className="lg:col-span-9">
+        <div className="hero-enter lg:col-span-9">
           <h1 id="hero-title" className="max-w-4xl text-[2.5rem] leading-[1.02] font-medium tracking-[-0.045em] sm:text-6xl lg:text-[4.6rem]">
             <RichTitle text={hero.title} template="minimal" />
           </h1>
@@ -67,7 +67,7 @@ export function MinimalHero({ site }: { site: ResolvedSite }) {
           </div>
         </div>
       </div>
-      <div className="mt-14 grid gap-3 sm:mt-20 sm:grid-cols-[1.7fr_1fr] sm:gap-4">
+      <div className="hero-media mt-14 grid gap-3 sm:mt-20 sm:grid-cols-[1.7fr_1fr] sm:gap-4">
         <Media image={hero.image} aspect="aspect-[4/3] sm:aspect-auto sm:h-full" sizes="(min-width: 640px) 62vw, 100vw" priority className="rounded-media sm:min-h-[26rem]" />
         {hero.secondaryImage ? (
           <Media image={hero.secondaryImage} aspect="aspect-[4/5]" sizes="(min-width: 640px) 36vw, 100vw" className="hidden rounded-media sm:block" />

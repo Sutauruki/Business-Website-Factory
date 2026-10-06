@@ -42,6 +42,7 @@ export function Section({ site, id, tone = "default", className, flush, children
       id={id}
       aria-labelledby={labelledBy ?? (id ? `${id}-title` : undefined)}
       data-tone={tone === "dark" || tone === "primary" ? tone : undefined}
+      data-reveal
       className={cn(tones[tone], !flush && spacing[site.template.id], className)}
     >
       {children}

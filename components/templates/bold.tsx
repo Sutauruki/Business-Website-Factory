@@ -5,6 +5,7 @@
  */
 import { AnnouncementBar } from "@/components/shared/announcement-bar";
 import { ContactList } from "@/components/shared/contact-list";
+import { Marquee } from "@/components/shared/marquee";
 import { MobileNav } from "@/components/shared/mobile-nav";
 import { OpeningHoursList } from "@/components/shared/opening-hours";
 import { SocialLinks } from "@/components/shared/social-links";
@@ -25,7 +26,7 @@ export function BoldHeader({ site }: { site: ResolvedSite }) {
   return (
     <>
       <AnnouncementBar site={site} />
-      <header className="sticky top-0 z-30 border-b-2 border-ink bg-bg">
+      <header data-scroll-header className="sticky top-0 z-30 border-b-2 border-ink bg-bg">
         <div className="container-site flex h-16 items-center justify-between gap-4 lg:h-20">
           <Wordmark site={site} />
           <nav aria-label="Main" className="hidden lg:block">
@@ -72,7 +73,7 @@ export function BoldHero({ site }: { site: ResolvedSite }) {
   return (
     <section aria-labelledby="hero-title" data-tone="primary" className="overflow-hidden border-b-2 border-ink bg-primary text-primary-fg">
       <div className="container-site grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1.15fr_1fr] lg:py-20">
-        <div>
+        <div className="hero-enter">
           {hero.eyebrow ? (
             <p className="mb-6 inline-flex rounded-chip border-2 border-ink bg-bg px-3 py-1 text-sm font-extrabold text-fg uppercase">{hero.eyebrow}</p>
           ) : null}
@@ -95,7 +96,7 @@ export function BoldHero({ site }: { site: ResolvedSite }) {
             </ul>
           ) : null}
         </div>
-        <div className="relative mt-4 mr-3 mb-3 lg:mt-0">
+        <div className="hero-media relative mt-4 mr-3 mb-3 lg:mt-0">
           <div aria-hidden="true" className="absolute inset-0 translate-x-3 translate-y-3 rounded-media bg-ink" />
           <Media
             image={hero.image}
@@ -111,6 +112,12 @@ export function BoldHero({ site }: { site: ResolvedSite }) {
           ) : null}
         </div>
       </div>
+      <Marquee
+        items={[site.business.tagline, ...(hero.highlights ?? [])]}
+        className="border-t-2 border-ink bg-ink py-3.5 text-ink-fg"
+        itemClassName="font-display text-sm font-extrabold tracking-wide uppercase sm:text-base"
+        separator="✱"
+      />
     </section>
   );
 }

@@ -238,6 +238,20 @@ The map uses a Google Maps embed that needs no API key. It searches for `contact
 - Demo pages are always `noindex`, and only the showcase is listed in the sitemap in demo mode.
 - After launch, submit `https://yourdomain.com/sitemap.xml` in Google Search Console and create a Google Business Profile.
 
+## Motion
+
+Templates use subtle CSS-only motion: the hero fades in, sections rise into view as you scroll, and sticky headers gain a soft shadow. It needs no JavaScript and is switched off automatically for visitors who enable "reduce motion" on their device. To remove it, delete the "Motion" block at the end of `styles/globals.css`.
+
+## Selling with the showcase
+
+If you resell websites built from your copy, or you are the product seller, add store links at the top of `components/demo/showcase.tsx`:
+
+```ts
+const PURCHASE_LINKS = [{ label: "Buy on Selar", href: "https://selar.com/your-product" }];
+```
+
+The header and final call-to-action then show "Get the template" buttons. With no links set, they point to the demos instead.
+
 ## Removing the demo
 
 For a lean client project:

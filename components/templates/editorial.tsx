@@ -77,7 +77,7 @@ export function EditorialHero({ site }: { site: ResolvedSite }) {
         <span>{hero.eyebrow ?? site.business.tagline}</span>
         {site.business.foundedYear ? <span className="text-muted">Est. {site.business.foundedYear}</span> : null}
       </div>
-      <div className="mt-10 grid gap-10 xl:grid-cols-12 xl:gap-8">
+      <div className="hero-enter mt-10 grid gap-10 xl:grid-cols-12 xl:gap-8">
         <h1
           id="hero-title"
           className="font-display text-[3rem] leading-[0.95] font-light tracking-[-0.04em] sm:text-7xl lg:text-[6rem] xl:col-span-9 xl:text-[6.6rem]"
@@ -92,7 +92,7 @@ export function EditorialHero({ site }: { site: ResolvedSite }) {
           </div>
         </div>
       </div>
-      <figure className="mt-12 lg:mt-16">
+      <figure className="hero-media mt-12 lg:mt-16">
         <Media image={hero.image} aspect="aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]" sizes="100vw" priority decorative />
         <figcaption className="mt-4 flex flex-col gap-3 text-sm text-muted sm:flex-row sm:items-baseline sm:justify-between">
           <span className="italic">{hero.image.alt}</span>

@@ -62,9 +62,9 @@ export function LuxuryHero({ site }: { site: ResolvedSite }) {
   const hero = site.content.hero;
   return (
     <section aria-labelledby="hero-title" data-tone="dark" className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-ink text-ink-fg">
-      <Media image={hero.image} sizes="100vw" priority className="absolute inset-0 -z-20" />
+      <Media image={hero.image} sizes="100vw" priority className="hero-media absolute inset-0 -z-20" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-black/60 via-black/45 to-black/80" />
-      <div className="container-site pt-40 pb-14 text-center sm:pb-20">
+      <div className="hero-enter container-site pt-40 pb-14 text-center sm:pb-20">
         {hero.eyebrow ? (
           <p className="flex items-center justify-center gap-4 text-[0.7rem] tracking-[0.34em] text-white/85 uppercase">
             <span aria-hidden="true" className="h-px w-10 bg-accent" />

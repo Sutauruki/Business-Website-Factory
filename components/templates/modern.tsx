@@ -21,7 +21,7 @@ export function ModernHeader({ site }: { site: ResolvedSite }) {
   return (
     <>
       <AnnouncementBar site={site} />
-      <header className="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur-md">
+      <header data-scroll-header className="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur-md">
         <div className="container-site flex h-16 items-center justify-between gap-6 lg:h-[4.5rem]">
           <Wordmark site={site} />
           <nav aria-label="Main" className="hidden lg:block">
@@ -62,7 +62,7 @@ export function ModernHero({ site }: { site: ResolvedSite }) {
   return (
     <section aria-labelledby="hero-title" className="overflow-hidden">
       <div className="container-site grid items-center gap-10 pt-10 pb-16 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-16 lg:pb-24">
-        <div>
+        <div className="hero-enter">
           {hero.eyebrow ? (
             <p className="mb-6 inline-flex items-center gap-2 rounded-btn bg-primary/10 px-3.5 py-1.5 text-sm font-semibold text-fg">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
@@ -88,7 +88,7 @@ export function ModernHero({ site }: { site: ResolvedSite }) {
             </ul>
           ) : null}
         </div>
-        <div className="relative">
+        <div className="hero-media relative">
           <Media
             image={hero.image}
             aspect="aspect-[4/3] sm:aspect-[16/11] lg:aspect-[5/6]"
