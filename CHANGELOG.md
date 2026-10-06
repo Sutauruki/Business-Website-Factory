@@ -1,0 +1,25 @@
+# Changelog
+
+All notable changes to Business Website Factory are documented here. This project uses [semantic versioning](https://semver.org/).
+
+## [1.0.0] — 2026-10-06
+
+First public release.
+
+### Added
+
+- Configuration system in `/config`: site settings, business details, content, theme, navigation and pages, sections and SEO — fully typed with inline documentation.
+- Five templates: **Modern Business**, **Editorial**, **Minimal**, **Bold** and **Luxury**, each with its own header, hero, footer, buttons, typography and section layouts.
+- Fifteen configurable sections: About, Services, Features, Products, Pricing, Gallery, Testimonials, Statistics, Team, FAQ, Blog/news, Location/map, Contact, Newsletter and CTA banner.
+- Announcement bar, accessible mobile menu, breadcrumbs, social links, opening hours and floating WhatsApp button.
+- Optional inner pages (`/about`, `/services`, `/gallery`, `/contact`) that can be switched off for one-page sites.
+- WhatsApp link builder that accepts local and international number formats, with per-button messages.
+- Contact form that works without a backend (WhatsApp or email), or posts to any form endpoint.
+- SEO: metadata, canonical URLs, Open Graph, X/Twitter cards, favicon, `robots.txt`, `sitemap.xml`, LocalBusiness, FAQ and breadcrumb structured data.
+- Ten demo business examples × five templates (50 demo websites, 250 pages) with a demo switcher and product showcase.
+- Original demo artwork and the script that generates it.
+- Documentation: README, QUICKSTART, CUSTOMIZATION, DEPLOYMENT, FAQ, CLIENT-CONTENT-CHECKLIST and LICENSE.
+
+### Built with
+
+Next.js 16, React 19, TypeScript 5.9 and Tailwind CSS 4.

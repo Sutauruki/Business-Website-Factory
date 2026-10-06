@@ -77,14 +77,14 @@ export function EditorialHero({ site }: { site: ResolvedSite }) {
         <span>{hero.eyebrow ?? site.business.tagline}</span>
         {site.business.foundedYear ? <span className="text-muted">Est. {site.business.foundedYear}</span> : null}
       </div>
-      <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-8">
+      <div className="mt-10 grid gap-10 xl:grid-cols-12 xl:gap-8">
         <h1
           id="hero-title"
-          className="font-display text-[3rem] leading-[0.95] font-light tracking-[-0.04em] sm:text-7xl lg:col-span-9 lg:text-[6.6rem]"
+          className="font-display text-[3rem] leading-[0.95] font-light tracking-[-0.04em] sm:text-7xl lg:text-[6rem] xl:col-span-9 xl:text-[6.6rem]"
         >
           <RichTitle text={hero.title} template="editorial" />
         </h1>
-        <div className="flex flex-col justify-end gap-8 lg:col-span-3">
+        <div className="flex flex-col justify-end gap-8 lg:max-w-2xl lg:flex-row lg:items-end lg:justify-between xl:col-span-3 xl:flex-col xl:items-start">
           <p className="text-lg leading-relaxed text-muted">{hero.subtitle}</p>
           <div className="flex flex-wrap items-center gap-6">
             <CtaButton site={site} cta={hero.primaryCta} />
