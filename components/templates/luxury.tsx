@@ -6,6 +6,7 @@
 import { AnnouncementBar } from "@/components/shared/announcement-bar";
 import { ContactList } from "@/components/shared/contact-list";
 import { MobileNav } from "@/components/shared/mobile-nav";
+import { NavLink } from "@/components/shared/nav-link";
 import { OpeningHoursList } from "@/components/shared/opening-hours";
 import { SocialLinks } from "@/components/shared/social-links";
 import { Wordmark } from "@/components/shared/wordmark";
@@ -32,9 +33,9 @@ export function LuxuryHeader({ site }: { site: ResolvedSite }) {
             <ul className="flex items-center gap-8">
               {left.map((item) => (
                 <li key={item.label}>
-                  <SmartLink href={item.href} className={navLink}>
+                  <NavLink href={item.href} className={`${navLink} aria-[current=page]:text-accent`}>
                     {item.label}
-                  </SmartLink>
+                  </NavLink>
                 </li>
               ))}
             </ul>
@@ -44,9 +45,9 @@ export function LuxuryHeader({ site }: { site: ResolvedSite }) {
             <ul className="hidden items-center gap-8 lg:flex">
               {right.map((item) => (
                 <li key={item.label}>
-                  <SmartLink href={item.href} className={navLink}>
+                  <NavLink href={item.href} className={`${navLink} aria-[current=page]:text-accent`}>
                     {item.label}
-                  </SmartLink>
+                  </NavLink>
                 </li>
               ))}
             </ul>

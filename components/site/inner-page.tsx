@@ -27,36 +27,44 @@ export const innerPages: Record<PageKey, InnerPageDefinition> = {
   services: {
     name: "Services",
     title: (site) => site.content.services?.eyebrow ?? "Our services",
-    intro: (site) => site.content.services?.intro,
+    intro: (site) => site.content.services?.intro ?? site.business.description,
     image: (site) => site.content.services?.items.find((item) => item.image)?.image ?? site.content.hero.image,
     sections: ["services", "products", "pricing", "features", "faq", "cta"],
   },
   gallery: {
     name: "Gallery",
     title: () => "Gallery",
-    intro: (site) => site.content.gallery?.intro,
+    intro: (site) => site.content.gallery?.intro ?? site.business.tagline,
     image: (site) => site.content.gallery?.images[0] ?? site.content.hero.image,
     sections: ["gallery", "testimonials", "cta"],
   },
   contact: {
     name: "Contact",
     title: () => "Get in touch",
-    intro: (site) => site.content.contact?.intro,
+    intro: (site) => site.content.contact?.intro ?? site.business.tagline,
     image: (site) => site.content.hero.secondaryImage ?? site.content.hero.image,
     sections: ["contact", "location", "faq"],
   },
 };
 
+/** Display name of an inner page, using the business's menu label when set. */
+export function innerPageName(site: ResolvedSite, page: PageKey): string {
+  return site.navigation.items.find((item) => item.page === page)?.label ?? innerPages[page].name;
+}
+
 export function InnerPage({ site, page }: { site: ResolvedSite; page: PageKey }) {
   const definition = innerPages[page];
+  // Use the business's own menu wording (e.g. "Menu" or "Listings") when set.
+  const navLabel = site.navigation.items.find((item) => item.page === page)?.label;
+  const name = innerPageName(site, page);
   const sections = definition.sections.filter((id) => isSectionEnabled(site, id));
   return (
     <SiteShell site={site}>
       <PageHeader
         site={site}
-        name={definition.name}
+        name={name}
         path={`/${page}`}
-        title={definition.title(site)}
+        title={navLabel && page !== "contact" && page !== "about" ? navLabel : definition.title(site)}
         intro={definition.intro(site)}
         image={definition.image(site)}
       />

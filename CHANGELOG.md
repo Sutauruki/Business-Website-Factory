@@ -2,6 +2,15 @@
 
 All notable changes to Business Website Factory are documented here. This project uses [semantic versioning](https://semver.org/).
 
+## [1.2.0] — 2026-10-06
+
+### Added
+
+- Per-template surface palettes (`theme.surfaces`): Modern white with brand-tinted panels, Editorial warm paper, Minimal pure white, Bold accent-tinted, Luxury dark — built around the brand colours so every template feels distinct.
+- Per-template photo treatments (`theme.imageStyle`): monochrome Minimal, warm Editorial, moody Luxury, punchy Bold.
+- Active page highlighting in every template's navigation (`aria-current`).
+- Brand-tinted hero backdrop for the Modern template.
+
 ## [1.1.0] — 2026-10-06
 
 ### Added

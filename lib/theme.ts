@@ -7,7 +7,7 @@
  * buttons stay readable whichever colour you choose.
  */
 import { fonts } from "./fonts";
-import type { FontKey, ThemeConfig } from "./types";
+import type { FontKey, ThemeColors, ThemeConfig } from "./types";
 import type { TemplateDefinition } from "@/config/templates";
 
 const radiusScale = {
@@ -58,13 +58,79 @@ export function readableOn(background: string, light = "#ffffff", dark = "#11111
     : dark;
 }
 
+/** Mix two hex colours. `amount` = how much of `b` (0–1). */
+export function mix(a: string, b: string, amount: number): string {
+  const ca = parseHex(a);
+  const cb = parseHex(b);
+  if (!ca || !cb) return a;
+  const out = ca.map((v, i) => Math.round(v + (cb[i] - v) * amount));
+  return `#${out.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+}
+
+/**
+ * Each template's own surface palette, built around the brand colours.
+ * Primary and accent always stay the brand's; backgrounds, text, borders and
+ * dark sections change so the templates feel genuinely different.
+ */
+export function templateColors(colors: ThemeColors, template: TemplateDefinition["id"]): ThemeColors {
+  switch (template) {
+    case "modern":
+      return {
+        ...colors,
+        background: "#ffffff",
+        surface: mix(colors.primary, "#ffffff", 0.94),
+        border: mix(colors.foreground, "#ffffff", 0.88),
+        // Dark sections take on a deep version of the brand colour.
+        ink: mix(colors.primary, "#05070a", 0.72),
+      };
+    case "editorial":
+      return {
+        ...colors,
+        background: "#f3eee4",
+        surface: "#e9e1d2",
+        foreground: "#17140f",
+        muted: "#5b544a",
+        border: "#d5cab7",
+        ink: "#17140f",
+      };
+    case "minimal":
+      return {
+        ...colors,
+        background: "#ffffff",
+        surface: "#f4f4f3",
+        foreground: "#111111",
+        muted: "#666664",
+        border: "#e6e6e4",
+        ink: "#141414",
+      };
+    case "bold":
+      return {
+        ...colors,
+        surface: mix(colors.accent, "#ffffff", 0.84),
+      };
+    case "luxury": {
+      const base = mix(colors.ink, "#000000", 0.25);
+      const text = "#eee8dd";
+      return {
+        ...colors,
+        background: base,
+        surface: mix(base, "#ffffff", 0.045),
+        foreground: text,
+        muted: mix(text, base, 0.32),
+        border: mix(text, base, 0.84),
+        ink: mix(base, "#000000", 0.4),
+      };
+    }
+  }
+}
+
 export function resolveFonts(theme: ThemeConfig, template: TemplateDefinition): { display: FontKey; body: FontKey } {
   return theme.fonts === "template" ? template.fonts : theme.fonts;
 }
 
 /** Build the `:root { … }` CSS block for a site. */
 export function themeToCss(theme: ThemeConfig, template: TemplateDefinition): string {
-  const { colors } = theme;
+  const colors = theme.surfaces === "brand" ? theme.colors : templateColors(theme.colors, template.id);
   const chosenFonts = resolveFonts(theme, template);
   const radius = radiusScale[theme.radius === "template" ? template.radius : theme.radius];
 

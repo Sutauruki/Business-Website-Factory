@@ -501,6 +501,20 @@ export interface ThemeConfig {
    * otherwise "none" | "small" | "medium" | "large".
    */
   radius: "template" | "none" | "small" | "medium" | "large";
+  /**
+   * Background, text and border colours.
+   * - `"template"` (default): each template builds its own surface palette
+   *   around your brand colours — e.g. Luxury is dark, Minimal is pure white,
+   *   Editorial uses a warm paper tone. Your `primary` and `accent` are kept.
+   * - `"brand"`: use exactly the colours set above, in every template.
+   */
+  surfaces?: "template" | "brand";
+  /**
+   * Photo styling. `"template"` (default) applies the template's subtle image
+   * treatment (e.g. monochrome for Minimal, moody for Luxury). `"natural"`
+   * shows photos exactly as supplied.
+   */
+  imageStyle?: "template" | "natural";
 }
 
 export interface SeoConfig {

@@ -1,7 +1,7 @@
 /** Demo inner pages: /demo/<business>/<template>/<about|services|gallery|contact>. */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { innerPages, InnerPage } from "@/components/site/inner-page";
+import { innerPageName, innerPages, InnerPage } from "@/components/site/inner-page";
 import { siteSettings } from "@/config";
 import { templateList } from "@/config/templates";
 import { demoList } from "@/data/demos";
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/demo/[business]/[
   const { business, template, page } = await params;
   const site = getDemoSite(business, template);
   if (!site || !isPageKey(page)) return {};
-  return buildMetadata(site, { title: innerPages[page].name, description: innerPages[page].intro(site), path: `/${page}` });
+  return buildMetadata(site, { title: innerPageName(site, page), description: innerPages[page].intro(site), path: `/${page}` });
 }
 
 export default async function Page({ params }: PageProps<"/demo/[business]/[template]/[page]">) {

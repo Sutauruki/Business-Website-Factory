@@ -4,7 +4,7 @@
  */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { innerPages, InnerPage } from "@/components/site/inner-page";
+import { innerPageName, innerPages, InnerPage } from "@/components/site/inner-page";
 import { siteSettings } from "@/config";
 import { buildMetadata } from "@/lib/seo";
 import { getClientSite, isPageKey, pageKeys } from "@/lib/sites";
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/[page]">): Promis
   if (!isPageKey(page)) return {};
   const site = getClientSite();
   return buildMetadata(site, {
-    title: innerPages[page].name,
+    title: innerPageName(site, page),
     description: innerPages[page].intro(site),
     path: `/${page}`,
   });

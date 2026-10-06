@@ -5,6 +5,7 @@
 import { AnnouncementBar } from "@/components/shared/announcement-bar";
 import { ContactList } from "@/components/shared/contact-list";
 import { MobileNav } from "@/components/shared/mobile-nav";
+import { NavLink } from "@/components/shared/nav-link";
 import { OpeningHoursList } from "@/components/shared/opening-hours";
 import { SocialLinks } from "@/components/shared/social-links";
 import { Wordmark } from "@/components/shared/wordmark";
@@ -29,9 +30,9 @@ export function MinimalHeader({ site }: { site: ResolvedSite }) {
               <ul className="flex items-center gap-7 text-sm text-muted">
                 {nav.items.map((item) => (
                   <li key={item.label}>
-                    <SmartLink href={item.href} className="transition-colors hover:text-fg">
+                    <NavLink href={item.href} className="transition-colors hover:text-fg aria-[current=page]:text-fg">
                       {item.label}
-                    </SmartLink>
+                    </NavLink>
                   </li>
                 ))}
               </ul>

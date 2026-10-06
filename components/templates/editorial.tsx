@@ -5,6 +5,7 @@
 import { AnnouncementBar } from "@/components/shared/announcement-bar";
 import { ContactList } from "@/components/shared/contact-list";
 import { MobileNav } from "@/components/shared/mobile-nav";
+import { NavLink } from "@/components/shared/nav-link";
 import { OpeningHoursList } from "@/components/shared/opening-hours";
 import { SocialLinks } from "@/components/shared/social-links";
 import { Wordmark } from "@/components/shared/wordmark";
@@ -47,9 +48,9 @@ export function EditorialHeader({ site }: { site: ResolvedSite }) {
             <ul className="flex items-center gap-9 text-[0.75rem] font-semibold tracking-[0.16em] uppercase">
               {nav.items.map((item) => (
                 <li key={item.label}>
-                  <SmartLink href={item.href} className="underline-offset-[6px] hover:underline">
+                  <NavLink href={item.href} className="underline-offset-[6px] hover:underline aria-[current=page]:text-primary aria-[current=page]:underline">
                     {item.label}
-                  </SmartLink>
+                  </NavLink>
                 </li>
               ))}
             </ul>

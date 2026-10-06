@@ -24,7 +24,7 @@ export function SiteShell({ site, children }: { site: ResolvedSite; children: Re
         Skip to content
       </a>
       {site.isDemo ? <DemoBar site={site} /> : null}
-      <div className="relative" data-template={site.template.id}>
+      <div className="relative" data-template={site.template.id} data-images={site.theme.imageStyle ?? "template"}>
         <Header site={site} />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}

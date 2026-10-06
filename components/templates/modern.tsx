@@ -5,6 +5,7 @@
 import { AnnouncementBar } from "@/components/shared/announcement-bar";
 import { ContactList } from "@/components/shared/contact-list";
 import { MobileNav } from "@/components/shared/mobile-nav";
+import { NavLink } from "@/components/shared/nav-link";
 import { OpeningHoursList } from "@/components/shared/opening-hours";
 import { SocialLinks } from "@/components/shared/social-links";
 import { Wordmark } from "@/components/shared/wordmark";
@@ -28,9 +29,9 @@ export function ModernHeader({ site }: { site: ResolvedSite }) {
             <ul className="flex items-center gap-8 text-[0.95rem] font-medium text-muted">
               {nav.items.map((item) => (
                 <li key={item.label}>
-                  <SmartLink href={item.href} className="transition-colors hover:text-fg">
+                  <NavLink href={item.href} className="transition-colors hover:text-fg aria-[current=page]:text-fg aria-[current=page]:underline aria-[current=page]:decoration-primary aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-[10px]">
                     {item.label}
-                  </SmartLink>
+                  </NavLink>
                 </li>
               ))}
             </ul>
@@ -60,7 +61,7 @@ export function ModernHero({ site }: { site: ResolvedSite }) {
   const hero = site.content.hero;
   const today = site.business.openingHours[0];
   return (
-    <section aria-labelledby="hero-title" className="overflow-hidden">
+    <section aria-labelledby="hero-title" className="overflow-hidden border-b border-line bg-surface">
       <div className="container-site grid items-center gap-10 pt-10 pb-16 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-16 lg:pb-24">
         <div className="hero-enter">
           {hero.eyebrow ? (

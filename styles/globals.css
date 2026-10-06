@@ -269,3 +269,26 @@
 html:has(dialog[open]) {
   overflow: hidden;
 }
+
+/*
+ * Image treatments
+ * ────────────────
+ * Each template gives photos a subtle signature look. Turn this off with
+ * `imageStyle: "natural"` in config/theme.ts.
+ */
+[data-images="template"][data-template="minimal"] main img {
+  filter: grayscale(1) contrast(1.04);
+  transition: filter 0.6s ease;
+}
+[data-images="template"][data-template="minimal"] main :is(a, li, figure):hover img {
+  filter: none;
+}
+[data-images="template"][data-template="editorial"] main img {
+  filter: sepia(0.16) saturate(0.88) contrast(1.03);
+}
+[data-images="template"][data-template="luxury"] main img {
+  filter: saturate(0.82) contrast(1.08) brightness(0.92);
+}
+[data-images="template"][data-template="bold"] main img {
+  filter: saturate(1.2) contrast(1.05);
+}

@@ -29,4 +29,13 @@ export const theme: ThemeConfig = {
 
   // "template" | "none" | "small" | "medium" | "large"
   radius: "template",
+
+  // "template": each template builds its own backgrounds around your brand
+  // colours (Luxury is dark, Minimal is white, Editorial is warm paper…).
+  // "brand": use exactly the colours above in every template.
+  surfaces: "template",
+
+  // "template": subtle photo styling per template (e.g. monochrome for Minimal).
+  // "natural": show photos exactly as supplied.
+  imageStyle: "template",
 };

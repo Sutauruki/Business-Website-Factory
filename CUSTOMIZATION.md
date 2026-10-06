@@ -137,6 +137,17 @@ Available fonts: `manrope`, `inter`, `fraunces`, `instrumentSans`, `geist`, `bri
 
 Fonts are downloaded once at build time and self-hosted, so visitors' browsers never contact Google.
 
+### Template surfaces
+
+By default each template builds its own surface palette around your brand colours, so the templates feel genuinely different: Modern uses crisp white with brand-tinted panels and deep brand-coloured dark sections, Editorial a warm paper tone, Minimal pure white and greys, Bold accent-tinted panels, and Luxury is dark throughout. Your `primary` and `accent` are always used.
+
+```ts
+surfaces: "template", // or "brand" to use exactly your background/text colours everywhere
+imageStyle: "template", // or "natural" to turn off per-template photo styling
+```
+
+With `imageStyle: "template"`, photos get a subtle signature treatment: monochrome (colour on hover) in Minimal, warm-toned in Editorial, moody in Luxury and punchy in Bold.
+
 ### Corner rounding
 
 ```ts
