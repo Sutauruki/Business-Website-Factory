@@ -1,0 +1,201 @@
+/**
+ * Section wrapper and heading. Spacing and heading style follow the
+ * template, so every section feels consistent within a template while the
+ * templates feel distinct from each other.
+ */
+import type { ResolvedSite } from "@/lib/resolve-site";
+import type { SectionHeading, TemplateId } from "@/lib/types";
+import { cn, pad } from "@/lib/utils";
+import { RichTitle } from "./rich-title";
+
+export type SectionTone = "default" | "surface" | "dark" | "primary";
+
+const spacing: Record<TemplateId, string> = {
+  modern: "py-20 sm:py-24 lg:py-28",
+  editorial: "py-20 sm:py-24 lg:py-32",
+  minimal: "py-20 sm:py-28 lg:py-36",
+  bold: "py-16 sm:py-20 lg:py-24",
+  luxury: "py-24 sm:py-28 lg:py-36",
+};
+
+const tones: Record<SectionTone, string> = {
+  default: "bg-bg text-fg",
+  surface: "bg-surface text-fg",
+  dark: "bg-ink text-ink-fg",
+  primary: "bg-primary text-primary-fg",
+};
+
+interface SectionProps {
+  site: ResolvedSite;
+  id?: string;
+  tone?: SectionTone;
+  className?: string;
+  /** Remove vertical padding (for full-bleed layouts). */
+  flush?: boolean;
+  children: React.ReactNode;
+  labelledBy?: string;
+}
+
+export function Section({ site, id, tone = "default", className, flush, children, labelledBy }: SectionProps) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={labelledBy ?? (id ? `${id}-title` : undefined)}
+      data-tone={tone === "dark" || tone === "primary" ? tone : undefined}
+      className={cn(tones[tone], !flush && spacing[site.template.id], className)}
+    >
+      {children}
+    </section>
+  );
+}
+
+interface SectionHeaderProps {
+  site: ResolvedSite;
+  id: string;
+  heading: SectionHeading;
+  /** Position in the page, used by numbered templates (Editorial). */
+  index?: number;
+  align?: "left" | "center";
+  tone?: SectionTone;
+  className?: string;
+  /** Extra content placed opposite the heading (e.g. a "View all" link). */
+  aside?: React.ReactNode;
+  /** Heading level — h2 on the home page, h2/h3 elsewhere. */
+  as?: "h2" | "h3";
+}
+
+/** Template-styled section heading. */
+export function SectionHeader({
+  site,
+  id,
+  heading,
+  index,
+  align = "left",
+  tone = "default",
+  className,
+  aside,
+  as: Tag = "h2",
+}: SectionHeaderProps) {
+  const t = site.template.id;
+  const onDark = tone === "dark" || tone === "primary";
+  const mutedText = onDark ? "opacity-75" : "text-muted";
+  const centered = align === "center";
+
+  if (t === "editorial") {
+    return (
+      <div className={cn("mb-12 border-t pt-6 sm:mb-16", onDark ? "border-ink-fg/25" : "border-fg", className)}>
+        <div className="flex items-baseline justify-between gap-6 text-[0.75rem] font-semibold tracking-[0.16em] uppercase">
+          <span>
+            {index !== undefined ? <span className="mr-3 tabular-nums">{pad(index)}</span> : null}
+            {heading.eyebrow}
+          </span>
+          {aside}
+        </div>
+        <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:gap-10">
+          <Tag
+            id={`${id}-title`}
+            className="text-[2.1rem] leading-[1.05] font-light tracking-[-0.02em] sm:text-5xl lg:col-span-7 lg:text-[3.6rem]"
+          >
+            <RichTitle text={heading.title} template={t} />
+          </Tag>
+          {heading.intro ? (
+            <p className={cn("max-w-md self-end text-base leading-relaxed lg:col-span-4 lg:col-start-9", mutedText)}>
+              {heading.intro}
+            </p>
+          ) : null}
+        </div>
+      </div>
+    );
+  }
+
+  if (t === "minimal") {
+    return (
+      <div className={cn("mb-12 grid gap-4 sm:mb-16 lg:grid-cols-12 lg:gap-10", className)}>
+        <p className={cn("text-sm lg:col-span-3", mutedText)}>{heading.eyebrow ?? ""}</p>
+        <div className="lg:col-span-9">
+          <Tag id={`${id}-title`} className="max-w-3xl text-3xl leading-[1.1] font-medium tracking-[-0.03em] sm:text-4xl">
+            <RichTitle text={heading.title} template={t} />
+          </Tag>
+          {heading.intro ? <p className={cn("mt-5 max-w-2xl text-base leading-relaxed", mutedText)}>{heading.intro}</p> : null}
+          {aside ? <div className="mt-6">{aside}</div> : null}
+        </div>
+      </div>
+    );
+  }
+
+  if (t === "bold") {
+    return (
+      <div
+        className={cn(
+          "mb-10 flex flex-col gap-6 sm:mb-14 lg:flex-row lg:items-end lg:justify-between",
+          centered && "items-center text-center lg:flex-col lg:items-center",
+          className,
+        )}
+      >
+        <div className={cn("max-w-3xl", centered && "mx-auto")}>
+          {heading.eyebrow ? (
+            <p
+              className={cn(
+                "mb-4 inline-flex rounded-chip px-3 py-1 text-xs font-bold tracking-wide uppercase",
+                onDark ? "bg-accent text-accent-fg" : "bg-ink text-ink-fg",
+              )}
+            >
+              {heading.eyebrow}
+            </p>
+          ) : null}
+          <Tag
+            id={`${id}-title`}
+            className="text-[2.25rem] leading-[0.98] font-extrabold tracking-[-0.035em] sm:text-5xl lg:text-6xl"
+          >
+            <RichTitle text={heading.title} template={t} />
+          </Tag>
+          {heading.intro ? <p className={cn("mt-5 max-w-2xl text-lg leading-relaxed", mutedText)}>{heading.intro}</p> : null}
+        </div>
+        {aside}
+      </div>
+    );
+  }
+
+  if (t === "luxury") {
+    return (
+      <div className={cn("mb-14 sm:mb-20", centered ? "mx-auto max-w-3xl text-center" : "max-w-3xl", className)}>
+        {heading.eyebrow ? (
+          <p className={cn("mb-6 flex items-center gap-4 text-[0.7rem] tracking-[0.32em] uppercase", centered && "justify-center")}>
+            <span aria-hidden="true" className="h-px w-10 bg-accent" />
+            <span className={onDark ? "text-ink-fg/80" : "text-muted"}>{heading.eyebrow}</span>
+            {centered ? <span aria-hidden="true" className="h-px w-10 bg-accent" /> : null}
+          </p>
+        ) : null}
+        <Tag id={`${id}-title`} className="text-[2.5rem] leading-[1.02] font-light tracking-[-0.01em] sm:text-6xl lg:text-[4.25rem]">
+          <RichTitle text={heading.title} template={t} />
+        </Tag>
+        {heading.intro ? (
+          <p className={cn("mt-6 text-base leading-[1.8] font-light", centered && "mx-auto max-w-xl", mutedText)}>{heading.intro}</p>
+        ) : null}
+        {aside ? <div className="mt-8">{aside}</div> : null}
+      </div>
+    );
+  }
+
+  // modern
+  return (
+    <div
+      className={cn(
+        "mb-12 flex flex-col gap-6 sm:mb-14 md:flex-row md:items-end md:justify-between",
+        centered && "items-center text-center md:flex-col md:items-center",
+        className,
+      )}
+    >
+      <div className={cn("max-w-2xl", centered && "mx-auto")}>
+        {heading.eyebrow ? (
+          <p className={cn("mb-4 text-sm font-semibold", onDark ? "text-accent" : "text-primary")}>{heading.eyebrow}</p>
+        ) : null}
+        <Tag id={`${id}-title`} className="text-[2rem] leading-[1.1] font-bold tracking-[-0.025em] sm:text-[2.6rem]">
+          <RichTitle text={heading.title} template={t} />
+        </Tag>
+        {heading.intro ? <p className={cn("mt-4 text-lg leading-relaxed", mutedText)}>{heading.intro}</p> : null}
+      </div>
+      {aside}
+    </div>
+  );
+}

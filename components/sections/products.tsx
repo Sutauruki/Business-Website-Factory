@@ -1,0 +1,197 @@
+import { buttonClass } from "@/components/ui/button";
+import { WhatsAppMark } from "@/components/ui/icon";
+import { Media } from "@/components/ui/media";
+import { Section, SectionHeader } from "@/components/ui/section";
+import { SmartLink } from "@/components/ui/smart-link";
+import { sitePath, whatsappHref } from "@/lib/links";
+import type { ResolvedSite } from "@/lib/resolve-site";
+import type { ProductItem } from "@/lib/types";
+import { cn } from "@/lib/utils";
+import type { SectionProps } from "./shared";
+
+function orderLink(site: ResolvedSite, item: ProductItem) {
+  const wa = whatsappHref(site, item.whatsappMessage ?? `Hello, I'd like to order ${item.name}${item.price ? ` (${item.price})` : ""}.`);
+  return wa ? { href: wa, external: true } : { href: sitePath(site, "/#contact"), external: false };
+}
+
+const sizes2up = "(min-width: 1024px) 25vw, 50vw";
+
+export function ProductsSection({ site, index }: SectionProps) {
+  const products = site.content.products;
+  if (!products) return null;
+  const t = site.template.id;
+  const label = products.orderLabel ?? "Order";
+  const heading = { eyebrow: products.eyebrow, title: products.title, intro: products.intro };
+
+  if (t === "editorial") {
+    return (
+      <Section site={site} id="products" tone="surface">
+        <div className="container-site">
+          <SectionHeader site={site} id="products" heading={heading} index={index} />
+          <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {products.items.map((item) => {
+              const link = orderLink(site, item);
+              return (
+                <li key={item.name}>
+                  <Media image={item.image} aspect="aspect-[3/4]" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
+                  <div className="mt-4 flex items-baseline justify-between gap-4 border-b border-line pb-3">
+                    <h3 className="font-display text-xl font-light">{item.name}</h3>
+                    {item.price ? <span className="shrink-0 font-display">{item.price}</span> : null}
+                  </div>
+                  {item.description ? <p className="mt-3 text-sm leading-relaxed text-muted">{item.description}</p> : null}
+                  <SmartLink
+                    href={link.href}
+                    external={link.external}
+                    className="mt-4 inline-block text-[0.72rem] font-semibold tracking-[0.16em] uppercase underline-offset-4 hover:underline"
+                  >
+                    {label}
+                    <span className="sr-only"> {item.name}</span>
+                  </SmartLink>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </Section>
+    );
+  }
+
+  if (t === "minimal") {
+    return (
+      <Section site={site} id="products">
+        <div className="container-site">
+          <SectionHeader site={site} id="products" heading={heading} />
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4">
+            {products.items.map((item) => {
+              const link = orderLink(site, item);
+              return (
+                <li key={item.name} className="group">
+                  <SmartLink href={link.href} external={link.external} className="block">
+                    <Media image={item.image} aspect="aspect-[4/5]" sizes={sizes2up} className="rounded-media" />
+                    <div className="mt-3 flex items-baseline justify-between gap-3 text-sm">
+                      <h3 className="font-medium">{item.name}</h3>
+                      {item.price ? <span className="shrink-0 text-muted">{item.price}</span> : null}
+                    </div>
+                    <span className="mt-1 block text-xs text-muted underline-offset-4 group-hover:underline">
+                      {label}
+                      <span className="sr-only"> {item.name}</span>
+                    </span>
+                  </SmartLink>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </Section>
+    );
+  }
+
+  if (t === "bold") {
+    return (
+      <Section site={site} id="products" tone="surface">
+        <div className="container-site">
+          <SectionHeader site={site} id="products" heading={heading} />
+          <ul className="grid grid-cols-1 gap-5 min-[420px]:grid-cols-2 lg:grid-cols-4">
+            {products.items.map((item) => {
+              const link = orderLink(site, item);
+              return (
+                <li key={item.name} className="flex flex-col overflow-hidden rounded-card border-2 border-ink bg-bg">
+                  <div className="relative">
+                    <Media image={item.image} aspect="aspect-square" sizes={sizes2up} />
+                    {item.tag ? (
+                      <span className="absolute top-3 left-3 rounded-chip bg-accent px-2.5 py-1 text-xs font-bold text-accent-fg">{item.tag}</span>
+                    ) : null}
+                  </div>
+                  <div className="flex flex-1 flex-col border-t-2 border-ink p-4 sm:p-5">
+                    <h3 className="text-lg leading-tight font-extrabold">{item.name}</h3>
+                    {item.description ? <p className="mt-1.5 flex-1 text-sm text-muted">{item.description}</p> : <div className="flex-1" />}
+                    {item.price ? <p className="mt-3 font-display text-2xl font-extrabold text-primary">{item.price}</p> : null}
+                    <SmartLink
+                      href={link.href}
+                      external={link.external}
+                      className={cn(buttonClass("bold", "primary", "light"), "mt-4 h-11 w-full text-sm shadow-[3px_3px_0_0_var(--brand-ink)]")}
+                    >
+                      {link.external ? <WhatsAppMark className="size-4" /> : null}
+                      {label}
+                      <span className="sr-only"> {item.name}</span>
+                    </SmartLink>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </Section>
+    );
+  }
+
+  if (t === "luxury") {
+    return (
+      <Section site={site} id="products" tone="dark">
+        <div className="container-site">
+          <SectionHeader site={site} id="products" heading={heading} tone="dark" />
+        </div>
+        <ul className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:px-8 lg:container-site lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible">
+          {products.items.map((item) => {
+            const link = orderLink(site, item);
+            return (
+              <li key={item.name} className="w-[72%] shrink-0 snap-start sm:w-[42%] lg:w-auto">
+                <Media image={item.image} aspect="aspect-[2/3]" sizes="(min-width: 1024px) 25vw, 70vw" />
+                <h3 className="mt-5 font-display text-2xl font-light">{item.name}</h3>
+                <div className="mt-2 flex items-center justify-between gap-4 text-[0.7rem] tracking-[0.24em] uppercase">
+                  <span className="text-ink-fg/70">{item.price}</span>
+                  <SmartLink href={link.href} external={link.external} className="text-accent underline-offset-8 hover:underline">
+                    {label}
+                    <span className="sr-only"> {item.name}</span>
+                  </SmartLink>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </Section>
+    );
+  }
+
+  return (
+    <Section site={site} id="products">
+      <div className="container-site">
+        <SectionHeader site={site} id="products" heading={heading} />
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
+          {products.items.map((item) => {
+            const link = orderLink(site, item);
+            return (
+              <li key={item.name} className="group flex flex-col">
+                <div className="relative">
+                  <Media
+                    image={item.image}
+                    aspect="aspect-square"
+                    sizes={sizes2up}
+                    className="rounded-card"
+                    imageClassName="transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
+                  {item.tag ? (
+                    <span className="absolute top-3 left-3 rounded-btn bg-bg px-3 py-1 text-xs font-semibold">{item.tag}</span>
+                  ) : null}
+                </div>
+                <h3 className="mt-4 font-semibold">{item.name}</h3>
+                {item.description ? <p className="mt-1 line-clamp-2 flex-1 text-sm text-muted">{item.description}</p> : <div className="flex-1" />}
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                  {item.price ? <span className="font-bold">{item.price}</span> : <span />}
+                  <SmartLink
+                    href={link.href}
+                    external={link.external}
+                    className="inline-flex h-9 items-center gap-1.5 rounded-btn bg-primary px-4 text-sm font-semibold text-primary-fg hover:opacity-90"
+                  >
+                    {label}
+                    <span className="sr-only"> {item.name}</span>
+                  </SmartLink>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </Section>
+  );
+}
