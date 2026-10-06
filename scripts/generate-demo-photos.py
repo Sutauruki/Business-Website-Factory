@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Business Website Factory — photographic demo image generator (fal.ai).
+Business Website Factory — photographic demo image generator.
 
 Generates a realistic photo for every demo image slot listed in
 scripts/demo-photo-prompts.json, crops it to the exact size the templates
@@ -10,8 +10,13 @@ Each finished image is recorded (model, seed, prompt) in
 scripts/demo-photos.lock.json so that re-running the script only fills the
 gaps. Use --force to regenerate.
 
+Images come from pollinations.ai by default. A free account is enough:
+create a key at https://enter.pollinations.ai/keys. The default model,
+Z-Image Turbo, is Apache-2.0 licensed, so its images can be shipped
+commercially. fal.ai (paid) is still available with --provider fal.
+
 Usage:
-    export FAL_KEY=...                                   # or put it in .env.local
+    export POLLINATIONS_KEY=...                          # or put it in .env.local
     python3 scripts/generate-demo-photos.py              # every missing slot
     python3 scripts/generate-demo-photos.py salon        # one category
     python3 scripts/generate-demo-photos.py salon/hero   # one slot
@@ -19,14 +24,17 @@ Usage:
     python3 scripts/generate-demo-photos.py --force restaurant
 
 Options:
-    --model ID          fal.ai endpoint (default fal-ai/flux-pro/v1.1-ultra)
-    --concurrency N     parallel requests (default 4)
+    --provider NAME     pollinations (default, free) or fal (paid, needs FAL_KEY)
+    --model ID          model to use (default: zimage on pollinations,
+                        fal-ai/flux-pro/v1.1-ultra on fal)
+    --concurrency N     parallel requests (default 2)
     --force             regenerate slots already in the lock file
     --dry-run           print the plan, call nothing
 
 Requires: Python 3.9+, Pillow. Uses only the standard library for HTTP.
 Generated images must come from a model whose terms grant commercial use;
-check fal.ai's and the model's licence before shipping.
+check the model's licence before shipping (Z-Image Turbo and FLUX.1 [schnell]
+are Apache-2.0).
 """
 from __future__ import annotations
 
@@ -36,7 +44,9 @@ import json
 import os
 import sys
 import time
+import zlib
 import urllib.error
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from threading import Lock
@@ -46,12 +56,16 @@ from PIL import Image, ImageOps
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 PROMPTS = os.path.join(ROOT, "scripts", "demo-photo-prompts.json")
 LOCK = os.path.join(ROOT, "scripts", "demo-photos.lock.json")
+POLLINATIONS = "https://gen.pollinations.ai/image"
 QUEUE = "https://queue.fal.run"
-DEFAULT_MODEL = "fal-ai/flux-pro/v1.1-ultra"
+PROVIDERS = {
+    "pollinations": {"env": "POLLINATIONS_KEY", "model": "zimage", "signup": "https://enter.pollinations.ai/keys"},
+    "fal": {"env": "FAL_KEY", "model": "fal-ai/flux-pro/v1.1-ultra", "signup": "https://fal.ai/dashboard/keys"},
+}
 
 # Output size per slot, matching the existing demo assets and the template
-# image boxes. `ratio` is the closest aspect ratio the model accepts; the
-# result is centre-cropped to the exact output size.
+# image boxes. Pollinations renders the exact size; on fal, `ratio` is the
+# closest aspect ratio the model accepts and the result is centre-cropped.
 SLOTS = {
     "hero": {"size": (1800, 1200), "ratio": "3:2"},
     "hero-2": {"size": (1000, 1250), "ratio": "3:4"},
@@ -60,8 +74,8 @@ SLOTS = {
 }
 
 
-def load_key() -> str:
-    key = os.environ.get("FAL_KEY", "").strip()
+def load_key(env: str) -> str:
+    key = os.environ.get(env, "").strip()
     if key:
         return key
     for name in (".env.local", ".env"):
@@ -69,7 +83,7 @@ def load_key() -> str:
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:
                 for line in f:
-                    if line.strip().startswith("FAL_KEY="):
+                    if line.strip().startswith(f"{env}="):
                         return line.split("=", 1)[1].strip().strip("'\"")
     return ""
 
@@ -87,7 +101,24 @@ def request(method: str, url: str, key: str, body: dict | None = None, timeout: 
         raise RuntimeError(f"HTTP {e.code} from {url}: {detail}") from None
 
 
-def generate(model: str, key: str, prompt: str, ratio: str) -> tuple[bytes, int | None]:
+def generate_pollinations(model: str, key: str, prompt: str, size: tuple[int, int], seed: int) -> tuple[bytes, int]:
+    """Render one image with pollinations.ai; the response body is the image."""
+    query = urllib.parse.urlencode({"model": model, "width": size[0], "height": size[1], "seed": seed})
+    url = f"{POLLINATIONS}/{urllib.parse.quote(prompt, safe='')}?{query}"
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {key}"})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as res:
+            kind = res.headers.get("Content-Type", "")
+            body = res.read()
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode(errors="replace")[:400]
+        raise RuntimeError(f"HTTP {e.code} from pollinations: {detail}") from None
+    if not kind.startswith("image/"):
+        raise RuntimeError(f"expected an image, got {kind}: {body[:300]!r}")
+    return body, seed
+
+
+def generate_fal(model: str, key: str, prompt: str, ratio: str) -> tuple[bytes, int | None]:
     """Submit to the fal.ai queue, wait for the result and download the image."""
     payload = {
         "prompt": prompt,
@@ -148,11 +179,14 @@ def plan(prompts: dict, targets: list[str], lock: dict, force: bool) -> list[tup
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("targets", nargs="*", help="category or category/slot (default: everything missing)")
-    ap.add_argument("--model", default=DEFAULT_MODEL)
-    ap.add_argument("--concurrency", type=int, default=4)
+    ap.add_argument("--provider", choices=PROVIDERS, default="pollinations")
+    ap.add_argument("--model", help="model ID (default depends on --provider)")
+    ap.add_argument("--concurrency", type=int, default=2)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
+    provider = PROVIDERS[args.provider]
+    model = args.model or provider["model"]
 
     with open(PROMPTS, encoding="utf-8") as f:
         prompts = json.load(f)
@@ -165,16 +199,20 @@ def main() -> None:
     if not jobs:
         print("Nothing to do — every requested slot already has a generated photo (use --force to redo).")
         return
-    print(f"{len(jobs)} image(s) to generate with {args.model}")
+    print(f"{len(jobs)} image(s) to generate with {args.provider}/{model}")
     if args.dry_run:
         for cat, slot, prompt in jobs:
             w, h = SLOTS[slot]["size"]
             print(f"  {cat}/{slot}  {w}x{h}  {prompt[:90]}…")
         return
 
-    key = load_key()
+    env = provider["env"]
+    key = load_key(env)
     if not key:
-        sys.exit("FAL_KEY is not set. Export it or add FAL_KEY=... to .env.local (never commit it).")
+        sys.exit(
+            f"{env} is not set. Get a key at {provider['signup']}, then export it "
+            f"or add {env}=... to .env.local (never commit it)."
+        )
 
     lock_mutex = Lock()
     failures = []
@@ -185,10 +223,15 @@ def main() -> None:
         last = None
         for attempt in range(3):
             try:
-                raw, seed = generate(args.model, key, prompt, spec["ratio"])
+                if args.provider == "pollinations":
+                    # Stable per-slot seed so a re-run with --force is reproducible.
+                    stable = zlib.crc32(f"{cat}/{slot}".encode()) & 0x7FFFFFFF
+                    raw, seed = generate_pollinations(model, key, prompt, spec["size"], stable)
+                else:
+                    raw, seed = generate_fal(model, key, prompt, spec["ratio"])
                 save(raw, spec["size"], os.path.join(ROOT, "public", "demo", cat, f"{slot}.jpg"))
                 with lock_mutex:
-                    lock[f"{cat}/{slot}"] = {"model": args.model, "seed": seed, "prompt": prompt}
+                    lock[f"{cat}/{slot}"] = {"provider": args.provider, "model": model, "seed": seed, "prompt": prompt}
                     with open(LOCK, "w", encoding="utf-8") as f:
                         json.dump(dict(sorted(lock.items())), f, indent=2)
                         f.write("\n")
