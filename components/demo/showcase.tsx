@@ -32,6 +32,15 @@ const features = [
   { title: "Fast by default", text: "Server components, optimised images and self-hosted fonts. Almost no client-side JavaScript." },
 ];
 
+/** Business shown in each template preview (matches /public/showcase/<template>.jpg). */
+const previewBusiness: Record<string, string> = {
+  modern: "restaurant",
+  editorial: "fashion",
+  minimal: "real-estate",
+  bold: "logistics",
+  luxury: "salon",
+};
+
 const steps = [
   ["Install", "pnpm install"],
   ["Choose a template", 'template: "editorial"'],
@@ -105,6 +114,7 @@ export function Showcase() {
             {["salon", "restaurant", "shortlet"].map((slug, i) => (
               <Link
                 key={slug}
+                aria-label={`View the ${slug} demo website`}
                 href={`/demo/${slug === "restaurant" ? "restaurant/modern" : slug === "salon" ? "salon/luxury" : "shortlet/minimal"}`}
                 className={
                   i === 1
@@ -199,7 +209,7 @@ export function Showcase() {
             <ol className="mt-14 space-y-5">
               {templateList.map((template, index) => (
                 <li key={template.id} className="grid gap-6 rounded-media border border-line p-4 sm:p-5 lg:grid-cols-12 lg:items-center lg:gap-10">
-                  <Link href={`/demo/restaurant/${template.id}`} className="group block lg:col-span-7" tabIndex={-1} aria-hidden="true">
+                  <Link href={`/demo/${previewBusiness[template.id]}/${template.id}`} className="group block lg:col-span-7" tabIndex={-1} aria-hidden="true">
                     <div className="relative aspect-[16/10] overflow-hidden rounded-card border border-line bg-surface">
                       <Image
                         src={`/showcase/${template.id}.jpg`}

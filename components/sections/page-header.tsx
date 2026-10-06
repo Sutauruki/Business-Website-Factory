@@ -28,7 +28,7 @@ export function PageHeader({ site, name, path, title, intro, image }: PageHeader
         <div className="container-site pt-40 pb-20 text-center sm:pt-48 sm:pb-28">
           <Breadcrumbs site={site} current={name} path={path} className="flex justify-center text-[0.68rem] tracking-[0.28em] uppercase" />
           <h1 className="mx-auto mt-8 max-w-4xl font-display text-5xl leading-[1.02] font-light sm:text-7xl">
-            <RichTitle text={title} template={t} />
+            <RichTitle text={title} template={t} tone="dark" />
           </h1>
           {intro ? <p className="mx-auto mt-6 max-w-xl leading-[1.9] font-light text-ink-fg/80">{intro}</p> : null}
         </div>
@@ -72,7 +72,7 @@ export function PageHeader({ site, name, path, title, intro, image }: PageHeader
         <div className="container-site py-14 sm:py-20">
           <Breadcrumbs site={site} current={name} path={path} className="font-semibold text-ink-fg/80" />
           <h1 className="mt-6 max-w-4xl text-[2.8rem] leading-[0.95] font-extrabold tracking-[-0.04em] sm:text-7xl">
-            <RichTitle text={title} template={t} />
+            <RichTitle text={title} template={t} tone="dark" />
           </h1>
           {intro ? <p className="mt-6 max-w-2xl text-lg text-ink-fg/80">{intro}</p> : null}
         </div>

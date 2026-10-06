@@ -19,7 +19,7 @@ export function AnnouncementBar({ site }: { site: ResolvedSite }) {
   const link = announcement.link ? resolveHref(site, announcement.link.href) : null;
 
   return (
-    <div className={cn("relative z-30", styles[site.template.id])}>
+    <aside aria-label="Announcement" className={cn("relative z-30", styles[site.template.id])}>
       <p className="container-site flex min-h-10 flex-wrap items-center justify-center gap-x-3 gap-y-1 py-2 text-center">
         <span>{announcement.text}</span>
         {announcement.link && link ? (
@@ -28,6 +28,6 @@ export function AnnouncementBar({ site }: { site: ResolvedSite }) {
           </SmartLink>
         ) : null}
       </p>
-    </div>
+    </aside>
   );
 }

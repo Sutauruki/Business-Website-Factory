@@ -36,7 +36,11 @@ export function ModernHeader({ site }: { site: ResolvedSite }) {
             </ul>
           </nav>
           <div className="flex items-center gap-2">
-            {site.navigation.cta ? <CtaButton site={site} cta={site.navigation.cta} className="hidden h-10 px-5 text-sm sm:inline-flex" /> : null}
+            {site.navigation.cta ? (
+              <span className="hidden sm:block">
+                <CtaButton site={site} cta={site.navigation.cta} className="h-10 px-5 text-sm" />
+              </span>
+            ) : null}
             <MobileNav
               title={site.business.name}
               items={nav.items}
@@ -60,7 +64,7 @@ export function ModernHero({ site }: { site: ResolvedSite }) {
       <div className="container-site grid items-center gap-10 pt-10 pb-16 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-16 lg:pb-24">
         <div>
           {hero.eyebrow ? (
-            <p className="mb-6 inline-flex items-center gap-2 rounded-btn bg-primary/10 px-3.5 py-1.5 text-sm font-semibold text-primary">
+            <p className="mb-6 inline-flex items-center gap-2 rounded-btn bg-primary/10 px-3.5 py-1.5 text-sm font-semibold text-fg">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
               {hero.eyebrow}
             </p>
@@ -152,7 +156,7 @@ export function ModernFooter({ site }: { site: ResolvedSite }) {
         ) : null}
       </div>
       <div className="border-t border-ink-fg/10">
-        <div className="container-site flex flex-col gap-2 py-6 text-sm text-ink-fg/55 sm:flex-row sm:justify-between">
+        <div className="container-site flex flex-col gap-2 py-6 text-sm text-ink-fg/70 sm:flex-row sm:justify-between">
           <p>
             © {currentYear} {business.name}. All rights reserved.
           </p>

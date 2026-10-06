@@ -47,7 +47,9 @@ export function BoldHeader({ site }: { site: ResolvedSite }) {
               </a>
             ) : null}
             {site.navigation.cta ? (
-              <CtaButton site={site} cta={site.navigation.cta} className="hidden h-11 px-5 text-sm shadow-[3px_3px_0_0_var(--brand-ink)] sm:inline-flex" />
+              <span className="hidden sm:block">
+                <CtaButton site={site} cta={site.navigation.cta} className="h-11 px-5 text-sm shadow-[3px_3px_0_0_var(--brand-ink)]" />
+              </span>
             ) : null}
             <MobileNav
               title={site.business.name}
@@ -77,7 +79,7 @@ export function BoldHero({ site }: { site: ResolvedSite }) {
           <h1 id="hero-title" className="text-[2.9rem] leading-[0.95] font-extrabold tracking-[-0.045em] sm:text-7xl lg:text-[5.6rem]">
             <RichTitle text={hero.title} template="bold" />
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed font-medium opacity-90 sm:text-xl">{hero.subtitle}</p>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed font-medium sm:text-xl">{hero.subtitle}</p>
           <div className="mt-9 flex flex-col gap-4 sm:flex-row">
             <CtaButton site={site} cta={hero.primaryCta} tone="dark" />
             {hero.secondaryCta ? <CtaButton site={site} cta={hero.secondaryCta} variant="secondary" tone="dark" /> : null}
@@ -119,7 +121,7 @@ function MobileActionBar({ site }: { site: ResolvedSite }) {
   const wa = whatsappHref(site);
   if (!phone && !wa) return null;
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 grid border-t-2 border-ink bg-bg pb-[env(safe-area-inset-bottom)] md:hidden" style={{ gridTemplateColumns: phone && wa ? "1fr 1fr" : "1fr" }}>
+    <div className="fixed inset-x-0 bottom-0 z-40 grid border-t-2 border-ink bg-bg pb-[env(safe-area-inset-bottom)] text-fg md:hidden" style={{ gridTemplateColumns: phone && wa ? "1fr 1fr" : "1fr" }}>
       {phone ? (
         <a href={telHref(phone)} className="flex h-14 items-center justify-center gap-2 font-extrabold">
           <Icon name="phone" className="size-5" />
@@ -180,7 +182,7 @@ export function BoldFooter({ site }: { site: ResolvedSite }) {
           <SocialLinks site={site} className="mt-6 -ml-2.5" />
         </div>
       </div>
-      <div className="container-site flex flex-col gap-2 border-t-2 border-ink-fg/15 py-6 text-sm text-ink-fg/55 sm:flex-row sm:justify-between">
+      <div className="container-site flex flex-col gap-2 border-t-2 border-ink-fg/15 py-6 text-sm text-ink-fg/70 sm:flex-row sm:justify-between">
         <p>
           © {currentYear} {business.name}
         </p>

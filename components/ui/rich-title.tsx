@@ -8,21 +8,34 @@
 import type { TemplateId } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-const emphasis: Record<TemplateId, string> = {
-  modern: "text-primary",
-  editorial: "italic font-normal text-primary",
-  minimal: "text-muted",
-  bold: "relative inline-block bg-accent px-[0.12em] text-accent-fg [box-decoration-break:clone]",
-  luxury: "italic text-accent",
+// Emphasis styles per template, for light and dark backgrounds.
+const emphasis: Record<TemplateId, { light: string; dark: string }> = {
+  modern: { light: "text-primary", dark: "text-accent" },
+  editorial: { light: "italic font-normal text-primary", dark: "italic font-normal text-accent" },
+  minimal: { light: "text-muted", dark: "opacity-75" },
+  bold: {
+    light: "relative inline-block bg-accent px-[0.12em] text-accent-fg [box-decoration-break:clone]",
+    dark: "relative inline-block bg-accent px-[0.12em] text-accent-fg [box-decoration-break:clone]",
+  },
+  luxury: { light: "italic text-primary", dark: "italic text-accent" },
 };
 
-export function RichTitle({ text, template, className }: { text: string; template: TemplateId; className?: string }) {
+export function RichTitle({
+  text,
+  template,
+  tone = "light",
+}: {
+  text: string;
+  template: TemplateId;
+  /** Background the title sits on — emphasis colours adapt for contrast. */
+  tone?: "light" | "dark";
+}) {
   const parts = text.split(/(\*[^*]+\*)/g).filter(Boolean);
   return (
     <>
       {parts.map((part, index) =>
         part.startsWith("*") && part.endsWith("*") ? (
-          <em key={index} className={cn("not-italic", emphasis[template], className)}>
+          <em key={index} className={cn(!emphasis[template][tone].includes("italic") && "not-italic", emphasis[template][tone])}>
             {part.slice(1, -1)}
           </em>
         ) : (

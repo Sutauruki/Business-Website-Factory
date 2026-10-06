@@ -43,7 +43,7 @@ export function TeamSection({ site, index }: SectionProps) {
     modern: { tone: "default" as const, card: "", name: "mt-4 text-lg font-bold", role: "text-sm text-primary font-medium", media: "rounded-card" },
     editorial: { tone: "default" as const, card: "", name: "mt-4 font-display text-2xl font-light", role: "text-[0.72rem] tracking-[0.16em] uppercase text-muted mt-1", media: "" },
     bold: { tone: "surface" as const, card: "rounded-card border-2 border-ink bg-bg overflow-hidden", name: "px-4 pt-4 text-lg font-extrabold", role: "px-4 pb-4 text-sm text-muted", media: "border-b-2 border-ink" },
-    luxury: { tone: "dark" as const, card: "text-center", name: "mt-5 font-display text-2xl font-light", role: "mt-1 text-[0.68rem] tracking-[0.28em] uppercase text-ink-fg/60", media: "" },
+    luxury: { tone: "dark" as const, card: "text-center", name: "mt-5 font-display text-2xl font-light", role: "mt-1 text-[0.68rem] tracking-[0.28em] uppercase text-ink-fg/75", media: "" },
   }[t];
 
   return (

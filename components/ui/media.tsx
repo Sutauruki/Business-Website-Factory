@@ -22,7 +22,7 @@ interface MediaProps {
 
 export function Media({ image, aspect, sizes, className, imageClassName, priority, decorative }: MediaProps) {
   return (
-    <div className={cn("relative overflow-hidden bg-surface", aspect, className)}>
+    <div className={cn(!/\babsolute\b/.test(className ?? "") && "relative", "overflow-hidden bg-surface", aspect, className)}>
       <Image
         src={image.src}
         alt={decorative ? "" : image.alt}

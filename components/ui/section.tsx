@@ -96,7 +96,7 @@ export function SectionHeader({
             id={`${id}-title`}
             className="text-[2.1rem] leading-[1.05] font-light tracking-[-0.02em] sm:text-5xl lg:col-span-7 lg:text-[3.6rem]"
           >
-            <RichTitle text={heading.title} template={t} />
+            <RichTitle text={heading.title} template={t} tone={onDark ? "dark" : "light"} />
           </Tag>
           {heading.intro ? (
             <p className={cn("max-w-md self-end text-base leading-relaxed lg:col-span-4 lg:col-start-9", mutedText)}>
@@ -114,7 +114,7 @@ export function SectionHeader({
         <p className={cn("text-sm lg:col-span-3", mutedText)}>{heading.eyebrow ?? ""}</p>
         <div className="lg:col-span-9">
           <Tag id={`${id}-title`} className="max-w-3xl text-3xl leading-[1.1] font-medium tracking-[-0.03em] sm:text-4xl">
-            <RichTitle text={heading.title} template={t} />
+            <RichTitle text={heading.title} template={t} tone={onDark ? "dark" : "light"} />
           </Tag>
           {heading.intro ? <p className={cn("mt-5 max-w-2xl text-base leading-relaxed", mutedText)}>{heading.intro}</p> : null}
           {aside ? <div className="mt-6">{aside}</div> : null}
@@ -147,7 +147,7 @@ export function SectionHeader({
             id={`${id}-title`}
             className="text-[2.25rem] leading-[0.98] font-extrabold tracking-[-0.035em] sm:text-5xl lg:text-6xl"
           >
-            <RichTitle text={heading.title} template={t} />
+            <RichTitle text={heading.title} template={t} tone={onDark ? "dark" : "light"} />
           </Tag>
           {heading.intro ? <p className={cn("mt-5 max-w-2xl text-lg leading-relaxed", mutedText)}>{heading.intro}</p> : null}
         </div>
@@ -167,7 +167,7 @@ export function SectionHeader({
           </p>
         ) : null}
         <Tag id={`${id}-title`} className="text-[2.5rem] leading-[1.02] font-light tracking-[-0.01em] sm:text-6xl lg:text-[4.25rem]">
-          <RichTitle text={heading.title} template={t} />
+          <RichTitle text={heading.title} template={t} tone={onDark ? "dark" : "light"} />
         </Tag>
         {heading.intro ? (
           <p className={cn("mt-6 text-base leading-[1.8] font-light", centered && "mx-auto max-w-xl", mutedText)}>{heading.intro}</p>
@@ -191,7 +191,7 @@ export function SectionHeader({
           <p className={cn("mb-4 text-sm font-semibold", onDark ? "text-accent" : "text-primary")}>{heading.eyebrow}</p>
         ) : null}
         <Tag id={`${id}-title`} className="text-[2rem] leading-[1.1] font-bold tracking-[-0.025em] sm:text-[2.6rem]">
-          <RichTitle text={heading.title} template={t} />
+          <RichTitle text={heading.title} template={t} tone={onDark ? "dark" : "light"} />
         </Tag>
         {heading.intro ? <p className={cn("mt-4 text-lg leading-relaxed", mutedText)}>{heading.intro}</p> : null}
       </div>

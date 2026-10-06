@@ -28,7 +28,7 @@ export function ProductsSection({ site, index }: SectionProps) {
       <Section site={site} id="products" tone="surface">
         <div className="container-site">
           <SectionHeader site={site} id="products" heading={heading} index={index} />
-          <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className={cn("grid gap-x-6 gap-y-12 sm:grid-cols-2", products.items.length % 4 === 0 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
             {products.items.map((item) => {
               const link = orderLink(site, item);
               return (
@@ -131,7 +131,7 @@ export function ProductsSection({ site, index }: SectionProps) {
         <div className="container-site">
           <SectionHeader site={site} id="products" heading={heading} tone="dark" />
         </div>
-        <ul className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:px-8 lg:container-site lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible">
+        <ul className="no-scrollbar relative flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:px-8 lg:container-site lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible">
           {products.items.map((item) => {
             const link = orderLink(site, item);
             return (
@@ -139,7 +139,7 @@ export function ProductsSection({ site, index }: SectionProps) {
                 <Media image={item.image} aspect="aspect-[2/3]" sizes="(min-width: 1024px) 25vw, 70vw" />
                 <h3 className="mt-5 font-display text-2xl font-light">{item.name}</h3>
                 <div className="mt-2 flex items-center justify-between gap-4 text-[0.7rem] tracking-[0.24em] uppercase">
-                  <span className="text-ink-fg/70">{item.price}</span>
+                  <span className="text-ink-fg/85">{item.price}</span>
                   <SmartLink href={link.href} external={link.external} className="text-accent underline-offset-8 hover:underline">
                     {label}
                     <span className="sr-only"> {item.name}</span>

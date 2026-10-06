@@ -53,7 +53,7 @@ export const logisticsDemo: DemoPreset = {
     announcement: { text: "Same-day delivery across Lagos — book before 2pm." },
     hero: {
       eyebrow: "Lagos & nationwide",
-      title: "Delivered *today*. Not someday.",
+      title: "Delivered *today.* Not someday.",
       subtitle: "Same-day dispatch across Lagos and interstate delivery to 30+ cities, with live updates on WhatsApp.",
       image: img(c, "hero", "Stacked parcels and shipping boxes"),
       primaryCta: { label: "Book a pickup", action: "whatsapp", message: "Hello, I'd like to book a pickup." },

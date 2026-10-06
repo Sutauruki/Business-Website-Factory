@@ -20,11 +20,11 @@ export function Breadcrumbs({ site, current, path, className }: { site: Resolved
     <nav aria-label="Breadcrumb" className={cn("text-sm", className)}>
       <ol className="flex flex-wrap items-center gap-2">
         <li>
-          <Link href={homeHref} className="opacity-70 transition-opacity hover:opacity-100">
+          <Link href={homeHref} className="underline decoration-current/30 underline-offset-4 hover:decoration-current">
             Home
           </Link>
         </li>
-        <li aria-hidden="true" className="opacity-40">
+        <li aria-hidden="true" className="opacity-60">
           /
         </li>
         <li>

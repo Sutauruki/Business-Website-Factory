@@ -95,7 +95,7 @@ export function BlogSection({ site, index }: SectionProps) {
             <article key={post.title} className={cn("relative flex flex-col", card.article)}>
               <Media image={post.image} aspect={t === "luxury" ? "aspect-[4/5]" : "aspect-[16/10]"} sizes="(min-width: 768px) 33vw, 100vw" />
               <div className={cn("flex flex-1 flex-col", card.body)}>
-                <p className={cn("text-sm", t === "luxury" ? "text-[0.68rem] tracking-[0.28em] text-ink-fg/60 uppercase" : "text-muted")}>
+                <p className={cn("text-sm", t === "luxury" ? "text-[0.68rem] tracking-[0.28em] text-ink-fg/75 uppercase" : "text-muted")}>
                   {t === "bold" && post.category ? (
                     <span className="mr-2 rounded-chip bg-accent px-2 py-0.5 text-xs font-bold text-accent-fg">{post.category}</span>
                   ) : null}

@@ -82,7 +82,7 @@ export function ContactForm({ businessName, whatsappNumber, email, endpoint, top
         </div>
         <div className="grid gap-2">
           <label htmlFor={`${id}-phone`} className={classes.label}>
-            Phone <span className="opacity-60">(optional)</span>
+            Phone <span className="font-normal">(optional)</span>
           </label>
           <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" inputMode="tel" className={classes.field} />
         </div>

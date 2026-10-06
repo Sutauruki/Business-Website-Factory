@@ -20,7 +20,7 @@ export function AboutSection({ site, index, context = "home" }: SectionProps) {
           <SectionHeader site={site} id="about" heading={{ eyebrow: about.eyebrow, title: about.title }} index={index} />
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
             <figure className="lg:col-span-5">
-              <Media image={about.image} aspect="aspect-[4/5]" sizes="(min-width: 1024px) 40vw, 100vw" />
+              <Media image={about.image} aspect="aspect-[4/5]" sizes="(min-width: 1024px) 40vw, 100vw" decorative />
               <figcaption className="mt-3 text-sm text-muted italic">{about.image.alt}</figcaption>
             </figure>
             <div className="lg:col-span-6 lg:col-start-7">

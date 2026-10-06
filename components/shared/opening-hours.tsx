@@ -16,7 +16,7 @@ export function OpeningHoursList({
     <dl className={cn("space-y-2 text-sm", className)}>
       {hours.map((entry) => (
         <div key={entry.days} className={cn("flex items-baseline justify-between gap-6", rowClassName)}>
-          <dt className="opacity-80">{entry.days}</dt>
+          <dt>{entry.days}</dt>
           <dd className="text-right font-medium tabular-nums">{entry.hours}</dd>
         </div>
       ))}

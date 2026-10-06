@@ -35,7 +35,7 @@ function SignUp({ site, tone }: { site: ResolvedSite; tone: "light" | "dark" }) 
         required
         autoComplete="email"
         placeholder="Your email address"
-        className={cn(classes.field, "flex-1", tone === "dark" && t !== "luxury" && "border-ink-fg/30 bg-transparent text-ink-fg placeholder:text-ink-fg/60")}
+        className={cn(classes.field, "flex-1", tone === "dark" && t !== "luxury" && "border-ink-fg/30 bg-transparent text-ink-fg placeholder:text-ink-fg/75")}
       />
       <button type="submit" className={cn(buttonClass(t, "primary", tone), "cursor-pointer")}>
         Subscribe

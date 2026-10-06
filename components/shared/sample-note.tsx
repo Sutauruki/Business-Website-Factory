@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 export function SampleNote({ site, className, children }: { site: ResolvedSite; className?: string; children?: React.ReactNode }) {
   if (!site.isDemo) return null;
   return (
-    <p className={cn("mt-8 text-xs opacity-60", className)}>
+    <p className={cn("mt-8 text-xs", className)}>
       {children ?? "Sample content for demonstration — replace with your client's real information."}
     </p>
   );

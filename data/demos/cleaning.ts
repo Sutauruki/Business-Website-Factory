@@ -30,7 +30,7 @@ export const cleaningDemo: DemoPreset = {
   },
   theme: {
     colors: {
-      primary: "#1f8a7c",
+      primary: "#16695f",
       accent: "#f4c94e",
       background: "#f8fcfc",
       surface: "#e8f4f4",

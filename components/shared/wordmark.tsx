@@ -14,7 +14,7 @@ const wordmarkStyles: Record<TemplateId, string> = {
   editorial: "font-display text-[1.6rem] font-normal tracking-[-0.02em] sm:text-[1.9rem]",
   minimal: "font-display text-[1.05rem] font-semibold tracking-[-0.02em]",
   bold: "font-display text-[1.3rem] font-extrabold uppercase tracking-[-0.02em]",
-  luxury: "font-display text-[1.45rem] font-normal uppercase tracking-[0.22em]",
+  luxury: "font-display text-[1.1rem] font-normal uppercase tracking-[0.14em] sm:text-[1.45rem] sm:tracking-[0.22em]",
 };
 
 interface WordmarkProps {
@@ -40,13 +40,13 @@ export function Wordmark({ site, onDark, className, asText }: WordmarkProps) {
       priority
     />
   ) : (
-    <span className={cn("leading-none whitespace-nowrap", wordmarkStyles[site.template.id])}>{business.name}</span>
+    <span className={cn("block leading-[1.05] text-balance", wordmarkStyles[site.template.id])}>{business.name}</span>
   );
 
   if (asText) return <span className={className}>{content}</span>;
 
   return (
-    <Link href={sitePath(site, "/")} className={cn("inline-flex items-center", className)} aria-label={`${business.name} — home`}>
+    <Link href={sitePath(site, "/")} className={cn("inline-flex min-w-0 items-center", className)} aria-label={`${business.name} — home`}>
       {content}
     </Link>
   );

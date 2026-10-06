@@ -93,7 +93,7 @@ export function EditorialHero({ site }: { site: ResolvedSite }) {
         </div>
       </div>
       <figure className="mt-12 lg:mt-16">
-        <Media image={hero.image} aspect="aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]" sizes="100vw" priority />
+        <Media image={hero.image} aspect="aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]" sizes="100vw" priority decorative />
         <figcaption className="mt-4 flex flex-col gap-3 text-sm text-muted sm:flex-row sm:items-baseline sm:justify-between">
           <span className="italic">{hero.image.alt}</span>
           {hero.highlights?.length ? (

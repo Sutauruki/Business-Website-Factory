@@ -63,7 +63,7 @@ export function LuxuryHero({ site }: { site: ResolvedSite }) {
   return (
     <section aria-labelledby="hero-title" data-tone="dark" className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-ink text-ink-fg">
       <Media image={hero.image} sizes="100vw" priority className="absolute inset-0 -z-20" />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/25 to-black/75" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-black/60 via-black/45 to-black/80" />
       <div className="container-site pt-40 pb-14 text-center sm:pb-20">
         {hero.eyebrow ? (
           <p className="flex items-center justify-center gap-4 text-[0.7rem] tracking-[0.34em] text-white/85 uppercase">
@@ -73,7 +73,7 @@ export function LuxuryHero({ site }: { site: ResolvedSite }) {
           </p>
         ) : null}
         <h1 id="hero-title" className="mx-auto mt-8 max-w-5xl font-display text-[3.1rem] leading-[0.98] font-light text-white sm:text-7xl lg:text-[6.6rem]">
-          <RichTitle text={hero.title} template="luxury" />
+          <RichTitle text={hero.title} template="luxury" tone="dark" />
         </h1>
         <p className="mx-auto mt-7 max-w-xl text-base leading-[1.9] font-light text-white/85 sm:text-lg">{hero.subtitle}</p>
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -119,7 +119,7 @@ export function LuxuryFooter({ site }: { site: ResolvedSite }) {
           <OpeningHoursList hours={business.openingHours} className="mx-auto w-full max-w-xs" />
         </div>
         <SocialLinks site={site} className="mt-12 justify-center" />
-        <p className="mt-10 text-[0.68rem] tracking-[0.24em] text-ink-fg/45 uppercase">
+        <p className="mt-10 text-[0.68rem] tracking-[0.24em] text-ink-fg/70 uppercase">
           © {currentYear} {business.name}
           {business.legalLine ? ` · ${business.legalLine}` : ""}
         </p>

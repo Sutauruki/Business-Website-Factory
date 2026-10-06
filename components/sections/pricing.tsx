@@ -15,7 +15,7 @@ export function PricingSection({ site, index }: SectionProps) {
   const t = site.template.id;
   const heading = { eyebrow: pricing.eyebrow, title: pricing.title, intro: pricing.intro };
   const cols = pricing.plans.length >= 3 ? "lg:grid-cols-3" : "lg:grid-cols-2 lg:max-w-4xl lg:mx-auto";
-  const note = pricing.note ? <p className="mt-10 text-center text-sm opacity-70">{pricing.note}</p> : null;
+  const note = pricing.note ? <p className="mt-10 text-center text-sm opacity-80">{pricing.note}</p> : null;
 
   if (t === "editorial") {
     return (
@@ -108,7 +108,7 @@ export function PricingSection({ site, index }: SectionProps) {
                 {plan.description ? <p className="mt-2 text-sm opacity-80">{plan.description}</p> : null}
                 <p className="mt-6 font-display text-5xl font-extrabold tracking-[-0.04em]">
                   {plan.price}
-                  {plan.period ? <span className="ml-1 text-base font-semibold opacity-75">{plan.period}</span> : null}
+                  {plan.period ? <span className="ml-1 text-base font-semibold">{plan.period}</span> : null}
                 </p>
                 <ul className="mt-6 flex-1 space-y-3">
                   {plan.features.map((feature) => (
@@ -144,7 +144,7 @@ export function PricingSection({ site, index }: SectionProps) {
               <article key={plan.name} className="flex flex-col bg-ink p-8 text-center sm:p-10">
                 <h3 className="text-[0.7rem] tracking-[0.32em] text-accent uppercase">{plan.name}</h3>
                 <p className="mt-6 font-display text-5xl font-light">{plan.price}</p>
-                {plan.period ? <p className="mt-2 text-[0.7rem] tracking-[0.24em] text-ink-fg/60 uppercase">{plan.period}</p> : null}
+                {plan.period ? <p className="mt-2 text-[0.7rem] tracking-[0.24em] text-ink-fg/75 uppercase">{plan.period}</p> : null}
                 {plan.description ? <p className="mx-auto mt-6 max-w-xs text-sm leading-[1.8] font-light text-ink-fg/70">{plan.description}</p> : null}
                 <ul className="mt-8 flex-1 space-y-3 text-sm font-light text-ink-fg/85">
                   {plan.features.map((feature) => (
@@ -182,7 +182,7 @@ export function PricingSection({ site, index }: SectionProps) {
               {plan.description ? <p className="mt-2 text-sm opacity-75">{plan.description}</p> : null}
               <p className="mt-6 font-display text-4xl font-extrabold tracking-[-0.03em]">
                 {plan.price}
-                {plan.period ? <span className="ml-1.5 text-base font-medium opacity-70">{plan.period}</span> : null}
+                {plan.period ? <span className="ml-1.5 text-base font-medium opacity-80">{plan.period}</span> : null}
               </p>
               <ul className="mt-6 flex-1 space-y-3 text-[0.95rem]">
                 {plan.features.map((feature) => (

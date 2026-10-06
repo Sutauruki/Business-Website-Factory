@@ -22,7 +22,7 @@ export function CtaSection({ site }: SectionProps) {
         <div className="container-site text-center">
           {cta.eyebrow ? <p className="text-[0.75rem] font-semibold tracking-[0.16em] uppercase opacity-70">{cta.eyebrow}</p> : null}
           <h2 id="cta-title" className="mx-auto mt-6 max-w-4xl font-display text-[2.4rem] leading-[1.05] font-light tracking-[-0.02em] sm:text-6xl lg:text-7xl">
-            <RichTitle text={cta.title} template={t} className="text-accent" />
+            <RichTitle text={cta.title} template={t} tone="dark" />
           </h2>
           {cta.intro ? <p className="mx-auto mt-6 max-w-xl text-lg opacity-75">{cta.intro}</p> : null}
           {buttons("dark", "mt-10 items-center justify-center")}
@@ -72,7 +72,7 @@ export function CtaSection({ site }: SectionProps) {
         <div className="container-narrow py-28 text-center sm:py-40">
           {cta.eyebrow ? <p className="text-[0.7rem] tracking-[0.32em] text-ink-fg/80 uppercase">{cta.eyebrow}</p> : null}
           <h2 id="cta-title" className="mt-6 font-display text-[2.6rem] leading-[1.02] font-light sm:text-7xl">
-            <RichTitle text={cta.title} template={t} />
+            <RichTitle text={cta.title} template={t} tone="dark" />
           </h2>
           {cta.intro ? <p className="mx-auto mt-6 max-w-lg leading-[1.9] font-light text-ink-fg/80">{cta.intro}</p> : null}
           {buttons("dark", "mt-12 items-center justify-center")}
@@ -88,7 +88,7 @@ export function CtaSection({ site }: SectionProps) {
           <div className="p-8 sm:p-12 lg:p-16">
             {cta.eyebrow ? <p className="mb-4 text-sm font-semibold text-accent">{cta.eyebrow}</p> : null}
             <h2 id="cta-title" className="text-3xl leading-[1.1] font-bold tracking-[-0.025em] sm:text-[2.6rem]">
-              <RichTitle text={cta.title} template={t} className="text-accent" />
+              <RichTitle text={cta.title} template={t} tone="dark" />
             </h2>
             {cta.intro ? <p className="mt-4 text-lg text-ink-fg/75">{cta.intro}</p> : null}
             {buttons("dark", "mt-8")}

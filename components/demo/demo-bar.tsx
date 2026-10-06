@@ -9,7 +9,7 @@ import { demoList } from "@/data/demos";
 import type { ResolvedSite } from "@/lib/resolve-site";
 
 const panel =
-  "absolute top-full left-0 z-50 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-lg border border-white/10 bg-[#16171a] p-1.5 shadow-2xl";
+  "absolute top-full z-50 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-lg border border-white/10 bg-[#16171a] p-1.5 shadow-2xl";
 const itemBase = "flex items-center justify-between rounded-md px-3 py-2 text-[0.82rem] hover:bg-white/10";
 const trigger =
   "flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-white/15 px-2.5 text-[0.8rem] font-medium hover:border-white/40";
@@ -28,7 +28,7 @@ export function DemoBar({ site }: { site: ResolvedSite }) {
   const slug = site.demo.slug;
 
   return (
-    <div className="relative z-50 bg-[#0d0e10] font-sans text-white" style={{ fontFamily: "var(--font-inter), system-ui, sans-serif" }}>
+    <aside aria-label="Demo controls" className="relative z-50 bg-[#0d0e10] font-sans text-white" style={{ fontFamily: "var(--font-inter), system-ui, sans-serif" }}>
       <div className="mx-auto flex max-w-[90rem] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 sm:px-6">
         <Link href="/" className="mr-auto flex items-center gap-2 text-[0.8rem] font-semibold">
           <span aria-hidden="true" className="inline-flex size-5 items-center justify-center rounded bg-white text-[0.6rem] font-black text-black">
@@ -43,7 +43,7 @@ export function DemoBar({ site }: { site: ResolvedSite }) {
             <span className="text-white/60">Business:</span> {site.demo.label}
             <Chevron />
           </summary>
-          <ul className={panel}>
+          <ul className={`${panel} left-0`}>
             {demoList.map((demo) => (
               <li key={demo.slug}>
                 <Link
@@ -64,7 +64,7 @@ export function DemoBar({ site }: { site: ResolvedSite }) {
             <span className="text-white/60">Template:</span> {site.template.name}
             <Chevron />
           </summary>
-          <ul className={`${panel} sm:right-0 sm:left-auto`}>
+          <ul className={`${panel} right-0`}>
             {templateList.map((template) => (
               <li key={template.id}>
                 <Link
@@ -83,6 +83,6 @@ export function DemoBar({ site }: { site: ResolvedSite }) {
       <p className="border-t border-white/10 px-4 py-1.5 text-center text-[0.7rem] text-white/55">
         All names, reviews, prices and figures on this page are placeholder demo content.
       </p>
-    </div>
+    </aside>
   );
 }

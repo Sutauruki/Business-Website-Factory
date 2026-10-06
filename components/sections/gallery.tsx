@@ -34,7 +34,7 @@ export function GallerySection({ site, index, context = "home" }: SectionProps) 
             {images.map((image, i) => (
               <li key={image.src + i} className={cn("col-span-12", pattern[i % pattern.length].split(" ")[0])}>
                 <figure>
-                  <Media image={image} aspect={pattern[i % pattern.length].split(" ")[1]} sizes="(min-width: 640px) 60vw, 100vw" />
+                  <Media image={image} aspect={pattern[i % pattern.length].split(" ")[1]} sizes="(min-width: 640px) 60vw, 100vw" decorative />
                   <figcaption className="mt-3 text-sm text-muted italic">{image.alt}</figcaption>
                 </figure>
               </li>
@@ -68,7 +68,7 @@ export function GallerySection({ site, index, context = "home" }: SectionProps) 
         <div className="container-site">
           <SectionHeader site={site} id="gallery" heading={heading} aside={viewAll ? <ArrowLink href={viewAll} className="text-lg font-bold">See more photos</ArrowLink> : null} />
         </div>
-        <ul className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:px-8 lg:container-site lg:grid lg:grid-cols-3 lg:overflow-visible">
+        <ul className="no-scrollbar relative flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:px-8 lg:container-site lg:grid lg:grid-cols-3 lg:overflow-visible">
           {images.map((image, i) => (
             <li key={image.src + i} className="w-[78%] shrink-0 snap-start sm:w-[45%] lg:w-auto">
               <Media image={image} aspect="aspect-square" sizes="(min-width: 1024px) 33vw, 80vw" className="rounded-card border-2 border-ink" />
