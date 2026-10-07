@@ -39,6 +39,12 @@ const itemStyles: Record<TemplateId, { item: string; summary: string; answer: st
     answer: "pb-6 leading-relaxed text-muted font-medium",
     icon: "rounded-chip bg-accent text-accent-fg size-7 p-1",
   },
+  worship: {
+    item: "rounded-card bg-surface px-5 shadow-[0_14px_36px_-30px_rgb(0_0_0/0.5)] sm:px-7",
+    summary: "py-6 text-lg font-extrabold tracking-[-0.01em]",
+    answer: "pb-7 leading-relaxed text-muted",
+    icon: "size-8 rounded-full bg-accent p-1.5 text-accent-fg",
+  },
   luxury: {
     item: "border-b border-line",
     summary: "py-7 font-display text-2xl font-light",
@@ -50,7 +56,7 @@ const itemStyles: Record<TemplateId, { item: string; summary: string; answer: st
 function FaqList({ items, template }: { items: FaqItem[]; template: TemplateId }) {
   const s = itemStyles[template];
   return (
-    <div className={cn(template === "modern" || template === "bold" ? "space-y-3" : "")}>
+    <div className={cn(template === "modern" || template === "bold" || template === "worship" ? "space-y-3" : "")}>
       {items.map((item) => (
         <details key={item.question} className={cn("group", s.item)} data-faq>
           <summary className={cn("flex cursor-pointer items-center justify-between gap-6 text-left", s.summary)}>
@@ -81,13 +87,13 @@ export function FaqSection({ site, index }: SectionProps) {
   // Only the real client site gets FAQ structured data, never demo pages.
   const schema = site.isDemo ? null : <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />;
 
-  if (t === "modern" || t === "bold") {
+  if (t === "modern" || t === "bold" || t === "worship") {
     return (
       <Section site={site} id="faq" tone={t === "bold" ? "surface" : "default"}>
         <div className="container-site grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
-              <SectionHeader site={site} id="faq" heading={heading} className="mb-0 sm:mb-0" />
+              <SectionHeader site={site} id="faq" heading={heading} stacked className="mb-0 sm:mb-0" />
             </div>
           </div>
           <div className="lg:col-span-7">

@@ -1,4 +1,5 @@
 import { SampleNote } from "@/components/shared/sample-note";
+import { Media } from "@/components/ui/media";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { cn } from "@/lib/utils";
 import { Stars, type SectionProps } from "./shared";
@@ -82,6 +83,42 @@ export function TestimonialsSection({ site, index }: SectionProps) {
                   <span className="block font-extrabold">{item.name}</span>
                   {item.role ? <span className="text-sm text-muted">{item.role}</span> : null}
                 </figcaption>
+              </figure>
+            ))}
+          </div>
+          <SampleNote site={site} />
+        </div>
+      </Section>
+    );
+  }
+
+  if (t === "worship") {
+    return (
+      <Section site={site} id="testimonials">
+        <div className="container-site">
+          <SectionHeader site={site} id="testimonials" heading={heading} />
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {testimonials.items.map((item) => (
+              <figure
+                key={item.name + item.quote}
+                className="flex flex-col overflow-hidden rounded-media bg-surface shadow-[0_24px_50px_-34px_rgb(0_0_0/0.45)]"
+              >
+                {item.image ? <Media image={item.image} aspect="aspect-[4/3]" sizes="(min-width: 1024px) 26rem, (min-width: 768px) 50vw, 100vw" /> : null}
+                <div className={cn("relative flex flex-1 flex-col p-6 sm:p-7", item.image && "pt-9")}>
+                  <svg
+                    viewBox="0 0 50 36"
+                    aria-hidden="true"
+                    className={cn("h-9 w-12 fill-current", item.image ? "absolute -top-5 left-6 sm:left-7" : "mb-5")}
+                  >
+                    <path d="M0 36V22.5C0 9.6 6.4 2.1 19.2 0l2.1 5.4C14.6 7.3 11.3 11 11.3 16.5H20V36H0Zm28 0V22.5C28 9.6 34.4 2.1 47.2 0l2.1 5.4c-6.7 1.9-10 5.6-10 11.1H48V36H28Z" />
+                  </svg>
+                  {item.rating ? <Stars rating={item.rating} className="mb-3 text-accent" /> : null}
+                  <blockquote className="flex-1 leading-relaxed text-fg/80">{item.quote}</blockquote>
+                  <figcaption className="mt-6">
+                    <span className="block font-extrabold">{item.name}</span>
+                    {item.role ? <span className="text-sm text-muted">{item.role}</span> : null}
+                  </figcaption>
+                </div>
               </figure>
             ))}
           </div>

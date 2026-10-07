@@ -5,6 +5,7 @@
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { Media } from "@/components/ui/media";
 import { RichTitle } from "@/components/ui/rich-title";
+import { ScriptEyebrow } from "@/components/ui/section";
 import type { ResolvedSite } from "@/lib/resolve-site";
 import type { ImageAsset } from "@/lib/types";
 
@@ -31,6 +32,26 @@ export function PageHeader({ site, name, path, title, intro, image }: PageHeader
             <RichTitle text={title} template={t} tone="dark" />
           </h1>
           {intro ? <p className="mx-auto mt-6 max-w-xl leading-[1.9] font-light text-ink-fg/80">{intro}</p> : null}
+        </div>
+      </header>
+    );
+  }
+
+  if (t === "worship") {
+    return (
+      <header data-tone="dark" className="tex-grunge text-ink-fg">
+        <div className="container-site grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.25fr_1fr] lg:py-24">
+          <div>
+            <Breadcrumbs site={site} current={name} path={path} className="text-sm font-semibold text-ink-fg/75" />
+            <ScriptEyebrow className="mt-8">{name}</ScriptEyebrow>
+            <h1 className="max-w-3xl text-[2.8rem] leading-[1.02] font-extrabold tracking-[-0.04em] sm:text-7xl">
+              <RichTitle text={title} template={t} tone="dark" />
+            </h1>
+            {intro ? <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-fg/75">{intro}</p> : null}
+          </div>
+          {image ? (
+            <Media image={image} aspect="aspect-[4/3]" sizes="(min-width: 1024px) 34rem, 100vw" priority decorative className="hidden rounded-media lg:block" />
+          ) : null}
         </div>
       </header>
     );

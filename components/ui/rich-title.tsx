@@ -18,6 +18,7 @@ const emphasis: Record<TemplateId, { light: string; dark: string }> = {
     dark: "relative inline-block bg-accent px-[0.12em] text-accent-fg [box-decoration-break:clone]",
   },
   luxury: { light: "italic text-accent", dark: "italic text-accent" },
+  worship: { light: "text-primary", dark: "text-accent" },
 };
 
 export function RichTitle({

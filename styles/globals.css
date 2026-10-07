@@ -23,6 +23,7 @@
 
   --font-display: var(--site-font-display);
   --font-sans: var(--site-font-body);
+  --font-script: var(--font-caveat-brush), "Segoe Script", cursive;
 
   --radius-chip: var(--site-radius-sm);
   --radius-card: var(--site-radius-md);
@@ -291,4 +292,49 @@ html:has(dialog[open]) {
 }
 [data-images="template"][data-template="bold"] main img {
   filter: saturate(1.2) contrast(1.05);
+}
+/* Worship: dark sections and full-bleed banners turn photos monochrome. */
+[data-images="template"][data-template="worship"] main :is([data-tone="dark"], [data-mono]) img {
+  filter: grayscale(1) contrast(1.08);
+}
+[data-images="template"][data-template="worship"] main :is([data-tone="dark"], [data-mono]) [data-color] img {
+  filter: none;
+}
+
+/*
+ * Worship template textures
+ * ─────────────────────────
+ * A fine paper grain for light sections and a grungy, chalky finish for
+ * dark ones — both pure CSS (inline SVG noise), no image downloads.
+ */
+@utility tex-paper {
+  background-color: var(--brand-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@utility tex-grunge {
+  background-color: var(--brand-ink);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 60% 70% at 92% 8%, rgb(255 255 255 / 0.1), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 4% 96%, rgb(255 255 255 / 0.05), transparent 70%);
+}
+
+/* Handwritten eyebrow: brand accent, darkened on light backgrounds for contrast. */
+@utility script-accent {
+  color: color-mix(in oklab, var(--brand-accent) 62%, #000);
+  [data-tone="dark"] &,
+  [data-tone="primary"] & {
+    color: var(--brand-accent);
+  }
+}
+
+@keyframes bwf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spin-slow {
+    animation: bwf-spin 18s linear infinite;
+  }
 }

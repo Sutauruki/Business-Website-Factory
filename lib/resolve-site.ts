@@ -48,6 +48,10 @@ export function sectionHasContent(config: SiteConfig, id: SectionId): boolean {
       return Boolean(content.faq?.items.length);
     case "blog":
       return Boolean(content.blog?.posts.length);
+    case "videos":
+      return Boolean(content.videos?.items.length);
+    case "quote":
+      return Boolean(content.quote?.text);
     case "location":
       return Boolean(content.location && (business.contact.mapQuery || business.contact.address));
     case "contact":

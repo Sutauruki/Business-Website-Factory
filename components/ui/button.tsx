@@ -60,6 +60,16 @@ const styles: Record<TemplateId, Record<ButtonVariant, Record<ButtonTone, string
       dark: "h-14 rounded-btn border-2 border-ink-fg/70 px-7 text-base font-bold text-ink-fg hover:border-ink-fg",
     },
   },
+  worship: {
+    primary: {
+      light: "h-12 rounded-chip bg-ink px-7 text-[0.9rem] font-bold text-ink-fg hover:-translate-y-0.5 hover:bg-primary hover:text-primary-fg",
+      dark: "h-12 rounded-chip bg-bg px-7 text-[0.9rem] font-bold text-fg hover:-translate-y-0.5 hover:bg-accent hover:text-accent-fg",
+    },
+    secondary: {
+      light: "h-12 rounded-chip border-[1.5px] border-fg px-7 text-[0.9rem] font-bold text-fg hover:bg-fg hover:text-bg",
+      dark: "h-12 rounded-chip border-[1.5px] border-ink-fg px-7 text-[0.9rem] font-bold text-ink-fg hover:bg-ink-fg hover:text-ink",
+    },
+  },
   luxury: {
     primary: {
       light: "h-12 border border-fg px-8 text-[0.72rem] font-medium tracking-[0.28em] text-fg uppercase hover:bg-fg hover:text-bg",

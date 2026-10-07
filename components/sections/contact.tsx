@@ -3,10 +3,12 @@ import { ContactList } from "@/components/shared/contact-list";
 import { OpeningHoursList } from "@/components/shared/opening-hours";
 import { SocialLinks } from "@/components/shared/social-links";
 import { buttonClass, CtaButton } from "@/components/ui/button";
+import { Icon, WhatsAppMark } from "@/components/ui/icon";
 import { Section, SectionHeader } from "@/components/ui/section";
+import { whatsappHref } from "@/lib/links";
 import type { ResolvedSite } from "@/lib/resolve-site";
 import type { TemplateId } from "@/lib/types";
-import { cn } from "@/lib/utils";
+import { cn, telHref } from "@/lib/utils";
 import type { SectionProps } from "./shared";
 
 /** Form styling per template, passed to the (client) form component. */
@@ -31,6 +33,12 @@ export function formClasses(template: TemplateId) {
         label: "text-sm font-bold",
         field: "h-12 w-full rounded-chip border-2 border-ink bg-bg px-4 text-base font-medium",
         button: button(),
+      };
+    case "worship":
+      return {
+        label: "text-sm font-bold",
+        field: "h-12 w-full border-0 border-b border-line bg-transparent px-0 text-base focus:border-fg",
+        button: cn(button(), "w-full sm:w-auto"),
       };
     case "luxury":
       return {
@@ -126,6 +134,58 @@ export function ContactSection({ site, index }: SectionProps) {
           </div>
           <div className="rounded-card border-2 border-ink-fg bg-bg p-6 text-fg sm:p-8">
             {contact.note ? <p className="mb-6 font-medium text-muted">{contact.note}</p> : null}
+            <Form site={site} />
+          </div>
+        </div>
+      </Section>
+    );
+  }
+
+  if (t === "worship") {
+    const { phone, email, address } = site.business.contact;
+    const wa = whatsappHref(site);
+    const circle = "inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-accent text-accent-fg";
+    const rows: { key: string; icon: React.ReactNode; label: string; value: React.ReactNode }[] = [];
+    if (email) {
+      rows.push({ key: "email", icon: <Icon name="mail" className="size-5" />, label: "Send us an email", value: <a href={`mailto:${email}`} className="break-all hover:underline hover:underline-offset-4">{email}</a> });
+    }
+    if (phone) {
+      rows.push({ key: "phone", icon: <Icon name="phone" className="size-5" />, label: "Give us a call", value: <a href={telHref(phone)} className="hover:underline hover:underline-offset-4">{phone}</a> });
+    }
+    if (wa) {
+      rows.push({
+        key: "whatsapp",
+        icon: <WhatsAppMark className="size-5" />,
+        label: "Chat with us",
+        value: (
+          <a href={wa} target="_blank" rel="noopener noreferrer" className="hover:underline hover:underline-offset-4">
+            WhatsApp<span className="sr-only"> (opens WhatsApp)</span>
+          </a>
+        ),
+      });
+    }
+    if (address) {
+      rows.push({ key: "address", icon: <Icon name="map-pin" className="size-5" />, label: "Visit us", value: <address className="not-italic whitespace-pre-line">{address}</address> });
+    }
+    return (
+      <Section site={site} id="contact">
+        <div className="container-site grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+          <div>
+            <SectionHeader site={site} id="contact" heading={heading} stacked className="mb-10 sm:mb-10" />
+            <ul className="space-y-6">
+              {rows.map((row) => (
+                <li key={row.key} className="flex items-start gap-4">
+                  <span className={circle}>{row.icon}</span>
+                  <div className="min-w-0">
+                    <p className="font-semibold text-muted">{row.label}</p>
+                    <div className="text-lg font-extrabold">{row.value}</div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-media bg-surface p-6 shadow-[0_24px_60px_-38px_rgb(0_0_0/0.45)] sm:p-10">
+            {contact.note ? <p className="mb-6 text-muted">{contact.note}</p> : null}
             <Form site={site} />
           </div>
         </div>

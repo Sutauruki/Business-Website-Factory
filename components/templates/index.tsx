@@ -12,6 +12,7 @@ import { EditorialFooter, EditorialHeader, EditorialHero } from "./editorial";
 import { LuxuryFooter, LuxuryHeader, LuxuryHero } from "./luxury";
 import { MinimalFooter, MinimalHeader, MinimalHero } from "./minimal";
 import { ModernFooter, ModernHeader, ModernHero } from "./modern";
+import { WorshipFooter, WorshipHeader, WorshipHero } from "./worship";
 
 type SiteComponent = (props: { site: ResolvedSite }) => React.ReactNode;
 
@@ -21,4 +22,5 @@ export const templateComponents: Record<TemplateId, { Header: SiteComponent; Her
   minimal: { Header: MinimalHeader, Hero: MinimalHero, Footer: MinimalFooter },
   bold: { Header: BoldHeader, Hero: BoldHero, Footer: BoldFooter },
   luxury: { Header: LuxuryHeader, Hero: LuxuryHero, Footer: LuxuryFooter },
+  worship: { Header: WorshipHeader, Hero: WorshipHero, Footer: WorshipFooter },
 };

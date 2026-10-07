@@ -108,6 +108,16 @@ export function templateColors(colors: ThemeColors, template: TemplateDefinition
         ...colors,
         surface: mix(colors.accent, "#ffffff", 0.84),
       };
+    case "worship":
+      return {
+        ...colors,
+        background: "#f5f4f1",
+        surface: "#ffffff",
+        foreground: "#0d0d0d",
+        muted: "#55534f",
+        border: "#dad8d2",
+        ink: "#0d0d0d",
+      };
     case "luxury": {
       const base = mix(colors.ink, "#000000", 0.25);
       const text = "#eee8dd";

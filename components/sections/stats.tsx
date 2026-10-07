@@ -67,6 +67,25 @@ export function StatsSection({ site, index }: SectionProps) {
     );
   }
 
+  if (t === "worship") {
+    return (
+      <Section site={site} id="stats">
+        <div className="container-site">
+          <SectionHeader site={site} id="stats" heading={heading} align="center" />
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-media bg-line lg:grid-cols-4">
+            {stats.items.map((item) => (
+              <div key={item.label} className="flex flex-col-reverse gap-2 bg-surface px-5 py-9 text-center sm:py-11">
+                <dt className="text-[0.72rem] font-bold tracking-[0.14em] text-muted uppercase">{item.label}</dt>
+                <dd className="font-display text-4xl font-extrabold tracking-[-0.04em] sm:text-5xl">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="text-center">{note}</div>
+        </div>
+      </Section>
+    );
+  }
+
   if (t === "luxury") {
     return (
       <Section site={site} id="stats" tone="dark">

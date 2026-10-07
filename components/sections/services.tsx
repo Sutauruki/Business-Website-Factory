@@ -1,4 +1,4 @@
-import { buttonClass } from "@/components/ui/button";
+import { buttonClass, CtaButton } from "@/components/ui/button";
 import { Icon, WhatsAppMark } from "@/components/ui/icon";
 import { Media } from "@/components/ui/media";
 import { Section, SectionHeader } from "@/components/ui/section";
@@ -118,6 +118,75 @@ export function ServicesSection({ site, index, context = "home" }: SectionProps)
               );
             })}
           </ul>
+        </div>
+      </Section>
+    );
+  }
+
+  if (t === "worship") {
+    return (
+      <Section site={site} id="services">
+        <div className="container-site">
+          <SectionHeader site={site} id="services" heading={heading} align="center" />
+          <ul className="grid gap-5 sm:grid-cols-2">
+            {services.items.map((item) => {
+              const link = enquiryLink(site, item);
+              const meta = [
+                item.day ? { icon: "calendar" as const, text: item.day } : null,
+                item.time ? { icon: "clock" as const, text: item.time } : null,
+                item.price ? { icon: "tag" as const, text: item.price } : null,
+              ].filter((entry) => entry !== null);
+              return (
+                <li
+                  key={item.title}
+                  className="group relative isolate flex min-h-[21rem] flex-col justify-end overflow-hidden rounded-media bg-ink p-6 text-white sm:min-h-[25rem] sm:p-8"
+                >
+                  {item.image ? (
+                    <Media
+                      image={item.image}
+                      sizes="(min-width: 640px) 50vw, 100vw"
+                      className="absolute inset-0 -z-10"
+                      imageClassName="transition-transform duration-700 group-hover:scale-[1.04]"
+                    />
+                  ) : (
+                    <span className="mb-auto inline-flex size-12 items-center justify-center rounded-full bg-accent text-accent-fg">
+                      <Icon name={item.icon ?? "heart"} />
+                    </span>
+                  )}
+                  <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/30 to-black/0" />
+                  <h3 className="max-w-xs text-2xl leading-[1.12] font-extrabold tracking-[-0.02em] sm:text-[1.75rem]">
+                    <SmartLink href={link.href} external={link.external} className="after:absolute after:inset-0">
+                      {item.title}
+                    </SmartLink>
+                  </h3>
+                  <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/80">{item.description}</p>
+                  {meta.length ? (
+                    <ul className="mt-4 flex flex-wrap items-center gap-3 text-[0.72rem] font-bold tracking-[0.12em] uppercase">
+                      {meta.map((entry, i) => (
+                        <li key={entry.text} className="flex items-center gap-3">
+                          {i > 0 ? <span aria-hidden="true" className="h-px w-5 bg-white/60" /> : null}
+                          <span className="flex items-center gap-1.5">
+                            <Icon name={entry.icon} className="size-4" />
+                            {entry.text}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+          {site.navigation.cta || viewAll ? (
+            <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+              {site.navigation.cta ? <CtaButton site={site} cta={site.navigation.cta} /> : null}
+              {viewAll ? (
+                <SmartLink href={viewAll} className={buttonClass(t, "secondary", "light")}>
+                  View all {services.eyebrow?.toLowerCase() ?? "services"}
+                </SmartLink>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       </Section>
     );

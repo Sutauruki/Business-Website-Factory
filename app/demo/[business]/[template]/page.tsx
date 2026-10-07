@@ -1,5 +1,5 @@
 /**
- * Demo home pages: /demo/<business>/<template> — 10 businesses × 5 templates.
+ * Demo home pages: /demo/<business>/<template> — 10 businesses × 6 templates.
  * Only generated when demo mode is on (config/site.ts).
  */
 import type { Metadata } from "next";

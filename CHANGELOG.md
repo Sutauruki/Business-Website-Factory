@@ -6,16 +6,23 @@ All notable changes to Business Website Factory are documented here. This projec
 
 ### Added
 
+- **Worship template** (`template: "worship"`): split navigation around a centred wordmark (with a cross for churches), a centred hero with a handwritten eyebrow and a spinning call-to-action badge, paper-grain and chalkboard textures, ministry cards with meeting day and time, a pastors spotlight, donation cards, contact cards with icon circles and a footer led by a contact strip. Now the recommended template for the Church demo.
+- **Videos section** (`content.videos`): sermons, livestreams or tutorials linking to YouTube, with an optional channel button. Works in every template.
+- **Quote section** (`content.quote`): a large scripture verse, motto or standout quote, optionally over a photo. Works in every template.
+- Optional `day` and `time` on services (shown as a schedule by Worship) and an optional `image` on testimonials.
+- Montserrat font and the `play` and `cross` icons.
 - `pnpm demo:photos`: generates photographic demo images for free with pollinations.ai (Z-Image Turbo, Apache-2.0; fal.ai optional via `--provider fal`) from per-slot prompts (`scripts/demo-photo-prompts.json`), cropped to each template's exact sizes and recorded in a lock file so re-runs only fill gaps.
 - `scripts/capture-showcase.mjs`: regenerates the showcase's desktop and phone previews from the live demos.
 - Home-screen icon (`/apple-icon`), generated from the business name and brand colour, and a web app manifest.
 
 ### Changed
 
+- The Church demo has new content built around the Worship template (ministries with schedules, sermons, scripture banner, giving tiers) and photo prompts to match; run `pnpm demo:photos church` to generate its photos.
 - Hero images use Next.js 16's `preload` with high fetch priority (replacing the deprecated `priority` prop).
 
 ### Fixed
 
+- Emphasised words in the Modern newsletter title were invisible (brand colour on a brand-colour box).
 - `pnpm typecheck` (and `pnpm check`) failed on a fresh checkout because Next's route types had not been generated yet.
 - Showcase demo cards next to a wide card no longer show an empty gap above their template links.
 
@@ -39,6 +46,7 @@ All notable changes to Business Website Factory are documented here. This projec
 
 ### Fixed
 
+- Emphasised words in the Modern newsletter title were invisible (brand colour on a brand-colour box).
 - Mobile menu now locks page scrolling while open.
 
 ## [1.0.0] — 2026-10-06

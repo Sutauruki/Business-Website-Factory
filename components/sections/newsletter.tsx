@@ -4,6 +4,7 @@
  */
 import { CtaButton, buttonClass } from "@/components/ui/button";
 import { RichTitle } from "@/components/ui/rich-title";
+import { ScriptEyebrow } from "@/components/ui/section";
 import type { ResolvedSite } from "@/lib/resolve-site";
 import type { TemplateId } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -75,7 +76,16 @@ const layout: Record<TemplateId, { wrap: string; box: string; tone: "light" | "d
     tone: "dark",
     title: "font-display text-4xl font-light",
   },
+  worship: {
+    wrap: "tex-grunge text-ink-fg py-20 sm:py-28",
+    box: "text-center flex flex-col items-center",
+    tone: "dark",
+    title: "text-[2.3rem] leading-[1.06] font-extrabold tracking-[-0.03em] sm:text-5xl",
+  },
 };
+
+/** Templates that centre the newsletter block instead of a side-by-side row. */
+const centred = new Set<TemplateId>(["luxury", "worship"]);
 
 export function NewsletterSection({ site }: SectionProps) {
   const newsletter = site.content.newsletter;
@@ -86,11 +96,17 @@ export function NewsletterSection({ site }: SectionProps) {
   return (
     <section id="newsletter" aria-labelledby="newsletter-title" className={l.wrap} data-tone={l.tone === "dark" ? "dark" : undefined}>
       <div className="container-site">
-        <div className={cn("flex flex-col gap-8", t !== "luxury" && "lg:flex-row lg:items-center lg:justify-between", l.box)}>
-          <div className={cn("max-w-xl", t === "luxury" && "mx-auto")}>
-            {newsletter.eyebrow ? <p className="mb-3 text-sm font-semibold opacity-80">{newsletter.eyebrow}</p> : null}
+        <div className={cn("flex flex-col gap-8", !centred.has(t) && "lg:flex-row lg:items-center lg:justify-between", l.box)}>
+          <div className={cn("max-w-xl", centred.has(t) && "mx-auto")}>
+            {newsletter.eyebrow ? (
+              t === "worship" ? (
+                <ScriptEyebrow>{newsletter.eyebrow}</ScriptEyebrow>
+              ) : (
+                <p className="mb-3 text-sm font-semibold opacity-80">{newsletter.eyebrow}</p>
+              )
+            ) : null}
             <h2 id="newsletter-title" className={l.title}>
-              <RichTitle text={newsletter.title} template={t} />
+              <RichTitle text={newsletter.title} template={t} tone={l.tone} />
             </h2>
             {newsletter.intro ? <p className="mt-3 opacity-80">{newsletter.intro}</p> : null}
           </div>

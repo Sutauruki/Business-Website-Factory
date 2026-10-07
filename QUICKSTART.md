@@ -23,7 +23,7 @@ Open `config/site.ts`:
 
 ```ts
 demoMode: false,
-template: "modern", // or "editorial", "minimal", "bold", "luxury"
+template: "modern", // or "editorial", "minimal", "bold", "luxury", "worship"
 ```
 
 Refresh the browser — you now see the starter client website.

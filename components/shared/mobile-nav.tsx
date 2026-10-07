@@ -31,6 +31,7 @@ const panel: Record<TemplateId, string> = {
   minimal: "bg-bg text-fg",
   bold: "bg-ink text-ink-fg",
   luxury: "bg-ink text-ink-fg",
+  worship: "tex-grunge text-ink-fg",
 };
 
 const linkStyle: Record<TemplateId, string> = {
@@ -39,6 +40,7 @@ const linkStyle: Record<TemplateId, string> = {
   minimal: "font-display text-2xl font-medium tracking-[-0.02em]",
   bold: "font-display text-[2.2rem] font-extrabold tracking-[-0.03em] uppercase",
   luxury: "font-display text-[2.3rem] font-light",
+  worship: "font-display text-[2rem] font-extrabold tracking-[-0.03em]",
 };
 
 const ctaStyle: Record<TemplateId, string> = {
@@ -47,6 +49,7 @@ const ctaStyle: Record<TemplateId, string> = {
   minimal: "rounded-btn bg-fg text-bg font-medium",
   bold: "rounded-btn bg-accent text-accent-fg font-bold border-2 border-ink-fg",
   luxury: "border border-accent text-ink-fg uppercase tracking-[0.28em] text-xs",
+  worship: "rounded-chip bg-bg text-fg font-bold",
 };
 
 export function MobileNav({ title, items, cta, template, footer, triggerClassName }: MobileNavProps) {
