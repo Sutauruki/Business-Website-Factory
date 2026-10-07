@@ -1,0 +1,380 @@
+{
+  "fashion/01": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1006900349,
+    "prompt": "Clothing rail of ready-to-wear dresses and shirts in indigo and earth tones in a minimalist boutique. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "fashion/02": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 621626823,
+    "prompt": "Nigerian woman wearing a flowing hand-dyed adire wrap dress, full length, neutral studio backdrop. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "fashion/03": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1376417105,
+    "prompt": "Studio still life of folded adire fabrics, scissors, thread spools and a tape measure on a linen table. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "fashion/04": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1282334962,
+    "prompt": "Model wearing a tailored aso-oke blazer over a cream outfit, minimalist studio, three-quarter length. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "fashion/05": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 996790372,
+    "prompt": "Woman wearing an indigo cotton shirt dress in a sunlit studio, full length. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "fashion/06": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 576750046,
+    "prompt": "Model wearing linen wide-leg trousers and a simple silk top, neutral backdrop, full length. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "fashion/about": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 281789277,
+    "prompt": "Fashion designer's atelier in Lagos with a dress form, fabric bolts, tailor's tape and a cutting table, soft window light. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "fashion/hero": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1687862177,
+    "prompt": "Studio fashion photograph of a Nigerian woman in a hand-dyed indigo adire dress, warm neutral backdrop with a plaster arch, soft light. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "fashion/hero-2": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1116445350,
+    "prompt": "Detail of indigo adire fabric draped over a plaster pedestal in a warm studio. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "logistics/01": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1506321612,
+    "prompt": "Packed and sealed cardboard boxes on a packing table. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "logistics/02": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1086453110,
+    "prompt": "Parcel sorting area with labelled bins in a warehouse, no readable text. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "logistics/03": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 935773664,
+    "prompt": "Organised warehouse shelving with boxes. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "logistics/04": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 698503235,
+    "prompt": "Outgoing parcels loaded in the back of a white delivery van. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "logistics/05": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1587896533,
+    "prompt": "Packaging station with a tape dispenser, bubble wrap and flat-pack boxes. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "logistics/06": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1202467183,
+    "prompt": "Delivery motorbike with a cargo box parked outside a warehouse. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "logistics/about": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 574650300,
+    "prompt": "Stack of taped parcels on a packing table ready for dispatch. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "logistics/hero": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1378185752,
+    "prompt": "Neatly stacked cardboard delivery parcels in a clean warehouse with a dispatch motorbike, daylight. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "logistics/hero-2": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 355779580,
+    "prompt": "Stacked taped shipping boxes on a wooden pallet. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "realEstate/01": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1876604805,
+    "prompt": "Modern four-bedroom terrace duplex with a paved driveway. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "realEstate/02": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1993598527,
+    "prompt": "Close-up of a modern residential facade with glass, render and timber. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "realEstate/03": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 30725801,
+    "prompt": "Modern mid-rise apartment block in Ikoyi with balconies at dusk. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "realEstate/04": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 531645194,
+    "prompt": "Row of new semi-detached homes in a quiet estate. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "realEstate/05": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1756853148,
+    "prompt": "Cleared, fenced 600sqm land plot ready for development with a survey beacon and palm trees. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "realEstate/06": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1908285990,
+    "prompt": "Large detached five-bedroom modern house in Abuja with a garden and gate. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "realEstate/about": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1331556767,
+    "prompt": "Contemporary apartment buildings with landscaped grounds under a blue sky. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "realEstate/hero": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1998614936,
+    "prompt": "Modern terrace houses in a gated estate in Lekki at golden hour, landscaped street, architectural photography. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "realEstate/hero-2": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 935243528,
+    "prompt": "Facade detail of a modern residential building with balconies and timber screens. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "restaurant/01": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 359553880,
+    "prompt": "Nigerian small chops platter with puff-puff, samosas, spring rolls and peppered gizzard. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "restaurant/02": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 208079586,
+    "prompt": "Smoky party jollof rice with peppered chicken, coleslaw and fried plantain on a dining table. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "restaurant/03": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 2069903988,
+    "prompt": "Plain kraft takeaway rice bowls with lids, packed and ready for delivery on a restaurant counter. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "restaurant/04": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1694805975,
+    "prompt": "Asun, spicy grilled goat meat with peppers and onions, served with crispy yam chips. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "restaurant/05": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 302227265,
+    "prompt": "Catering chafing dishes of jollof rice, fried rice, stew and grilled proteins on a buffet table at an event. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "restaurant/06": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 185257723,
+    "prompt": "Bowl of efo riro vegetable soup with assorted meat and a side of pounded yam on a wooden table. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "restaurant/about": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1959501043,
+    "prompt": "Single plated Nigerian dish on a handmade ceramic plate beside a small bowl of tomato stew, warm wooden table. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "restaurant/hero": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1779047981,
+    "prompt": "Overhead view of a Nigerian feast on a terracotta table: smoky party jollof rice, peppered chicken, fried plantain, a bowl of pepper soup and chilled zobo drinks. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "restaurant/hero-2": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1929450518,
+    "prompt": "Close-up of a plate of smoky party jollof rice with peppered chicken and fried plantain. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "salon/01": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1746441938,
+    "prompt": "Natural hair care products, shea butter, hair oils and a wide-tooth comb arranged on a salon counter. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "salon/02": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1896990568,
+    "prompt": "Neat row of salon shampoo and conditioner bottles on a softly lit shelf. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "salon/03": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 102168574,
+    "prompt": "Hairstylist's hands braiding knotless braids on a client, close-up from behind, braiding hair and clips on a tray. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "salon/04": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 410149469,
+    "prompt": "Close-up of an arched mirror reflecting a calm salon interior with plants and styling chairs. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "salon/05": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1869959883,
+    "prompt": "Barber station with clippers, straight razor, brushes, hot towel and a leather barber chair. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "salon/06": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1987838833,
+    "prompt": "Clean nail bar with pastel gel polish bottles, manicure tools and a padded hand rest. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "salon/about": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1599831890,
+    "prompt": "Arched salon mirror above a marble counter with combs, brushes and a hair dryer neatly laid out. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "salon/hero": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1320365463,
+    "prompt": "Calm modern hair salon interior with arched mirrors, sage green styling chairs, warm oak counters and potted plants, soft morning light, no people. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "salon/hero-2": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1392187275,
+    "prompt": "Amber glass hair care bottles and a wooden comb on an oak shelf in a salon, shallow depth of field. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "school/01": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1738763480,
+    "prompt": "Playgroup corner with soft mats, wooden toys and alphabet blocks, no people. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "school/02": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 2125086050,
+    "prompt": "Phonics flashcards, crayons and picture books on a low nursery table. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "school/03": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 162336244,
+    "prompt": "School library with wooden bookshelves and reading tables, no people. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "school/04": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 399087703,
+    "prompt": "School sports field on sports day with relay batons, cones, house-colour bunting and a finish-line ribbon, no people. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "school/05": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1624156353,
+    "prompt": "Open picture books on a colourful reading rug in a classroom, no people. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "school/06": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 2043148667,
+    "prompt": "Science fair table with a model volcano, potted seedlings and paper planes in a school hall. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "school/about": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1613535544,
+    "prompt": "Shelves of children's picture books and learning materials in a nursery classroom. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "school/hero": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1765036452,
+    "prompt": "Bright primary school classroom with wooden desks, books, a globe and colourful learning materials, no people. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "school/hero-2": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 2133059627,
+    "prompt": "Stacked exercise books, a globe and coloured pencils on a classroom desk. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "shortlet/01": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1288690425,
+    "prompt": "Compact studio apartment with a queen bed, kitchenette and work desk, bright and tidy. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "shortlet/02": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1439075139,
+    "prompt": "One-bedroom apartment living room with a sofa, rug, smart TV and a door to a balcony. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "shortlet/03": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 583121877,
+    "prompt": "Close-up of a neatly made bed with folded white towels and pillows. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "shortlet/04": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1017458294,
+    "prompt": "Spacious three-bedroom apartment lounge and dining table for six, modern furniture. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "shortlet/05": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1268915936,
+    "prompt": "Apartment interior bathed in afternoon window light through sheer curtains. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "shortlet/06": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1386958682,
+    "prompt": "Cozy reading corner with an armchair, floor lamp and bookshelf by a window. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "shortlet/about": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 792236425,
+    "prompt": "Living room with warm wood floors, a linen sofa, rug and large windows. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "shortlet/hero": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1202289042,
+    "prompt": "Bright serviced apartment bedroom in Lagos with linen bedding, a large arched window and soft daylight, architectural interior photography. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "shortlet/hero-2": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1133150009,
+    "prompt": "Bedside table with a ceramic lamp, a book and a small plant in a serviced apartment. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  }
+}
