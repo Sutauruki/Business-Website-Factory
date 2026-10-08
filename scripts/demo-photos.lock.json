@@ -1,4 +1,112 @@
 {
+  "boutique/01": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 267276496,
+    "prompt": "Skeleton automatic wristwatch with a leather strap on black velvet, macro product photograph. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "boutique/02": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 384237930,
+    "prompt": "Rose gold ladies wristwatch with a mother-of-pearl dial on a cream silk fabric, product photograph. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "boutique/03": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1642082812,
+    "prompt": "Amber glass perfume bottle with a gold cap on black marble, warm rim light, product photograph. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "boutique/04": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 2139399263,
+    "prompt": "Gift box with a luxury watch and a small perfume bottle on a dark table, gold ribbon. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "boutique/05": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 142841033,
+    "prompt": "Close-up of a watchmaker's hands with tweezers adjusting a watch movement, loupe, workbench. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "boutique/06": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 294307187,
+    "prompt": "Row of dark glass fragrance bottles on a backlit shelf in a boutique, moody light. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "boutique/about": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 362908730,
+    "prompt": "Interior of a dark luxury watch and fragrance boutique with lit glass display cases and walnut shelves, no people. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "boutique/hero": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 243453798,
+    "prompt": "Luxury men's wristwatch with a black dial and gold hands lying on dark charcoal stone, dramatic side light, studio product photograph. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "boutique/hero-2": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 290980882,
+    "prompt": "Black glass perfume bottle on a dark slate surface with soft smoke and a single spotlight, studio product photograph. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "carDetailing/01": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 2022014732,
+    "prompt": "Black convertible luxury car parked in a dark studio under soft spotlight, glossy paint reflections, low-key photograph. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "carDetailing/02": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1636576950,
+    "prompt": "Front grille and headlights of a black luxury saloon car after a ceramic coating, water beading, dark background. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "carDetailing/03": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 378215968,
+    "prompt": "Side profile of a glossy black luxury sports car wheel and alloy rim, dramatic studio rim light, black background. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "carDetailing/04": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 149916547,
+    "prompt": "Detailer using a dual-action polisher on a dark grey car door panel, foam pad, studio lighting. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "carDetailing/05": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 2145958677,
+    "prompt": "Luxury car leather interior being cleaned, cream leather seats and steering wheel, soft light. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "carDetailing/06": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1726081711,
+    "prompt": "Silver luxury coupe on a reflective black floor in a dark showroom, mist and spotlight, cinematic. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "carDetailing/about": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1498333220,
+    "prompt": "Interior of a dark premium car detailing studio with LED ceiling light panels and a silver sports car, moody, no people. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "carDetailing/hero": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 148803399,
+    "prompt": "Glossy black luxury sports coupe in a pitch-black detailing studio, single overhead strip light, reflection on a wet polished floor, dramatic low-key lighting, monochrome mood. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "carDetailing/hero-2": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1796986429,
+    "prompt": "Close-up of a detailer's gloved hand polishing the bonnet of a black luxury car with a microfibre cloth, water beads, dark studio. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
   "church/01": {
     "provider": "pollinations",
     "model": "zimage",
@@ -214,6 +322,60 @@
     "model": "zimage",
     "seed": 1116445350,
     "prompt": "Detail of indigo adire fabric draped over a plaster pedestal in a warm studio. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "hotel/01": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 382373934,
+    "prompt": "Royal suite bedroom with a king bed, warm wood panelling and amber lighting, boutique hotel. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "hotel/02": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 264487316,
+    "prompt": "Executive hotel room with a queen bed, writing desk and armchair, cream and wood tones. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "hotel/03": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 2026172674,
+    "prompt": "Hotel restaurant dining room with set tables, warm pendant lights and wooden chairs, evening. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "hotel/04": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1721787553,
+    "prompt": "Hotel banquet hall set for a wedding reception with round tables, chandeliers and draped ceiling. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "hotel/05": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 296178743,
+    "prompt": "Hotel outdoor swimming pool with loungers surrounded by palm trees at golden hour. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "hotel/06": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 145622413,
+    "prompt": "Hotel conference room with rows of chairs facing a screen, neutral tones, daylight. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "hotel/about": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1560469990,
+    "prompt": "Elegant hotel corridor with warm wall sconces, patterned carpet and wooden doors. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "hotel/hero": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 534337729,
+    "prompt": "Luxurious boutique hotel suite with a tall tufted headboard, warm brown and bronze tones, soft pendant lights and sheer curtains, evening light, no people. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "hotel/hero-2": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 510998912,
+    "prompt": "Grand hotel lobby with a crystal chandelier, marble floor and gold accents, warm light. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
   },
   "logistics/01": {
     "provider": "pollinations",
