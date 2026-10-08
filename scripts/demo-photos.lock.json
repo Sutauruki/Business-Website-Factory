@@ -1,4 +1,166 @@
 {
+  "church/01": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1708827874,
+    "prompt": "Worship musician playing a keyboard on stage during a church service, warm stage light. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "church/02": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 2094265688,
+    "prompt": "Nigerian children's church class, smiling children sitting on a colourful mat with a kind teacher reading a picture Bible. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "church/03": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 198493646,
+    "prompt": "Group of Nigerian young adults laughing together outdoors at golden hour, youth fellowship. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "church/04": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 363876461,
+    "prompt": "Group of Nigerian women in bright ankara outfits smiling and talking together at a women's fellowship gathering. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "church/05": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1656185083,
+    "prompt": "Church volunteers packing rice and food donation bags for community outreach, smiling. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "church/06": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 2076062017,
+    "prompt": "Nigerian family of four sitting together on a lawn, parents and two children smiling, golden hour. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "church/about": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1663724962,
+    "prompt": "Small group of Nigerian church members praying together, one hand on a friend's shoulder, eyes closed, warm indoor light. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "church/hero": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1495451430,
+    "prompt": "Congregation in a Nigerian church worshipping with hands raised toward a lit stage, seen from behind, atmospheric haze and warm stage lights. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "church/hero-2": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1878692997,
+    "prompt": "Nigerian pastor in a light shirt preaching with a microphone on a church stage, mid-gesture. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "cleaning/01": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 718772557,
+    "prompt": "Sparkling clean living room with fresh flowers and cleaning supplies in a caddy. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "cleaning/02": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 870238455,
+    "prompt": "Clean modern office with tidy desks and a polished floor, no people. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "cleaning/03": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1155135585,
+    "prompt": "Newly finished apartment after a post-construction clean, dust-free floors and clean windows. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "cleaning/04": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1522363842,
+    "prompt": "Professional fumigation sprayer and protective equipment neatly arranged. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "cleaning/05": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 767188308,
+    "prompt": "Upholstery cleaning machine deep-cleaning a fabric sofa. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "cleaning/06": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 884149486,
+    "prompt": "Freshly cleaned empty living room ready for move-in, keys on a windowsill. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "cleaning/about": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 626475955,
+    "prompt": "Cleaning supplies arranged neatly in a caddy on a white counter. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "cleaning/hero": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 685073436,
+    "prompt": "Spotless modern kitchen with cleaning supplies on the counter, bright clean light. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "cleaning/hero-2": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 93112665,
+    "prompt": "Spray bottles, microfibre cloths and a bucket of cleaning supplies. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "events/01": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 971193171,
+    "prompt": "Wedding table centrepiece with roses and candles. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "events/02": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 552233705,
+    "prompt": "Decor detail of draped fabric and hanging flowers. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "events/03": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1475172991,
+    "prompt": "Wide shot of a decorated reception hall with round tables and floral centrepieces. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "events/04": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1233768412,
+    "prompt": "Elegant long table setting with gold chargers and a floral runner. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "events/05": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1049558858,
+    "prompt": "Event coordinator with a clipboard adjusting a pastel balloon garland installation, seen from behind. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "events/06": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 663203568,
+    "prompt": "Dessert and cake table with cupcakes and a three-tier cake. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "events/about": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 241886980,
+    "prompt": "Celebration setup with a balloon arch in gold and blush and a decorated backdrop. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "events/hero": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1145866803,
+    "prompt": "Elegant wedding reception with a tiered cake, gold accents, blush flowers and balloons, warm evening light. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
+  "events/hero-2": {
+    "provider": "pollinations",
+    "model": "zimage",
+    "seed": 1344459474,
+    "prompt": "Close-up of gold cutlery, flowers and a blank place card on a reception table. Realistic editorial photograph, full-frame camera, 35mm lens, natural light, true-to-life colour, set in Nigeria. No text, no signage, no logos, no watermarks."
+  },
   "fashion/01": {
     "provider": "pollinations",
     "model": "zimage",
