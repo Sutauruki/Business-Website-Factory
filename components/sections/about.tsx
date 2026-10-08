@@ -1,6 +1,8 @@
+import { buttonClass } from "@/components/ui/button";
 import { Media } from "@/components/ui/media";
 import { RichTitle } from "@/components/ui/rich-title";
 import { Section, SectionHeader } from "@/components/ui/section";
+import { SmartLink } from "@/components/ui/smart-link";
 import { pageHref } from "@/lib/links";
 import { cn } from "@/lib/utils";
 import { ArrowLink, CheckList, type SectionProps } from "./shared";
@@ -132,6 +134,52 @@ export function AboutSection({ site, index, context = "home" }: SectionProps) {
               className="relative rounded-media border-2 border-ink"
             />
           </div>
+        </div>
+      </Section>
+    );
+  }
+
+  if (t === "worship") {
+    const [lead, ...rest] = about.body;
+    const images = [about.secondaryImage, about.image].filter((image) => image !== undefined);
+    return (
+      <Section site={site} id="about" tone="dark">
+        <div className="container-site">
+          <SectionHeader site={site} id="about" heading={{ eyebrow: about.eyebrow, title: about.title, intro: lead }} tone="dark" align="center" />
+          {rest.length ? (
+            <div className="mx-auto -mt-6 mb-12 max-w-xl space-y-4 text-center leading-relaxed text-ink-fg/75">
+              {rest.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          ) : null}
+          <div className={cn("mx-auto grid max-w-5xl items-end gap-5", images.length > 1 && "sm:grid-cols-2")}>
+            {images.map((image, i) => (
+              <Media
+                key={image.src + i}
+                image={image}
+                aspect={images.length > 1 ? "aspect-[4/5]" : "aspect-[16/9]"}
+                sizes="(min-width: 1024px) 32rem, (min-width: 640px) 50vw, 100vw"
+                className={cn("rounded-media", images.length > 1 && i === 0 && "sm:mb-16")}
+              />
+            ))}
+          </div>
+          {about.highlights?.length ? (
+            <ul className="mx-auto mt-12 flex max-w-3xl flex-wrap justify-center gap-3">
+              {about.highlights.map((item) => (
+                <li key={item} className="rounded-chip border border-ink-fg/25 px-4 py-2 text-sm font-semibold">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {more ? (
+            <div className="mt-12 text-center">
+              <SmartLink href={more} className={buttonClass(t, "primary", "dark")}>
+                Our story
+              </SmartLink>
+            </div>
+          ) : null}
         </div>
       </Section>
     );

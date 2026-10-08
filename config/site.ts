@@ -5,7 +5,7 @@
  *
  *  1. Set `demoMode` to `false` to show your client's website (built from the
  *     other files in this folder) instead of the product showcase.
- *  2. Pick a `template`: "modern" | "editorial" | "minimal" | "bold" | "luxury".
+ *  2. Pick a `template`: "modern" | "editorial" | "minimal" | "bold" | "luxury" | "worship".
  *  3. Set NEXT_PUBLIC_SITE_URL in `.env.local` (and on your host) to the live
  *     domain so SEO tags, the sitemap and social previews use the right URL.
  */
@@ -14,7 +14,7 @@ import type { TemplateId } from "@/lib/types";
 export const siteSettings: { demoMode: boolean; template: TemplateId; url: string } = {
   /**
    * `true`  → the home page is the Business Website Factory showcase and all
-   *           50 demo websites are available under /demo/….
+   *           60 demo websites are available under /demo/….
    * `false` → the home page is YOUR client's website. Demo pages are removed.
    */
   demoMode: true,

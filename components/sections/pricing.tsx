@@ -134,6 +134,57 @@ export function PricingSection({ site, index }: SectionProps) {
     );
   }
 
+  if (t === "worship") {
+    return (
+      <section id="pricing" aria-labelledby="pricing-title" className="tex-paper pb-20 sm:pb-24 lg:pb-28">
+        <div data-tone="dark" className="tex-grunge pt-20 pb-36 text-ink-fg sm:pt-24 sm:pb-40 lg:pt-28">
+          <div className="container-site">
+            <SectionHeader site={site} id="pricing" heading={heading} tone="dark" align="center" className="mb-0 sm:mb-0" />
+          </div>
+        </div>
+        <div className="container-site -mt-24 sm:-mt-28">
+          <div
+            className={cn(
+              "mx-auto grid gap-5 sm:grid-cols-2",
+              pricing.plans.length === 3 ? "max-w-6xl lg:grid-cols-3" : "max-w-4xl",
+            )}
+          >
+            {pricing.plans.map((plan) => (
+              <article
+                key={plan.name}
+                className={cn(
+                  "flex flex-col items-center rounded-media bg-surface p-8 text-center shadow-[0_24px_60px_-34px_rgb(0_0_0/0.5)] sm:p-10",
+                  plan.highlighted && "ring-2 ring-accent",
+                )}
+              >
+                <h3 className="text-[0.75rem] font-bold tracking-[0.16em] text-muted uppercase">{plan.name}</h3>
+                <p className="mt-3 font-display text-[2.6rem] leading-none font-extrabold tracking-[-0.035em] sm:text-5xl">
+                  {plan.price}
+                  {plan.period ? <span className="ml-1.5 text-base font-semibold tracking-normal text-muted">{plan.period}</span> : null}
+                </p>
+                {plan.description ? <p className="mt-4 max-w-xs leading-relaxed text-muted">{plan.description}</p> : null}
+                {plan.features.length ? (
+                  <ul className="mt-5 space-y-2 text-sm">
+                    {plan.features.map((feature) => (
+                      <li key={feature} className="flex justify-center gap-2">
+                        <Icon name="check" className="mt-0.5 size-4 shrink-0" strokeWidth={2.2} />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                <div className="mt-auto w-full pt-7">
+                  <CtaButton site={site} cta={planCta(plan)} className="w-full" />
+                </div>
+              </article>
+            ))}
+          </div>
+          {pricing.note ? <p className="mx-auto mt-12 max-w-xl text-center leading-relaxed text-muted">{pricing.note}</p> : null}
+        </div>
+      </section>
+    );
+  }
+
   if (t === "luxury") {
     return (
       <Section site={site} id="pricing" tone="dark">

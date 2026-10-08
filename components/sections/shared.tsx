@@ -35,6 +35,7 @@ export function Monogram({ name, template, className }: { name: string; template
     minimal: "bg-surface text-muted font-medium",
     bold: "bg-accent text-accent-fg font-extrabold",
     luxury: "bg-ink-fg/5 text-accent font-light italic border border-ink-fg/10",
+    worship: "bg-ink text-accent font-extrabold",
   };
   return (
     <div className={cn("flex items-center justify-center font-display", style[template], className)} aria-hidden="true">

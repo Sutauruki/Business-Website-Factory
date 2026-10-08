@@ -34,6 +34,7 @@ const SHOTS = {
   minimal: "real-estate",
   bold: "logistics",
   luxury: "salon",
+  worship: "church",
 };
 
 let chromium;

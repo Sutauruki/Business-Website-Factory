@@ -2,7 +2,7 @@
 
 **Business Website Factory by Sutauruki** is a configuration-driven Next.js system for building professional small-business websites in hours instead of starting from scratch.
 
-One codebase. Five genuinely different templates. Ten ready-made business examples. You change the config files, add your client's photos, choose a template and deploy.
+One codebase. Six genuinely different templates. Ten ready-made business examples. You change the config files, add your client's photos, choose a template and deploy.
 
 > New here? Read **[QUICKSTART.md](./QUICKSTART.md)** — it gets a client website running in about 15 minutes.
 
@@ -33,9 +33,9 @@ Other guides: [CUSTOMIZATION.md](./CUSTOMIZATION.md) (deep dive) · [DEPLOYMENT.
 
 ## What's included
 
-- **5 templates** — Modern Business, Editorial, Minimal, Bold and Luxury. Each has its own header, hero, footer, typography, spacing and a distinct layout for every section.
+- **6 templates** — Modern Business, Editorial, Minimal, Bold, Luxury and Worship. Each has its own header, hero, footer, typography, spacing and a distinct layout for every section.
 - **10 business examples** — Restaurant, Fashion brand, Salon & barbershop, Shortlet apartment, Private school, Real estate, Logistics, Cleaning service, Event planner, Church/organisation.
-- **15 reusable sections** — About, Services, Features, Products, Pricing, Gallery, Testimonials, Statistics, Team, FAQ, Blog/news, Location/map, Contact, Newsletter and CTA banner — plus Announcement bar, Navbar, Mobile menu, Footer, Breadcrumbs, Social links and a floating WhatsApp button.
+- **17 reusable sections** — About, Services, Features, Products, Pricing, Gallery, Testimonials, Statistics, Team, FAQ, Blog/news, Videos/sermons, Quote/scripture banner, Location/map, Contact, Newsletter and CTA banner — plus Announcement bar, Navbar, Mobile menu, Footer, Breadcrumbs, Social links and a floating WhatsApp button.
 - **Optional inner pages** — `/about`, `/services`, `/gallery` and `/contact`, each switchable on or off.
 - **WhatsApp built in** — enter a number in any format; every button generates a correct `wa.me` link with a pre-filled message.
 - **SEO** — titles, descriptions, keywords, canonical URLs, Open Graph, X/Twitter cards, favicon, `robots.txt`, `sitemap.xml` and LocalBusiness structured data.
@@ -72,7 +72,7 @@ pnpm dev
 
 Open http://localhost:3000.
 
-Out of the box the site is in **demo mode**: the home page is the product showcase and all 50 demo websites are available under `/demo/<business>/<template>`. To see your client's site instead, set `demoMode: false` in `config/site.ts`.
+Out of the box the site is in **demo mode**: the home page is the product showcase and all 60 demo websites are available under `/demo/<business>/<template>`. To see your client's site instead, set `demoMode: false` in `config/site.ts`.
 
 Other commands:
 
@@ -91,11 +91,11 @@ Other commands:
 app/                     Pages and routes (you rarely need to touch these)
   page.tsx               Home page (showcase in demo mode, client site otherwise)
   [page]/page.tsx        Inner pages: /about /services /gallery /contact
-  demo/…                 The 50 demo websites (only in demo mode)
+  demo/…                 The 60 demo websites (only in demo mode)
   sitemap.ts, robots.ts  SEO files, generated from your config
 components/
-  templates/             Header, hero and footer for each of the 5 templates
-  sections/              The 15 sections — each adapts to the active template
+  templates/             Header, hero and footer for each of the 6 templates
+  sections/              The 17 sections — each adapts to the active template
   shared/                Navbar pieces, mobile menu, WhatsApp button, map, forms…
   ui/                    Buttons, icons, images, section wrappers
   site/                  Puts a full page together (home page, inner pages)
@@ -246,7 +246,7 @@ Only the networks you fill in are shown.
 In `config/site.ts`:
 
 ```ts
-template: "editorial", // "modern" | "editorial" | "minimal" | "bold" | "luxury"
+template: "editorial", // "modern" | "editorial" | "minimal" | "bold" | "luxury" | "worship"
 ```
 
 | Template      | Personality                                                                  | Great for                                  |
@@ -256,6 +256,7 @@ template: "editorial", // "modern" | "editorial" | "minimal" | "bold" | "luxury"
 | **Minimal**   | Quiet Swiss grid, hairline lists, restrained colour                          | Real estate, shortlets, professional firms |
 | **Bold**      | Big type, colour blocks, prices up front, sticky Call/WhatsApp bar on mobile | Logistics, food vendors, promotions        |
 | **Luxury**    | Full-screen imagery, refined serif, dark tones                               | Shortlets, salons & spas, events, fashion  |
+| **Worship**   | Paper & chalk textures, handwritten accents, ministry cards, sermon wall     | Churches, ministries, charities, NGOs      |
 
 Try any combination in demo mode at `/demo/<business>/<template>`.
 

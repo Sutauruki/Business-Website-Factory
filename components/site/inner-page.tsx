@@ -22,7 +22,7 @@ export const innerPages: Record<PageKey, InnerPageDefinition> = {
     title: () => "About us",
     intro: (site) => site.business.description,
     image: (site) => site.content.about?.image ?? site.content.hero.image,
-    sections: ["about", "stats", "team", "testimonials", "cta"],
+    sections: ["about", "stats", "team", "quote", "testimonials", "cta"],
   },
   services: {
     name: "Services",
@@ -36,7 +36,7 @@ export const innerPages: Record<PageKey, InnerPageDefinition> = {
     title: () => "Gallery",
     intro: (site) => site.content.gallery?.intro ?? site.business.tagline,
     image: (site) => site.content.gallery?.images[0] ?? site.content.hero.image,
-    sections: ["gallery", "testimonials", "cta"],
+    sections: ["gallery", "videos", "testimonials", "cta"],
   },
   contact: {
     name: "Contact",

@@ -15,11 +15,13 @@ import { LocationSection } from "./location";
 import { NewsletterSection } from "./newsletter";
 import { PricingSection } from "./pricing";
 import { ProductsSection } from "./products";
+import { QuoteSection } from "./quote";
 import { ServicesSection } from "./services";
 import type { SectionProps } from "./shared";
 import { StatsSection } from "./stats";
 import { TeamSection } from "./team";
 import { TestimonialsSection } from "./testimonials";
+import { VideosSection } from "./videos";
 
 export const sectionComponents: Record<SectionId, (props: SectionProps) => React.ReactNode> = {
   about: AboutSection,
@@ -33,6 +35,8 @@ export const sectionComponents: Record<SectionId, (props: SectionProps) => React
   team: TeamSection,
   faq: FaqSection,
   blog: BlogSection,
+  videos: VideosSection,
+  quote: QuoteSection,
   location: LocationSection,
   contact: ContactSection,
   newsletter: NewsletterSection,

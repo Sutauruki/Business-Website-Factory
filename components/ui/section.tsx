@@ -16,6 +16,7 @@ const spacing: Record<TemplateId, string> = {
   minimal: "py-20 sm:py-28 lg:py-36",
   bold: "py-16 sm:py-20 lg:py-24",
   luxury: "py-24 sm:py-28 lg:py-36",
+  worship: "py-20 sm:py-24 lg:py-32",
 };
 
 const tones: Record<SectionTone, string> = {
@@ -23,6 +24,12 @@ const tones: Record<SectionTone, string> = {
   surface: "bg-surface text-fg",
   dark: "bg-ink text-ink-fg",
   primary: "bg-primary text-primary-fg",
+};
+
+/** Worship swaps flat fills for its paper and grunge textures. */
+const worshipTones: Partial<Record<SectionTone, string>> = {
+  default: "tex-paper text-fg",
+  dark: "tex-grunge text-ink-fg",
 };
 
 interface SectionProps {
@@ -43,7 +50,11 @@ export function Section({ site, id, tone = "default", className, flush, children
       aria-labelledby={labelledBy ?? (id ? `${id}-title` : undefined)}
       data-tone={tone === "dark" || tone === "primary" ? tone : undefined}
       data-reveal
-      className={cn(tones[tone], !flush && spacing[site.template.id], className)}
+      className={cn(
+        (site.template.id === "worship" && worshipTones[tone]) || tones[tone],
+        !flush && spacing[site.template.id],
+        className,
+      )}
     >
       {children}
     </section>
@@ -63,6 +74,17 @@ interface SectionHeaderProps {
   aside?: React.ReactNode;
   /** Heading level — h2 on the home page, h2/h3 elsewhere. */
   as?: "h2" | "h3";
+  /** Keep the intro under the title (for narrow columns). */
+  stacked?: boolean;
+}
+
+/** Handwritten, slightly tilted eyebrow used by the Worship template. */
+export function ScriptEyebrow({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <p className={cn("script-accent inline-block -rotate-3 font-script text-[1.65rem] leading-tight sm:text-[1.9rem]", className)}>
+      {children}
+    </p>
+  );
 }
 
 /** Template-styled section heading. */
@@ -76,6 +98,7 @@ export function SectionHeader({
   className,
   aside,
   as: Tag = "h2",
+  stacked,
 }: SectionHeaderProps) {
   const t = site.template.id;
   const onDark = tone === "dark" || tone === "primary";
@@ -153,6 +176,35 @@ export function SectionHeader({
           {heading.intro ? <p className={cn("mt-5 max-w-2xl text-lg leading-relaxed", mutedText)}>{heading.intro}</p> : null}
         </div>
         {aside}
+      </div>
+    );
+  }
+
+  if (t === "worship") {
+    // Intro sits opposite a left-aligned title when there's no other aside.
+    const split = !centered && !stacked && heading.intro && !aside;
+    return (
+      <div
+        className={cn(
+          "mb-12 flex flex-col gap-6 sm:mb-14",
+          centered ? "items-center text-center" : !stacked && "lg:flex-row lg:items-end lg:justify-between lg:gap-12",
+          className,
+        )}
+      >
+        <div className={cn(centered ? "mx-auto max-w-3xl" : "max-w-2xl")}>
+          {heading.eyebrow ? <ScriptEyebrow className="mb-1">{heading.eyebrow}</ScriptEyebrow> : null}
+          <Tag
+            id={`${id}-title`}
+            className="text-[2.3rem] leading-[1.06] font-extrabold tracking-[-0.03em] sm:text-5xl lg:text-[3.35rem]"
+          >
+            <RichTitle text={heading.title} template={t} tone={onDark ? "dark" : "light"} />
+          </Tag>
+          {heading.intro && !split ? (
+            <p className={cn("mt-5 leading-relaxed", centered && "mx-auto max-w-xl", mutedText)}>{heading.intro}</p>
+          ) : null}
+        </div>
+        {split ? <p className={cn("max-w-md leading-relaxed lg:pb-2", mutedText)}>{heading.intro}</p> : null}
+        {aside ? <div className="shrink-0">{aside}</div> : null}
       </div>
     );
   }

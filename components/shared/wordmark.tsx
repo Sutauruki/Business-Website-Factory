@@ -4,6 +4,7 @@
  */
 import Image from "next/image";
 import Link from "next/link";
+import { Icon } from "@/components/ui/icon";
 import { sitePath } from "@/lib/links";
 import type { ResolvedSite } from "@/lib/resolve-site";
 import type { TemplateId } from "@/lib/types";
@@ -15,6 +16,7 @@ const wordmarkStyles: Record<TemplateId, string> = {
   minimal: "font-display text-[1.05rem] font-semibold tracking-[-0.02em]",
   bold: "font-display text-[1.3rem] font-extrabold uppercase tracking-[-0.02em]",
   luxury: "font-display text-[1.1rem] font-normal uppercase tracking-[0.14em] sm:text-[1.45rem] sm:tracking-[0.22em]",
+  worship: "font-display text-[1.2rem] font-extrabold tracking-[-0.025em] sm:text-[1.4rem]",
 };
 
 interface WordmarkProps {
@@ -29,6 +31,8 @@ interface WordmarkProps {
 export function Wordmark({ site, onDark, className, asText }: WordmarkProps) {
   const { business } = site;
   const logo = onDark && business.logoOnDark ? business.logoOnDark : business.logo;
+  // The Worship template adds a simple cross to church wordmarks.
+  const cross = site.template.id === "worship" && business.category === "church";
 
   const content = logo ? (
     <Image
@@ -40,7 +44,10 @@ export function Wordmark({ site, onDark, className, asText }: WordmarkProps) {
       preload
     />
   ) : (
-    <span className={cn("block leading-[1.05] text-balance", wordmarkStyles[site.template.id])}>{business.name}</span>
+    <span className={cn(cross ? "flex items-center gap-1.5" : "block", "leading-[1.05] text-balance", wordmarkStyles[site.template.id])}>
+      {cross ? <Icon name="cross" className="size-[1.4em] shrink-0" strokeWidth={2.2} /> : null}
+      {business.name}
+    </span>
   );
 
   if (asText) return <span className={className}>{content}</span>;

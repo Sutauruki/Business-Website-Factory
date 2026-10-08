@@ -16,7 +16,8 @@
  *
  *  Available sections:
  *  about · services · features · products · pricing · gallery · testimonials ·
- *  stats · team · faq · blog · location · contact · newsletter · cta
+ *  stats · team · faq · blog · videos · quote · location · contact ·
+ *  newsletter · cta
  */
 import type { SectionsConfig } from "@/lib/types";
 

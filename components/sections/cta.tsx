@@ -1,7 +1,7 @@
 import { CtaButton } from "@/components/ui/button";
 import { Media } from "@/components/ui/media";
 import { RichTitle } from "@/components/ui/rich-title";
-import { Section } from "@/components/ui/section";
+import { ScriptEyebrow, Section } from "@/components/ui/section";
 import type { SectionProps } from "./shared";
 
 export function CtaSection({ site }: SectionProps) {
@@ -58,6 +58,39 @@ export function CtaSection({ site }: SectionProps) {
             {cta.intro ? <p className="mt-5 max-w-xl text-lg font-medium opacity-90">{cta.intro}</p> : null}
           </div>
           {buttons("dark", "lg:flex-col lg:items-stretch")}
+        </div>
+      </Section>
+    );
+  }
+
+  if (t === "worship") {
+    const text = (
+      <>
+        {cta.eyebrow ? <ScriptEyebrow>{cta.eyebrow}</ScriptEyebrow> : null}
+        <h2 id="cta-title" className="text-[2.4rem] leading-[1.05] font-extrabold tracking-[-0.035em] sm:text-5xl lg:text-[3.6rem]">
+          <RichTitle text={cta.title} template={t} tone="dark" />
+        </h2>
+        {cta.intro ? <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-fg/75">{cta.intro}</p> : null}
+      </>
+    );
+    if (cta.image) {
+      return (
+        <section id="cta" aria-labelledby="cta-title" data-tone="dark" className="tex-grunge grid text-ink-fg lg:grid-cols-2">
+          <Media image={cta.image} sizes="(min-width: 1024px) 50vw, 100vw" className="min-h-72 sm:min-h-96 lg:min-h-[34rem]" />
+          <div data-reveal className="flex flex-col justify-center px-5 py-20 sm:px-8 lg:py-28 lg:pr-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] lg:pl-16">
+            <div className="max-w-xl">
+              {text}
+              {buttons("dark", "mt-9")}
+            </div>
+          </div>
+        </section>
+      );
+    }
+    return (
+      <Section site={site} id="cta" tone="dark">
+        <div className="container-site flex flex-col items-center text-center [&_p]:mx-auto">
+          {text}
+          {buttons("dark", "mt-9 justify-center")}
         </div>
       </Section>
     );

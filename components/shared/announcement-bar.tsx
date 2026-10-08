@@ -10,6 +10,7 @@ const styles: Record<TemplateId, string> = {
   minimal: "bg-surface text-muted text-xs",
   bold: "bg-accent text-accent-fg text-sm font-bold",
   luxury: "bg-ink text-ink-fg/85 text-[0.68rem] tracking-[0.3em] uppercase",
+  worship: "bg-ink text-ink-fg text-[0.8rem] font-semibold",
 };
 
 /** Thin strip at the very top of the page for news or offers. */

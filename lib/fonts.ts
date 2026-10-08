@@ -15,6 +15,7 @@
  */
 import {
   Bricolage_Grotesque,
+  Caveat_Brush,
   Cormorant_Garamond,
   DM_Sans,
   Fraunces,
@@ -23,6 +24,7 @@ import {
   Instrument_Sans,
   Jost,
   Manrope,
+  Montserrat,
   Outfit,
   Playfair_Display,
 } from "next/font/google";
@@ -69,6 +71,19 @@ const playfair = Playfair_Display({
   preload: false,
 });
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap", preload: false });
+const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat", display: "swap", preload: false });
+
+/**
+ * Handwritten accent font used for the Worship template's eyebrows (exposed
+ * as the `font-script` utility). Not selectable as a display/body font.
+ */
+const caveatBrush = Caveat_Brush({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-caveat-brush",
+  display: "swap",
+  preload: false,
+});
 
 export const fonts: Record<FontKey, { variable: string; cssVar: string; label: string }> = {
   manrope: { variable: manrope.variable, cssVar: "--font-manrope", label: "Manrope" },
@@ -82,9 +97,8 @@ export const fonts: Record<FontKey, { variable: string; cssVar: string; label: s
   jost: { variable: jost.variable, cssVar: "--font-jost", label: "Jost" },
   playfair: { variable: playfair.variable, cssVar: "--font-playfair", label: "Playfair Display" },
   outfit: { variable: outfit.variable, cssVar: "--font-outfit", label: "Outfit" },
+  montserrat: { variable: montserrat.variable, cssVar: "--font-montserrat", label: "Montserrat" },
 };
 
 /** All font variable class names — applied once on `<html>`. */
-export const fontVariables = Object.values(fonts)
-  .map((font) => font.variable)
-  .join(" ");
+export const fontVariables = [...Object.values(fonts).map((font) => font.variable), caveatBrush.variable].join(" ");

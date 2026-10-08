@@ -39,6 +39,33 @@ export function TeamSection({ site, index }: SectionProps) {
     );
   }
 
+  if (t === "worship") {
+    const feature = team.members.find((member) => member.image) ?? team.members[0];
+    return (
+      <Section site={site} id="team">
+        <div className="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <SectionHeader site={site} id="team" heading={heading} stacked className="mb-10 sm:mb-10" />
+            <ul className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
+              {team.members.map((member) => (
+                <li key={member.name} className="flex items-center gap-3.5">
+                  <Portrait member={member} template={t} aspect="aspect-square" className="w-14 shrink-0 rounded-full [&_span]:text-xl" />
+                  <div className="min-w-0">
+                    <h3 className="leading-tight font-extrabold">{member.name}</h3>
+                    <p className="text-sm text-muted">{member.role}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            {feature?.bio ? <p className="mt-8 max-w-md border-l-2 border-accent pl-4 text-muted">{feature.bio}</p> : null}
+            <SampleNote site={site} />
+          </div>
+          {feature ? <Portrait member={feature} template={t} className="rounded-media" /> : null}
+        </div>
+      </Section>
+    );
+  }
+
   const styles = {
     modern: { tone: "default" as const, card: "", name: "mt-4 text-lg font-bold", role: "text-sm text-primary font-medium", media: "rounded-card" },
     editorial: { tone: "default" as const, card: "", name: "mt-4 font-display text-2xl font-light", role: "text-[0.72rem] tracking-[0.16em] uppercase text-muted mt-1", media: "" },

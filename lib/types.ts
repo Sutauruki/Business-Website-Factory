@@ -23,8 +23,8 @@ export type BusinessCategory =
   | "events"
   | "church";
 
-/** The five visual templates. See `config/templates.ts` for descriptions. */
-export type TemplateId = "modern" | "editorial" | "minimal" | "bold" | "luxury";
+/** The six visual templates. See `config/templates.ts` for descriptions. */
+export type TemplateId = "modern" | "editorial" | "minimal" | "bold" | "luxury" | "worship";
 
 /** An image stored in `/public`. Always describe the image in `alt` for screen readers and SEO. */
 export interface ImageAsset {
@@ -76,7 +76,9 @@ export type IconName =
   | "globe"
   | "camera"
   | "coffee"
-  | "zap";
+  | "zap"
+  | "play"
+  | "cross";
 
 /**
  * A call-to-action button.
@@ -226,6 +228,12 @@ export interface ServiceItem {
   icon?: IconName;
   /** WhatsApp message used by this service's enquiry button. */
   whatsappMessage?: string;
+  /**
+   * Optional schedule for recurring activities (ministries, classes, events),
+   * e.g. `day: "Sundays"`, `time: "4:00pm"`. Shown by the Worship template.
+   */
+  day?: string;
+  time?: string;
 }
 
 export interface ServicesContent extends SectionHeading {
@@ -289,6 +297,8 @@ export interface TestimonialItem {
   role?: string;
   /** Optional rating out of 5. */
   rating?: number;
+  /** Optional photo of the person or family. Shown by the Worship template. */
+  image?: ImageAsset;
 }
 
 export interface TestimonialsContent extends SectionHeading {
@@ -342,6 +352,33 @@ export interface BlogContent extends SectionHeading {
   posts: BlogPost[];
 }
 
+export interface VideoItem {
+  title: string;
+  /** Thumbnail image. */
+  image: ImageAsset;
+  /** Link to the video, e.g. a YouTube URL. */
+  href: string;
+  /** Display date, e.g. "6 April 2025". */
+  date?: string;
+}
+
+/** Videos, sermons, livestreams or tutorials linking to YouTube (or anywhere else). */
+export interface VideosContent extends SectionHeading {
+  items: VideoItem[];
+  /** Button to the full channel, e.g. `{ label: "Subscribe on YouTube", href: "https://youtube.com/@…" }`. */
+  channel?: Cta;
+}
+
+/** A large quote or scripture banner. */
+export interface QuoteContent {
+  /** The quote itself, without quotation marks. */
+  text: string;
+  /** Who said it, or the reference, e.g. "Matthew 19:26". */
+  cite?: string;
+  /** Optional background image. */
+  image?: ImageAsset;
+}
+
 export interface LocationContent extends SectionHeading {
   /** Extra directions or landmark notes, e.g. "Opposite Shoprite, Admiralty Way". */
   directions?: string;
@@ -386,6 +423,8 @@ export interface SiteContent {
   team?: TeamContent;
   faq?: FaqContent;
   blog?: BlogContent;
+  videos?: VideosContent;
+  quote?: QuoteContent;
   location?: LocationContent;
   contact?: ContactContent;
   newsletter?: NewsletterContent;
@@ -409,6 +448,8 @@ export type SectionId =
   | "team"
   | "faq"
   | "blog"
+  | "videos"
+  | "quote"
   | "location"
   | "contact"
   | "newsletter"
@@ -468,7 +509,8 @@ export type FontKey =
   | "cormorant"
   | "jost"
   | "playfair"
-  | "outfit";
+  | "outfit"
+  | "montserrat";
 
 export interface ThemeColors {
   /** Main brand colour — buttons, links, highlights. */

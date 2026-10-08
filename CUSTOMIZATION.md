@@ -45,7 +45,7 @@ All config files are typed: VS Code autocompletes fields and underlines mistakes
 | Setting    | Values                                                       | Effect                                                     |
 | ---------- | ------------------------------------------------------------ | ---------------------------------------------------------- |
 | `demoMode` | `true` / `false`                                             | `true` shows the showcase and demos; `false` shows your site |
-| `template` | `"modern"`, `"editorial"`, `"minimal"`, `"bold"`, `"luxury"` | Visual template                                            |
+| `template` | `"modern"`, `"editorial"`, `"minimal"`, `"bold"`, `"luxury"`, `"worship"` | Visual template                                            |
 | `url`      | from `NEXT_PUBLIC_SITE_URL`                                  | Used for canonical URLs, sitemap and social previews       |
 
 ## Business details
@@ -71,16 +71,18 @@ All config files are typed: VS Code autocompletes fields and underlines mistakes
 | `announcement` | `text`, optional `link: { label, href }`                                            |
 | `hero`         | `title`, `subtitle`, `image`, `secondaryImage?`, `primaryCta`, `secondaryCta?`, `highlights?` |
 | `about`        | `body: string[]` (paragraphs), `image`, `secondaryImage?`, `highlights?`            |
-| `services`     | `items: { title, description, price?, icon?, image?, whatsappMessage? }[]`          |
+| `services`     | `items: { title, description, price?, icon?, image?, day?, time?, whatsappMessage? }[]` |
 | `features`     | `items: { title, description, icon? }[]`                                            |
 | `products`     | `items: { name, price?, description?, image, tag?, whatsappMessage? }[]`, `orderLabel?` |
 | `pricing`      | `plans: { name, price, period?, description?, features[], highlighted?, cta? }[]`, `note?` |
 | `gallery`      | `images: ImageAsset[]` (home page shows the first 6; the gallery page shows all)    |
-| `testimonials` | `items: { quote, name, role?, rating? }[]`                                          |
+| `testimonials` | `items: { quote, name, role?, rating?, image? }[]`                                  |
 | `stats`        | `items: { value, label }[]`                                                         |
 | `team`         | `members: { name, role, image?, bio? }[]` (no image → monogram tile)                |
 | `faq`          | `items: { question, answer }[]` (also generates FAQ structured data)                |
 | `blog`         | `posts: { title, excerpt, date, image, href?, category? }[]` (shows the latest 3)   |
+| `videos`       | `items: { title, image, href, date? }[]`, `channel?` (e.g. a YouTube subscribe button) |
+| `quote`        | `text`, `cite?`, `image?` — a scripture verse, motto or standout quote (no heading) |
 | `location`     | `directions?` — address and hours come from `business.ts`                          |
 | `contact`      | `note?`, `topics?` (dropdown options in the form)                                   |
 | `newsletter`   | `formAction?`, `emailFieldName?`                                                    |
@@ -139,14 +141,14 @@ Fonts are downloaded once at build time and self-hosted, so visitors' browsers n
 
 ### Template surfaces
 
-By default each template builds its own surface palette around your brand colours, so the templates feel genuinely different: Modern uses crisp white with brand-tinted panels and deep brand-coloured dark sections, Editorial a warm paper tone, Minimal pure white and greys, Bold accent-tinted panels, and Luxury is dark throughout. Your `primary` and `accent` are always used.
+By default each template builds its own surface palette around your brand colours, so the templates feel genuinely different: Modern uses crisp white with brand-tinted panels and deep brand-coloured dark sections, Editorial a warm paper tone, Minimal pure white and greys, Bold accent-tinted panels, Luxury is dark throughout, and Worship pairs a textured paper tone with near-black chalkboard sections. Your `primary` and `accent` are always used.
 
 ```ts
 surfaces: "template", // or "brand" to use exactly your background/text colours everywhere
 imageStyle: "template", // or "natural" to turn off per-template photo styling
 ```
 
-With `imageStyle: "template"`, photos get a subtle signature treatment: monochrome (colour on hover) in Minimal, warm-toned in Editorial, moody in Luxury and punchy in Bold.
+With `imageStyle: "template"`, photos get a subtle signature treatment: monochrome (colour on hover) in Minimal, warm-toned in Editorial, moody in Luxury, punchy in Bold, and monochrome on the dark sections of Worship.
 
 ### Corner rounding
 

@@ -25,10 +25,10 @@ const PURCHASE_LINKS: { label: string; href: string }[] = [
 export const showcaseMetadata: Metadata = {
   title: "Business Website Factory — Small-business websites, shipped in hours",
   description:
-    "A configuration-driven Next.js system with 5 premium templates and 10 business examples. WhatsApp, SEO and mobile-first design built in.",
+    "A configuration-driven Next.js system with 6 premium templates and 10 business examples. WhatsApp, SEO and mobile-first design built in.",
   openGraph: {
     title: "Business Website Factory by Sutauruki",
-    description: "5 templates × 10 business types. Change the config, ship the site.",
+    description: "6 templates × 10 business types. Change the config, ship the site.",
     images: [{ url: "/showcase/luxury.jpg", width: 1280, height: 800 }],
   },
 };
@@ -43,18 +43,19 @@ const previewBusiness: Record<string, string> = {
   minimal: "real-estate",
   bold: "logistics",
   luxury: "salon",
+  worship: "church",
 };
 
 const stats = [
-  { value: "5", label: "Distinct templates" },
+  { value: "6", label: "Distinct templates" },
   { value: "10", label: "Business examples" },
-  { value: "15", label: "Configurable sections" },
-  { value: "250+", label: "Pre-rendered demo pages" },
+  { value: "17", label: "Configurable sections" },
+  { value: "300", label: "Pre-rendered demo pages" },
   { value: "0", label: "Paid services required" },
 ];
 
 const steps = [
-  { title: "Pick a template", text: "Browse the 50 demos with your client and choose the look.", code: 'template: "luxury"' },
+  { title: "Pick a template", text: "Browse the 60 demos with your client and choose the look.", code: 'template: "luxury"' },
   { title: "Fill in the config", text: "Name, contacts, services, FAQs — typed files with autocomplete.", code: "config/business.ts" },
   { title: "Add photos & colours", text: "Drop images into /public/images and set two brand colours.", code: 'primary: "#2f4a3e"' },
   { title: "Deploy", text: "Push to GitHub and deploy on Vercel or Netlify in minutes.", code: "pnpm check && git push" },
@@ -239,7 +240,7 @@ export function Showcase() {
             <div className="hero-enter">
               <p className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[0.8rem] text-ink-fg/80">
                 <span className="rounded-full bg-accent px-2 py-0.5 text-[0.68rem] font-semibold text-accent-fg">v1.0</span>
-                5 templates · 10 industries · WhatsApp-first
+                6 templates · 10 industries · WhatsApp-first
               </p>
               <h1
                 id="hero-title"
@@ -315,9 +316,9 @@ export function Showcase() {
       <section id="templates" aria-labelledby="templates-title" className="py-24 sm:py-32" data-reveal>
         <div className="container-site">
           <div className="max-w-3xl">
-            <Eyebrow>Five templates</Eyebrow>
+            <Eyebrow>Six templates</Eyebrow>
             <h2 id="templates-title" className="mt-5 text-[2.3rem] leading-[1.05] font-semibold tracking-[-0.04em] sm:text-6xl">
-              Same content. Five genuinely different personalities.
+              Same content. Six genuinely different personalities.
             </h2>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
               Each template has its own navigation, hero, typography, rhythm and section layouts — not the same page in new colours.
@@ -335,7 +336,7 @@ export function Showcase() {
         <div className="container-site">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
-              <Eyebrow>Ten industries · 50 live demos</Eyebrow>
+              <Eyebrow>Ten industries · 60 live demos</Eyebrow>
               <h2 id="demos-title" className="mt-5 text-[2.3rem] leading-[1.05] font-semibold tracking-[-0.04em] sm:text-6xl">
                 Start from a business that already looks finished.
               </h2>
@@ -551,7 +552,7 @@ export function Showcase() {
                 ))
               ) : (
                 <a href="#demos" className="inline-flex h-12 items-center gap-2 rounded-full bg-ink-fg px-7 font-semibold text-ink hover:opacity-90">
-                  Browse all 50 demos <ArrowIcon />
+                  Browse all 60 demos <ArrowIcon />
                 </a>
               )}
               <Link href="/demo/salon/luxury" className="inline-flex h-12 items-center rounded-full border border-white/15 px-7 font-semibold hover:border-white/40">

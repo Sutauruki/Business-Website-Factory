@@ -157,6 +157,8 @@ const paths: Record<IconName, React.ReactNode> = {
   ),
   coffee: <path d="M4.5 9h12v5.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM16.5 10.5h1.5a2.5 2.5 0 0 1 0 5h-1.8M8 3.5v2.5M12 3.5v2.5" />,
   zap: <path d="M13 3.5 5 13.5h6.5L10.5 20.5l8.5-10h-6.5z" />,
+  play: <path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor" />,
+  cross: <path d="M12 3v18M6.5 8.5h11" />,
 };
 
 interface IconProps {
