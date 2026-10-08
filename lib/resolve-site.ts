@@ -3,17 +3,20 @@
  * WhatsApp number is normalised, and the list of home page sections is
  * computed (respecting order, hidden sections and missing content).
  */
-import { templates, type TemplateDefinition } from "@/config/templates";
+import { DEFAULT_VERSION, templates, templateVersions, type TemplateDefinition, type TemplateVersion } from "@/config/templates";
 import { siteSettings } from "@/config/site";
 import type { SectionId, SiteConfig, TemplateId } from "./types";
 import { normalizeWhatsAppNumber } from "./whatsapp";
 
 export interface ResolvedSite extends SiteConfig {
+  /** The template, with the chosen version's fonts and rounding applied. */
   template: TemplateDefinition;
+  /** The chosen template version ("classic" unless the template has others). */
+  version: TemplateVersion;
   /** "" for the client website, "/demo/<slug>/<template>" for demo pages. */
   basePath: string;
   isDemo: boolean;
-  demo?: { slug: string; label: string };
+  demo?: { slug: string; label: string; recommended: { template: TemplateId; version?: string } };
   /** Home page sections in render order. */
   homeSections: SectionId[];
   /** Digits-only WhatsApp number, or null when WhatsApp is not configured. */
@@ -73,12 +76,20 @@ export function isSectionEnabled(site: ResolvedSite, id: SectionId): boolean {
 
 interface ResolveOptions {
   templateId?: TemplateId;
+  version?: string;
   basePath?: string;
-  demo?: { slug: string; label: string };
+  demo?: { slug: string; label: string; recommended: { template: TemplateId; version?: string } };
 }
 
 export function resolveSite(config: SiteConfig, options: ResolveOptions = {}): ResolvedSite {
-  const template = templates[options.templateId ?? siteSettings.template] ?? templates.modern;
+  const baseTemplate = templates[options.templateId ?? siteSettings.template] ?? templates.modern;
+  const versions = templateVersions(baseTemplate.id);
+  const version = versions.find((v) => v.id === (options.version ?? DEFAULT_VERSION)) ?? versions[0];
+  const template: TemplateDefinition = {
+    ...baseTemplate,
+    fonts: version.fonts ?? baseTemplate.fonts,
+    radius: version.radius ?? baseTemplate.radius,
+  };
   const order = config.sections.order === "template" ? template.defaultOrder : config.sections.order;
   const seen = new Set<SectionId>();
 
@@ -102,6 +113,7 @@ export function resolveSite(config: SiteConfig, options: ResolveOptions = {}): R
   return {
     ...config,
     template,
+    version,
     basePath: options.basePath ?? "",
     isDemo: Boolean(options.demo),
     demo: options.demo,

@@ -24,9 +24,11 @@ import {
   Instrument_Sans,
   Jost,
   Manrope,
+  Marcellus,
   Montserrat,
   Outfit,
   Playfair_Display,
+  Unbounded,
 } from "next/font/google";
 import type { FontKey } from "./types";
 
@@ -72,6 +74,8 @@ const playfair = Playfair_Display({
 });
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap", preload: false });
 const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat", display: "swap", preload: false });
+const unbounded = Unbounded({ subsets: ["latin"], variable: "--font-unbounded", display: "swap", preload: false });
+const marcellus = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-marcellus", display: "swap", preload: false });
 
 /**
  * Handwritten accent font used for the Worship template's eyebrows (exposed
@@ -98,6 +102,8 @@ export const fonts: Record<FontKey, { variable: string; cssVar: string; label: s
   playfair: { variable: playfair.variable, cssVar: "--font-playfair", label: "Playfair Display" },
   outfit: { variable: outfit.variable, cssVar: "--font-outfit", label: "Outfit" },
   montserrat: { variable: montserrat.variable, cssVar: "--font-montserrat", label: "Montserrat" },
+  unbounded: { variable: unbounded.variable, cssVar: "--font-unbounded", label: "Unbounded" },
+  marcellus: { variable: marcellus.variable, cssVar: "--font-marcellus", label: "Marcellus" },
 };
 
 /** All font variable class names — applied once on `<html>`. */

@@ -110,5 +110,38 @@
     "04": "Group of Nigerian women in bright ankara outfits smiling and talking together at a women's fellowship gathering",
     "05": "Church volunteers packing rice and food donation bags for community outreach, smiling",
     "06": "Nigerian family of four sitting together on a lawn, parents and two children smiling, golden hour"
+  },
+  "carDetailing": {
+    "hero": "Glossy black luxury sports coupe in a pitch-black detailing studio, single overhead strip light, reflection on a wet polished floor, dramatic low-key lighting, monochrome mood",
+    "hero-2": "Close-up of a detailer's gloved hand polishing the bonnet of a black luxury car with a microfibre cloth, water beads, dark studio",
+    "about": "Interior of a dark premium car detailing studio with LED ceiling light panels and a silver sports car, moody, no people",
+    "01": "Black convertible luxury car parked in a dark studio under soft spotlight, glossy paint reflections, low-key photograph",
+    "02": "Front grille and headlights of a black luxury saloon car after a ceramic coating, water beading, dark background",
+    "03": "Side profile of a glossy black luxury sports car wheel and alloy rim, dramatic studio rim light, black background",
+    "04": "Detailer using a dual-action polisher on a dark grey car door panel, foam pad, studio lighting",
+    "05": "Luxury car leather interior being cleaned, cream leather seats and steering wheel, soft light",
+    "06": "Silver luxury coupe on a reflective black floor in a dark showroom, mist and spotlight, cinematic"
+  },
+  "hotel": {
+    "hero": "Luxurious boutique hotel suite with a tall tufted headboard, warm brown and bronze tones, soft pendant lights and sheer curtains, evening light, no people",
+    "hero-2": "Grand hotel lobby with a crystal chandelier, marble floor and gold accents, warm light",
+    "about": "Elegant hotel corridor with warm wall sconces, patterned carpet and wooden doors",
+    "01": "Royal suite bedroom with a king bed, warm wood panelling and amber lighting, boutique hotel",
+    "02": "Executive hotel room with a queen bed, writing desk and armchair, cream and wood tones",
+    "03": "Hotel restaurant dining room with set tables, warm pendant lights and wooden chairs, evening",
+    "04": "Hotel banquet hall set for a wedding reception with round tables, chandeliers and draped ceiling",
+    "05": "Hotel outdoor swimming pool with loungers surrounded by palm trees at golden hour",
+    "06": "Hotel conference room with rows of chairs facing a screen, neutral tones, daylight"
+  },
+  "boutique": {
+    "hero": "Luxury men's wristwatch with a black dial and gold hands lying on dark charcoal stone, dramatic side light, studio product photograph",
+    "hero-2": "Black glass perfume bottle on a dark slate surface with soft smoke and a single spotlight, studio product photograph",
+    "about": "Interior of a dark luxury watch and fragrance boutique with lit glass display cases and walnut shelves, no people",
+    "01": "Skeleton automatic wristwatch with a leather strap on black velvet, macro product photograph",
+    "02": "Rose gold ladies wristwatch with a mother-of-pearl dial on a cream silk fabric, product photograph",
+    "03": "Amber glass perfume bottle with a gold cap on black marble, warm rim light, product photograph",
+    "04": "Gift box with a luxury watch and a small perfume bottle on a dark table, gold ribbon",
+    "05": "Close-up of a watchmaker's hands with tweezers adjusting a watch movement, loupe, workbench",
+    "06": "Row of dark glass fragrance bottles on a backlit shelf in a boutique, moody light"
   }
 }

@@ -14,7 +14,7 @@ import { whatsappMessages } from "@/lib/whatsapp";
 
 export const business: Business = {
   name: "Your Business Name",
-  category: "restaurant", // restaurant | fashion | salon | shortlet | school | realEstate | logistics | cleaning | events | church
+  category: "restaurant", // restaurant | fashion | salon | shortlet | school | realEstate | logistics | cleaning | events | church | carDetailing | hotel | boutique
   tagline: "A short line that says what you do and for whom",
   description:
     "One or two sentences describing the business. This appears in the footer and in Google search results, so make it clear and specific.",

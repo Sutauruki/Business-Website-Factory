@@ -4,6 +4,7 @@
  */
 import type { SiteConfig } from "@/lib/types";
 import { business } from "./business";
+import { commerce } from "./commerce";
 import { content } from "./content";
 import { navigation, pages } from "./navigation";
 import { sections } from "./sections";
@@ -20,4 +21,5 @@ export const siteConfig: SiteConfig = {
   pages,
   navigation,
   seo,
+  commerce,
 };

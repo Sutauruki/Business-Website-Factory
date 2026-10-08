@@ -72,7 +72,8 @@ export function mix(a: string, b: string, amount: number): string {
  * Primary and accent always stay the brand's; backgrounds, text, borders and
  * dark sections change so the templates feel genuinely different.
  */
-export function templateColors(colors: ThemeColors, template: TemplateDefinition["id"]): ThemeColors {
+export function templateColors(colors: ThemeColors, template: TemplateDefinition["id"], version = "classic"): ThemeColors {
+  if (template === "luxury" && version !== "classic") return luxuryVersionColors(colors, version);
   switch (template) {
     case "modern":
       return {
@@ -134,13 +135,56 @@ export function templateColors(colors: ThemeColors, template: TemplateDefinition
   }
 }
 
+/** Surface palettes of the Luxury versions (see config/templates.ts). */
+function luxuryVersionColors(colors: ThemeColors, version: string): ThemeColors {
+  switch (version) {
+    // Pure black and monochrome: the accent becomes a soft silver.
+    case "noir":
+      return {
+        ...colors,
+        accent: "#d6d6d6",
+        background: "#050505",
+        surface: "#101010",
+        foreground: "#f4f4f4",
+        muted: "#a3a3a3",
+        border: "#262626",
+        ink: "#000000",
+      };
+    // Ivory and bronze. "Dark" sections become a warm sand band with brown text.
+    case "heritage":
+      return {
+        ...colors,
+        accent: mix(colors.accent, "#3b2a1d", 0.28),
+        background: "#fbf7f0",
+        surface: "#f3eadb",
+        foreground: "#3b2a1d",
+        muted: "#6f5a47",
+        border: "#e4d5bf",
+        ink: "#efe3cf",
+      };
+    // Charcoal spotlight with the brand accent (best with a gold accent).
+    case "atelier":
+      return {
+        ...colors,
+        background: "#1d1d1d",
+        surface: "#262626",
+        foreground: "#f6f6f6",
+        muted: "#a8a8a8",
+        border: "#363636",
+        ink: "#151515",
+      };
+    default:
+      return colors;
+  }
+}
+
 export function resolveFonts(theme: ThemeConfig, template: TemplateDefinition): { display: FontKey; body: FontKey } {
   return theme.fonts === "template" ? template.fonts : theme.fonts;
 }
 
 /** Build the `:root { … }` CSS block for a site. */
-export function themeToCss(theme: ThemeConfig, template: TemplateDefinition): string {
-  const colors = theme.surfaces === "brand" ? theme.colors : templateColors(theme.colors, template.id);
+export function themeToCss(theme: ThemeConfig, template: TemplateDefinition, version?: string): string {
+  const colors = theme.surfaces === "brand" ? theme.colors : templateColors(theme.colors, template.id, version);
   const chosenFonts = resolveFonts(theme, template);
   const radius = radiusScale[theme.radius === "template" ? template.radius : theme.radius];
 

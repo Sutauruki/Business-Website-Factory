@@ -1,4 +1,5 @@
 import { Icon } from "@/components/ui/icon";
+import { Media } from "@/components/ui/media";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { pad } from "@/lib/utils";
 import type { SectionProps } from "./shared";
@@ -60,6 +61,32 @@ export function FeaturesSection({ site, index }: SectionProps) {
                 <Icon name={item.icon ?? "zap"} className="size-9 text-accent" strokeWidth={1.8} />
                 <h3 className="mt-6 text-xl font-extrabold tracking-[-0.02em]">{item.title}</h3>
                 <p className="mt-2 leading-relaxed text-ink-fg/70">{item.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+    );
+  }
+
+  if (t === "luxury" && site.version.id === "noir") {
+    // Title and a photo on the left, a ruled list on the right.
+    const image = site.content.about?.secondaryImage ?? site.content.hero.secondaryImage;
+    return (
+      <Section site={site} id="features">
+        <div className="container-site grid gap-12 lg:grid-cols-2 lg:gap-0">
+          <div className="lg:border-r lg:border-line lg:pr-16">
+            <SectionHeader site={site} id="features" heading={{ title: heading.title, intro: heading.intro }} className="mb-10 [&>div]:mt-0 [&>div]:block" />
+            {image ? <Media image={image} aspect="aspect-[16/10]" sizes="(min-width: 1024px) 40vw, 100vw" className="rounded-media" /> : null}
+          </div>
+          <ul className="lg:pl-16">
+            {features.items.map((item) => (
+              <li key={item.title} className="border-b border-line py-7 first:pt-0">
+                <h3 className="flex items-center gap-3 font-display text-base font-normal tracking-[-0.01em]">
+                  <Icon name={item.icon ?? "sparkle"} className="size-4 shrink-0" strokeWidth={1.5} />
+                  {item.title}
+                </h3>
+                <p className="mt-3 max-w-md pl-7 text-sm leading-relaxed text-muted">{item.description}</p>
               </li>
             ))}
           </ul>

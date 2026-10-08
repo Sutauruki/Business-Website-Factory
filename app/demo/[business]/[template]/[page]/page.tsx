@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { innerPageName, innerPages, InnerPage } from "@/components/site/inner-page";
 import { siteSettings } from "@/config";
-import { templateList } from "@/config/templates";
+import { templateVariants } from "@/config/templates";
 import { demoList } from "@/data/demos";
 import { buildMetadata } from "@/lib/seo";
 import { getDemoSite, isPageKey, pageKeys } from "@/lib/sites";
@@ -13,8 +13,8 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   if (!siteSettings.demoMode) return [];
   return demoList.flatMap((demo) =>
-    templateList.flatMap((template) =>
-      pageKeys.filter((page) => demo.pages[page]).map((page) => ({ business: demo.slug, template: template.id, page })),
+    templateVariants.flatMap((variant) =>
+      pageKeys.filter((page) => demo.pages[page]).map((page) => ({ business: demo.slug, template: variant.slug, page })),
     ),
   );
 }

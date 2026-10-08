@@ -2,6 +2,7 @@ import { CtaButton } from "@/components/ui/button";
 import { Media } from "@/components/ui/media";
 import { RichTitle } from "@/components/ui/rich-title";
 import { ScriptEyebrow, Section } from "@/components/ui/section";
+import { cn } from "@/lib/utils";
 import type { SectionProps } from "./shared";
 
 export function CtaSection({ site }: SectionProps) {
@@ -91,6 +92,39 @@ export function CtaSection({ site }: SectionProps) {
         <div className="container-site flex flex-col items-center text-center [&_p]:mx-auto">
           {text}
           {buttons("dark", "mt-9 justify-center")}
+        </div>
+      </Section>
+    );
+  }
+
+  if (t === "luxury" && (site.version.id === "noir" || site.version.id === "heritage")) {
+    // A rounded card: text on the left, the photo bleeding off the right.
+    const noir = site.version.id === "noir";
+    return (
+      <Section site={site} id="cta">
+        <div className="container-site">
+          <div
+            data-tone="dark"
+            className={cn(
+              "relative isolate grid overflow-hidden lg:min-h-[26rem] lg:grid-cols-2",
+              noir ? "rounded-media bg-gradient-to-br from-surface to-ink text-ink-fg" : "rounded-[1.75rem] bg-ink text-ink-fg",
+            )}
+          >
+            <div className="relative z-10 p-8 sm:p-12 lg:p-16">
+              {cta.eyebrow && !noir ? <p className="text-xs tracking-[0.26em] uppercase opacity-75">{cta.eyebrow}</p> : null}
+              <h2 id="cta-title" className={cn("mt-3 max-w-md font-display leading-[1.12]", noir ? "text-3xl font-normal tracking-[-0.03em] sm:text-[2.4rem]" : "text-3xl sm:text-[2.6rem]")}>
+                <RichTitle text={cta.title} template={t} tone="dark" />
+              </h2>
+              {cta.intro ? <p className="mt-5 max-w-sm text-sm leading-relaxed opacity-80">{cta.intro}</p> : null}
+              {buttons("dark", "mt-8")}
+            </div>
+            {cta.image ? (
+              <div className="relative min-h-64">
+                <Media image={cta.image} sizes="(min-width: 1024px) 50vw, 100vw" decorative className="absolute inset-0" />
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent lg:bg-gradient-to-r" />
+              </div>
+            ) : null}
+          </div>
         </div>
       </Section>
     );

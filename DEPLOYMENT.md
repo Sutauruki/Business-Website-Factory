@@ -75,6 +75,25 @@ Put Nginx (or your panel's reverse proxy) in front of port 3000 and enable HTTPS
 
 > Shared PHP-only hosting cannot run Next.js. Use Vercel/Netlify or a host with Node.js support.
 
+## Online payments (optional)
+
+Only needed when `config/commerce.ts` uses `flow: "checkout"`.
+
+1. **Paystack** — create an account, then copy the keys from *Settings → API Keys & Webhooks*. Start with the **test** keys; test card `4084 0840 8408 4081`, any future expiry, CVV `408`.
+2. **Resend** (order emails, free tier) — add and verify the client's domain, then create an API key.
+3. Add these environment variables on your host (and in `.env.local` to test locally):
+
+   | Variable                          | Example                               |
+   | --------------------------------- | ------------------------------------- |
+   | `NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY` | `pk_test_…` (then `pk_live_…`)        |
+   | `PAYSTACK_SECRET_KEY`             | `sk_test_…` (then `sk_live_…`)        |
+   | `RESEND_API_KEY`                  | `re_…`                                |
+   | `ORDER_EMAIL_FROM`                | `Orders <orders@yourclient.com>`      |
+
+4. Redeploy, place a test order and check that both emails arrive (business inbox: `commerce.orderEmail`, or the email in `config/business.ts`).
+
+How it works: the browser pays through Paystack's popup, then calls `/api/orders`. That route rebuilds the total from the prices in your config (never the browser's), asks Paystack whether exactly that amount was paid, and emails the business and the customer. Every payment also appears in the Paystack dashboard. Static-only hosts can't run the API route — use Vercel, Netlify or a Node server.
+
 ## Connecting a domain
 
 **Vercel:** Project → **Settings → Domains** → add `yourclient.com` and `www.yourclient.com`, then create the DNS records Vercel shows you at the domain registrar (Whogohost, Qservers, Namecheap, GoDaddy, etc.). HTTPS is automatic.

@@ -2,6 +2,7 @@ import { CtaButton } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Section, SectionHeader } from "@/components/ui/section";
 import type { Cta, PricingPlan } from "@/lib/types";
+import { planOrder } from "@/lib/commerce";
 import { cn } from "@/lib/utils";
 import type { SectionProps } from "./shared";
 
@@ -39,7 +40,7 @@ export function PricingSection({ site, index }: SectionProps) {
                     <li key={feature}>{feature}</li>
                   ))}
                 </ul>
-                <CtaButton site={site} cta={planCta(plan)} variant={plan.highlighted ? "primary" : "secondary"} className="mt-8 self-start" />
+                <CtaButton site={site} cta={planCta(plan)} order={planOrder(plan)} payLabel="Pay now" variant={plan.highlighted ? "primary" : "secondary"} className="mt-8 self-start" />
               </article>
             ))}
           </div>
@@ -74,7 +75,7 @@ export function PricingSection({ site, index }: SectionProps) {
                     </li>
                   ))}
                 </ul>
-                <CtaButton site={site} cta={planCta(plan)} variant={plan.highlighted ? "primary" : "secondary"} className="mt-8 self-start" />
+                <CtaButton site={site} cta={planCta(plan)} order={planOrder(plan)} payLabel="Pay now" variant={plan.highlighted ? "primary" : "secondary"} className="mt-8 self-start" />
               </article>
             ))}
           </div>
@@ -120,7 +121,7 @@ export function PricingSection({ site, index }: SectionProps) {
                 </ul>
                 <CtaButton
                   site={site}
-                  cta={planCta(plan)}
+                  cta={planCta(plan)} order={planOrder(plan)} payLabel="Pay now"
                   variant={plan.highlighted ? "primary" : "secondary"}
                   tone={plan.highlighted ? "dark" : "light"}
                   className="mt-8 w-full"
@@ -174,7 +175,7 @@ export function PricingSection({ site, index }: SectionProps) {
                   </ul>
                 ) : null}
                 <div className="mt-auto w-full pt-7">
-                  <CtaButton site={site} cta={planCta(plan)} className="w-full" />
+                  <CtaButton site={site} cta={planCta(plan)} order={planOrder(plan)} payLabel="Pay now" className="w-full" />
                 </div>
               </article>
             ))}
@@ -202,7 +203,7 @@ export function PricingSection({ site, index }: SectionProps) {
                     <li key={feature}>{feature}</li>
                   ))}
                 </ul>
-                <CtaButton site={site} cta={planCta(plan)} tone="dark" variant={plan.highlighted ? "primary" : "secondary"} className="mx-auto mt-10" />
+                <CtaButton site={site} cta={planCta(plan)} order={planOrder(plan)} payLabel="Pay now" tone="dark" variant={plan.highlighted ? "primary" : "secondary"} className="mx-auto mt-10" />
               </article>
             ))}
           </div>
@@ -245,7 +246,7 @@ export function PricingSection({ site, index }: SectionProps) {
               </ul>
               <CtaButton
                 site={site}
-                cta={planCta(plan)}
+                cta={planCta(plan)} order={planOrder(plan)} payLabel="Pay now"
                 variant={plan.highlighted ? "primary" : "secondary"}
                 tone={plan.highlighted ? "dark" : "light"}
                 className="mt-8 w-full"

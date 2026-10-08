@@ -4,6 +4,7 @@
  * label (Editorial), a quiet arrow link (Minimal), a chunky offset block
  * (Bold) or a fine outline (Luxury).
  */
+import { orderAttr, type OrderData } from "@/lib/commerce";
 import { ctaHref } from "@/lib/links";
 import type { ResolvedSite } from "@/lib/resolve-site";
 import type { Cta, TemplateId } from "@/lib/types";
@@ -82,13 +83,51 @@ const styles: Record<TemplateId, Record<ButtonVariant, Record<ButtonTone, string
   },
 };
 
+/** Template versions with their own button personality, keyed "<template>:<version>". */
+const versionStyles: Record<string, Record<ButtonVariant, Record<ButtonTone, string>>> = {
+  "luxury:noir": {
+    primary: {
+      light: "h-11 rounded-btn border border-fg px-5 text-sm font-medium text-fg hover:bg-fg hover:text-bg",
+      dark: "h-11 rounded-btn border border-ink-fg px-5 text-sm font-medium text-ink-fg hover:bg-ink-fg hover:text-ink",
+    },
+    secondary: {
+      light: "h-11 px-1 text-sm font-medium text-fg hover:opacity-70",
+      dark: "h-11 px-1 text-sm font-medium text-ink-fg hover:opacity-70",
+    },
+  },
+  "luxury:heritage": {
+    primary: {
+      light:
+        "h-11 rounded-btn bg-[linear-gradient(180deg,color-mix(in_srgb,var(--brand-accent)_70%,white),var(--brand-accent))] px-7 text-[0.9rem] text-accent-fg shadow-[0_6px_16px_-8px_var(--brand-accent)] hover:brightness-105",
+      dark: "h-11 rounded-btn bg-[linear-gradient(180deg,color-mix(in_srgb,var(--brand-accent)_70%,white),var(--brand-accent))] px-7 text-[0.9rem] text-accent-fg hover:brightness-105",
+    },
+    secondary: {
+      light: "h-11 rounded-btn border border-accent/60 px-7 text-[0.9rem] text-fg hover:bg-accent/10",
+      dark: "h-11 rounded-btn border border-accent/60 px-7 text-[0.9rem] text-ink-fg hover:bg-accent/10",
+    },
+  },
+  "luxury:atelier": {
+    primary: {
+      light: "h-14 bg-fg px-9 text-base font-medium text-bg shadow-[0_18px_40px_-18px_rgba(0,0,0,0.9)] hover:bg-accent hover:text-accent-fg",
+      dark: "h-14 bg-ink-fg px-9 text-base font-medium text-ink hover:bg-accent hover:text-accent-fg",
+    },
+    secondary: {
+      light: "h-14 border border-fg/45 px-8 text-base text-fg hover:border-fg",
+      dark: "h-14 border border-ink-fg/45 px-8 text-base text-ink-fg hover:border-ink-fg",
+    },
+  },
+};
+
 export function buttonClass(
   template: TemplateId,
   variant: ButtonVariant = "primary",
   tone: ButtonTone = "light",
   className?: string,
+  /** Template version, e.g. "noir" — uses that version's buttons when it has its own. */
+  version?: string,
 ): string {
-  return cn(base, styles[template][variant][tone], className);
+  const style = (version && versionStyles[`${template}:${version}`]) || styles[template];
+  return cn(base, style[variant][tone], className);
 }
 
 interface CtaButtonProps {
@@ -99,21 +138,54 @@ interface CtaButtonProps {
   className?: string;
   /** Show a leading WhatsApp icon on WhatsApp buttons (default true). */
   showIcon?: boolean;
+  /** Makes this a purchasable item in the checkout flow (see lib/commerce.ts). */
+  order?: OrderData | null;
+  /** Button label in the checkout flow (default "Add to bag"). */
+  payLabel?: string;
+}
+
+/**
+ * A label that follows the order flow: the WhatsApp wording normally, the
+ * checkout wording when the page's `data-flow` is "checkout" (styles/globals.css).
+ */
+export function FlowLabel({ whatsapp, pay }: { whatsapp: React.ReactNode; pay: React.ReactNode }) {
+  return (
+    <>
+      <span className="flow-wa">{whatsapp}</span>
+      <span className="flow-pay">{pay}</span>
+    </>
+  );
 }
 
 /** Renders a CTA from the config as a styled button link. */
-export function CtaButton({ site, cta, variant = "primary", tone = "light", className, showIcon = true }: CtaButtonProps) {
+export function CtaButton({ site, cta, variant = "primary", tone = "light", className, showIcon = true, order, payLabel }: CtaButtonProps) {
   const link = ctaHref(site, cta);
   const template = site.template.id;
   const isWhatsApp = cta.action === "whatsapp" && link.href.startsWith("https://wa.me");
+  const noir = template === "luxury" && site.version.id === "noir";
   const trailingArrow = !isWhatsApp && (template === "minimal" || (template === "editorial" && variant === "secondary"));
 
   return (
-    <SmartLink href={link.href} external={link.external} className={buttonClass(template, variant, tone, className)}>
-      {isWhatsApp && showIcon ? <WhatsAppMark className={template === "luxury" ? "size-4" : "size-[1.15em]"} /> : null}
-      {cta.action === "call" && showIcon ? <Icon name="phone" className="size-[1.1em]" /> : null}
-      <span>{cta.label}</span>
+    <SmartLink href={link.href} external={link.external} className={buttonClass(template, variant, tone, className, site.version.id)} {...orderAttr(order ?? null)}>
+      {order ? (
+        <FlowLabel
+          whatsapp={
+            <>
+              {isWhatsApp && showIcon ? <WhatsAppMark className={template === "luxury" ? "size-4" : "size-[1.15em]"} /> : null}
+              <span>{cta.label}</span>
+            </>
+          }
+          pay={<span>{payLabel ?? site.commerce?.addLabel ?? "Add to bag"}</span>}
+        />
+      ) : (
+        <>
+          {isWhatsApp && showIcon ? <WhatsAppMark className={template === "luxury" ? "size-4" : "size-[1.15em]"} /> : null}
+          {cta.action === "call" && showIcon ? <Icon name="phone" className="size-[1.1em]" /> : null}
+          <span>{cta.label}</span>
+        </>
+      )}
       {trailingArrow ? <Icon name="arrow-right" className="size-4" /> : null}
+      {noir && variant === "secondary" ? <Icon name="arrow-up-right" className="size-4" /> : null}
       {isWhatsApp ? <span className="sr-only"> (opens WhatsApp)</span> : null}
     </SmartLink>
   );

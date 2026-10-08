@@ -22,6 +22,51 @@ interface PageHeaderProps {
 export function PageHeader({ site, name, path, title, intro, image }: PageHeaderProps) {
   const t = site.template.id;
 
+  if (t === "luxury" && site.version.id === "heritage") {
+    // A framed photo card with the title centred on it, like the hero.
+    return (
+      <header className="px-3 pt-3 sm:px-6">
+        <div data-tone="dark" className="relative isolate mx-auto flex min-h-[22rem] max-w-[96rem] items-center justify-center overflow-hidden rounded-[1.75rem] text-center text-white sm:min-h-[26rem]">
+          {image ? <Media image={image} sizes="100vw" decorative priority className="absolute inset-0 -z-20" /> : null}
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#2a1c12]/55" />
+          <div className="container-site py-16">
+            <Breadcrumbs site={site} current={name} path={path} className="flex justify-center text-xs tracking-[0.2em] text-white/80 uppercase" />
+            <h1 className="mx-auto mt-5 max-w-4xl font-display text-[2.6rem] leading-[1.08] sm:text-6xl">
+              <RichTitle text={title} template={t} tone="dark" />
+            </h1>
+            {intro ? <p className="mx-auto mt-4 max-w-xl leading-relaxed text-white/85">{intro}</p> : null}
+          </div>
+        </div>
+      </header>
+    );
+  }
+
+  if (t === "luxury" && (site.version.id === "noir" || site.version.id === "atelier")) {
+    const noir = site.version.id === "noir";
+    return (
+      <header data-tone="dark" className="bg-bg text-fg">
+        <div className={noir ? "container-site pt-14 pb-16 text-center sm:pt-20 sm:pb-20" : "container-site pt-14 pb-16 sm:pt-20 sm:pb-20"}>
+          <Breadcrumbs site={site} current={name} path={path} className={noir ? "flex justify-center text-sm text-muted" : "text-xs tracking-[0.3em] text-accent uppercase"} />
+          <h1
+            className={
+              noir
+                ? "mx-auto mt-6 max-w-4xl font-display text-[2.4rem] leading-[1.08] font-normal tracking-[-0.04em] sm:text-6xl"
+                : "mt-6 max-w-4xl font-display text-[2.8rem] leading-[1] font-semibold tracking-[-0.03em] sm:text-7xl"
+            }
+          >
+            <RichTitle text={title} template={t} tone="dark" />
+          </h1>
+          {intro ? <p className={noir ? "mx-auto mt-5 max-w-lg leading-relaxed text-muted" : "mt-6 max-w-xl leading-relaxed text-muted"}>{intro}</p> : null}
+        </div>
+        {image ? (
+          <div className="container-site">
+            <Media image={image} aspect="aspect-[16/7]" sizes="100vw" decorative priority className={noir ? "rounded-media" : ""} />
+          </div>
+        ) : null}
+      </header>
+    );
+  }
+
   if (t === "luxury") {
     return (
       <header data-tone="dark" className="relative isolate overflow-hidden bg-ink text-ink-fg">

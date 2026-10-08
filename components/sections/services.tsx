@@ -192,6 +192,99 @@ export function ServicesSection({ site, index, context = "home" }: SectionProps)
     );
   }
 
+  if (t === "luxury" && site.version.id === "noir") {
+    // Three tall photo cards with a quiet "Learn more" arrow underneath.
+    return (
+      <Section site={site} id="services">
+        <div className="container-site">
+          <SectionHeader site={site} id="services" heading={heading} />
+          <ul className="grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {services.items.map((item) => {
+              const link = enquiryLink(site, item);
+              return (
+                <li key={item.title} className="group relative">
+                  {item.image ? (
+                    <Media
+                      image={item.image}
+                      aspect="aspect-square"
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      className="rounded-media"
+                      imageClassName="transition-transform duration-700 group-hover:scale-[1.04]"
+                    />
+                  ) : null}
+                  <div className="mt-5 flex items-baseline justify-between gap-4">
+                    <h3 className="font-display text-lg font-normal tracking-[-0.02em]">{item.title}</h3>
+                    {item.price ? <span className="shrink-0 text-xs text-muted">{item.price}</span> : null}
+                  </div>
+                  <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">{item.description}</p>
+                  <SmartLink href={link.href} external={link.external} className="mt-5 inline-flex items-center gap-2 text-[0.8rem] after:absolute after:inset-0 hover:opacity-70">
+                    Learn more<span className="sr-only"> about {item.title}</span>
+                    <Icon name="arrow-right" className="size-3.5" />
+                  </SmartLink>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </Section>
+    );
+  }
+
+  if (t === "luxury" && site.version.id === "heritage") {
+    // Alternating photo and text rows with an occupancy-style price table.
+    return (
+      <Section site={site} id="services">
+        <div className="container-site">
+          <SectionHeader site={site} id="services" heading={heading} />
+          <ul className="space-y-16 sm:space-y-24">
+            {services.items.map((item, i) => {
+              const link = enquiryLink(site, item);
+              const [amount, period] = (item.price ?? "").split(" / ");
+              return (
+                <li key={item.title} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+                  {item.image ? (
+                    <Media
+                      image={item.image}
+                      aspect="aspect-[4/3]"
+                      sizes="(min-width: 1024px) 45vw, 100vw"
+                      className={cn("rounded-[1.5rem] shadow-[0_24px_50px_-28px_rgba(59,42,29,0.6)]", i % 2 === 1 && "lg:order-2")}
+                    />
+                  ) : null}
+                  <div className={cn(i % 2 === 1 && "lg:text-right")}>
+                    <h3 className="font-display text-3xl sm:text-[2.2rem]">{item.title}</h3>
+                    <p className={cn("mt-4 max-w-md leading-relaxed text-muted", i % 2 === 1 && "lg:ml-auto")}>{item.description}</p>
+                    {item.price ? (
+                      <table className={cn("mt-6 border-collapse text-sm", i % 2 === 1 && "lg:ml-auto")}>
+                        <tbody>
+                          <tr>
+                            <th scope="row" className="border border-line bg-surface px-4 py-2 text-left font-medium">
+                              Rate
+                            </th>
+                            <td className="border border-line px-4 py-2">{amount}</td>
+                            {period ? <td className="border border-line px-4 py-2 text-muted">per {period}</td> : null}
+                          </tr>
+                        </tbody>
+                      </table>
+                    ) : null}
+                    <SmartLink href={link.href} external={link.external} className={buttonClass("luxury", "primary", "light", "mt-7 h-10 px-6 text-sm", "heritage")}>
+                      {link.external ? <WhatsAppMark className="size-4" /> : null}
+                      Book now<span className="sr-only"> — {item.title}</span>
+                    </SmartLink>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          {viewAll ? (
+            <div className="mt-16 text-center">
+              <ArrowLink href={viewAll}>All rooms & services</ArrowLink>
+            </div>
+          ) : null}
+        </div>
+      </Section>
+    );
+  }
+
   if (t === "luxury") {
     return (
       <Section site={site} id="services">

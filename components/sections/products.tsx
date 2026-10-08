@@ -1,17 +1,20 @@
-import { buttonClass } from "@/components/ui/button";
+import { buttonClass, FlowLabel } from "@/components/ui/button";
 import { WhatsAppMark } from "@/components/ui/icon";
 import { Media } from "@/components/ui/media";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { SmartLink } from "@/components/ui/smart-link";
+import { orderAttr, productOrder } from "@/lib/commerce";
 import { sitePath, whatsappHref } from "@/lib/links";
 import type { ResolvedSite } from "@/lib/resolve-site";
 import type { ProductItem } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import type { SectionProps } from "./shared";
 
+/** WhatsApp order link, plus the data the checkout flow needs (see lib/commerce.ts). */
 function orderLink(site: ResolvedSite, item: ProductItem) {
   const wa = whatsappHref(site, item.whatsappMessage ?? `Hello, I'd like to order ${item.name}${item.price ? ` (${item.price})` : ""}.`);
-  return wa ? { href: wa, external: true } : { href: sitePath(site, "/#contact"), external: false };
+  const attr = orderAttr(productOrder(item));
+  return wa ? { href: wa, external: true, attr } : { href: sitePath(site, "/#contact"), external: false, attr };
 }
 
 const sizes2up = "(min-width: 1024px) 25vw, 50vw";
@@ -21,6 +24,7 @@ export function ProductsSection({ site, index }: SectionProps) {
   if (!products) return null;
   const t = site.template.id;
   const label = products.orderLabel ?? "Order";
+  const payLabel = site.commerce?.addLabel ?? "Add to bag";
   const heading = { eyebrow: products.eyebrow, title: products.title, intro: products.intro };
 
   if (t === "editorial") {
@@ -42,9 +46,10 @@ export function ProductsSection({ site, index }: SectionProps) {
                   <SmartLink
                     href={link.href}
                     external={link.external}
+                    {...link.attr}
                     className="mt-4 inline-block text-[0.72rem] font-semibold tracking-[0.16em] uppercase underline-offset-4 hover:underline"
                   >
-                    {label}
+                    <FlowLabel whatsapp={label} pay={payLabel} />
                     <span className="sr-only"> {item.name}</span>
                   </SmartLink>
                 </li>
@@ -66,14 +71,15 @@ export function ProductsSection({ site, index }: SectionProps) {
               const link = orderLink(site, item);
               return (
                 <li key={item.name} className="group">
-                  <SmartLink href={link.href} external={link.external} className="block">
+                  <SmartLink href={link.href} external={link.external}
+                    {...link.attr} className="block">
                     <Media image={item.image} aspect="aspect-[4/5]" sizes={sizes2up} className="rounded-media" />
                     <div className="mt-3 flex items-baseline justify-between gap-3 text-sm">
                       <h3 className="font-medium">{item.name}</h3>
                       {item.price ? <span className="shrink-0 text-muted">{item.price}</span> : null}
                     </div>
                     <span className="mt-1 block text-xs text-muted underline-offset-4 group-hover:underline">
-                      {label}
+                      <FlowLabel whatsapp={label} pay={payLabel} />
                       <span className="sr-only"> {item.name}</span>
                     </span>
                   </SmartLink>
@@ -109,10 +115,18 @@ export function ProductsSection({ site, index }: SectionProps) {
                     <SmartLink
                       href={link.href}
                       external={link.external}
+                    {...link.attr}
                       className={cn(buttonClass("bold", "primary", "light"), "mt-4 h-11 w-full text-sm shadow-[3px_3px_0_0_var(--brand-ink)]")}
                     >
-                      {link.external ? <WhatsAppMark className="size-4" /> : null}
-                      {label}
+                      <FlowLabel
+                        whatsapp={
+                          <>
+                            {link.external ? <WhatsAppMark className="size-4" /> : null}
+                            {label}
+                          </>
+                        }
+                        pay={payLabel}
+                      />
                       <span className="sr-only"> {item.name}</span>
                     </SmartLink>
                   </div>
@@ -120,6 +134,51 @@ export function ProductsSection({ site, index }: SectionProps) {
               );
             })}
           </ul>
+        </div>
+      </Section>
+    );
+  }
+
+  if (t === "luxury" && site.version.id === "heritage") {
+    // A framed menu card: two columns of dishes with a price tag and an order link.
+    const half = Math.ceil(products.items.length / 2);
+    const columns = [products.items.slice(0, half), products.items.slice(half)].filter((col) => col.length);
+    return (
+      <Section site={site} id="products">
+        <div className="container-site">
+          <SectionHeader site={site} id="products" heading={heading} />
+          <div className="grid gap-6 lg:grid-cols-2">
+            {columns.map((items, col) => (
+              <div key={col} className="rounded-[1.25rem] bg-bg p-3 shadow-[0_18px_40px_-26px_rgba(59,42,29,0.55)] ring-1 ring-line">
+                <ul className="h-full rounded-[0.9rem] border border-accent/70 px-5 py-2 sm:px-7">
+                  {items.map((item) => {
+                    const link = orderLink(site, item);
+                    return (
+                      <li key={item.name} className="border-b border-dashed border-line py-5 last:border-b-0">
+                        <div className="flex items-start justify-between gap-4">
+                          <h3 className="font-display text-lg leading-snug">
+                            {item.name}
+                            {item.tag ? <span className="ml-2 inline-block rounded-sm bg-accent px-1.5 py-0.5 align-middle font-sans text-[0.65rem] text-accent-fg">{item.tag}</span> : null}
+                          </h3>
+                          {item.price ? <span className="shrink-0 rounded-sm border border-accent/70 px-2 py-0.5 text-xs text-accent tabular-nums">{item.price}</span> : null}
+                        </div>
+                        {item.description ? <p className="mt-1.5 text-sm leading-relaxed text-muted">{item.description}</p> : null}
+                        <SmartLink
+                          href={link.href}
+                          external={link.external}
+                          {...link.attr}
+                          className="mt-2 inline-block text-[0.8rem] text-accent underline-offset-4 hover:underline"
+                        >
+                          <FlowLabel whatsapp={label} pay={payLabel} />
+                          <span className="sr-only"> {item.name}</span>
+                        </SmartLink>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </Section>
     );
@@ -140,8 +199,9 @@ export function ProductsSection({ site, index }: SectionProps) {
                 <h3 className="mt-5 font-display text-2xl font-light">{item.name}</h3>
                 <div className="mt-2 flex items-center justify-between gap-4 text-[0.7rem] tracking-[0.24em] uppercase">
                   <span className="text-ink-fg/85">{item.price}</span>
-                  <SmartLink href={link.href} external={link.external} className="text-accent underline-offset-8 hover:underline">
-                    {label}
+                  <SmartLink href={link.href} external={link.external}
+                    {...link.attr} className="text-accent underline-offset-8 hover:underline">
+                    <FlowLabel whatsapp={label} pay={payLabel} />
                     <span className="sr-only"> {item.name}</span>
                   </SmartLink>
                 </div>
@@ -181,9 +241,10 @@ export function ProductsSection({ site, index }: SectionProps) {
                   <SmartLink
                     href={link.href}
                     external={link.external}
+                    {...link.attr}
                     className="inline-flex h-9 items-center gap-1.5 rounded-btn bg-primary px-4 text-sm font-semibold text-primary-fg hover:opacity-90"
                   >
-                    {label}
+                    <FlowLabel whatsapp={label} pay={payLabel} />
                     <span className="sr-only"> {item.name}</span>
                   </SmartLink>
                 </div>
