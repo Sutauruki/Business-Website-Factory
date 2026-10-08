@@ -21,7 +21,10 @@ export type BusinessCategory =
   | "logistics"
   | "cleaning"
   | "events"
-  | "church";
+  | "church"
+  | "carDetailing"
+  | "hotel"
+  | "boutique";
 
 /** The six visual templates. See `config/templates.ts` for descriptions. */
 export type TemplateId = "modern" | "editorial" | "minimal" | "bold" | "luxury" | "worship";
@@ -510,7 +513,9 @@ export type FontKey =
   | "jost"
   | "playfair"
   | "outfit"
-  | "montserrat";
+  | "montserrat"
+  | "unbounded"
+  | "marcellus";
 
 export interface ThemeColors {
   /** Main brand colour — buttons, links, highlights. */
@@ -579,6 +584,31 @@ export interface SeoConfig {
   locale?: string;
 }
 
+/* -------------------------------------------------------------------------- */
+/*  Ordering & payments                                                       */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * How visitors order.
+ * - `"whatsapp"` (default): every order button opens WhatsApp with a pre-filled message.
+ * - `"checkout"`: products and pricing plans get a bag and pay online with
+ *   Paystack. The paid order is emailed to the business and the customer.
+ *   Bookings and enquiries still go to WhatsApp.
+ */
+export type OrderFlow = "whatsapp" | "checkout";
+
+export interface CommerceConfig {
+  flow: OrderFlow;
+  /** Currency charged by Paystack. Prices in your content must be in this currency. Defaults to "NGN". */
+  currency?: "NGN" | "GHS" | "ZAR" | "KES" | "USD";
+  /** Inbox that receives new-order emails. Defaults to `business.contact.email`. */
+  orderEmail?: string;
+  /** Ask for a delivery address at checkout (default true). Turn off for bookings and digital items. */
+  collectAddress?: boolean;
+  /** Label of the add-to-bag buttons (default "Add to bag"). */
+  addLabel?: string;
+}
+
 /** A complete website: everything the renderer needs. */
 export interface SiteConfig {
   business: Business;
@@ -588,6 +618,8 @@ export interface SiteConfig {
   pages: PagesConfig;
   navigation: NavigationConfig;
   seo: SeoConfig;
+  /** Ordering and online payments. Leave out for WhatsApp-only ordering. */
+  commerce?: CommerceConfig;
 }
 
 /** A ready-made demo example for one business category. */
@@ -598,4 +630,6 @@ export interface DemoPreset extends SiteConfig {
   label: string;
   /** Template that best suits this demo — shown first on the showcase. */
   recommendedTemplate: TemplateId;
+  /** Version of the recommended template, when it has several (e.g. "noir"). */
+  recommendedVersion?: string;
 }

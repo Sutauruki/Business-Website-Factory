@@ -3,7 +3,7 @@
  * (from /data/demos) combined with a template.
  */
 import { siteConfig, siteSettings } from "@/config";
-import { isTemplateId } from "@/config/templates";
+import { parseTemplateSlug } from "@/config/templates";
 import { demos } from "@/data/demos";
 import { resolveSite, type ResolvedSite } from "./resolve-site";
 import type { PageKey } from "./types";
@@ -16,16 +16,21 @@ export function isPageKey(value: string): value is PageKey {
 
 /** Your client's website, built from the files in /config. */
 export function getClientSite(): ResolvedSite {
-  return resolveSite(siteConfig, { templateId: siteSettings.template });
+  return resolveSite(siteConfig, { templateId: siteSettings.template, version: siteSettings.templateVersion });
 }
 
-/** A demo website, or `null` if the business/template combination doesn't exist. */
-export function getDemoSite(slug: string, templateId: string): ResolvedSite | null {
+/**
+ * A demo website, or `null` if the business/template combination doesn't
+ * exist. `templateSlug` is a template id, optionally with a version: "luxury-noir".
+ */
+export function getDemoSite(slug: string, templateSlug: string): ResolvedSite | null {
   const demo = demos[slug];
-  if (!demo || !isTemplateId(templateId)) return null;
+  const parsed = parseTemplateSlug(templateSlug);
+  if (!demo || !parsed) return null;
   return resolveSite(demo, {
-    templateId,
-    basePath: `/demo/${slug}/${templateId}`,
-    demo: { slug: demo.slug, label: demo.label },
+    templateId: parsed.templateId,
+    version: parsed.version,
+    basePath: `/demo/${slug}/${templateSlug}`,
+    demo: { slug: demo.slug, label: demo.label, recommended: { template: demo.recommendedTemplate, version: demo.recommendedVersion } },
   });
 }

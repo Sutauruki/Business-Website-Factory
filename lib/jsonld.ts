@@ -17,6 +17,9 @@ const schemaTypes: Record<BusinessCategory, string> = {
   cleaning: "HomeAndConstructionBusiness",
   events: "LocalBusiness",
   church: "Church",
+  carDetailing: "AutoWash",
+  hotel: "Hotel",
+  boutique: "JewelryStore",
 };
 
 export function buildLocalBusinessJsonLd(site: ResolvedSite): Record<string, unknown> {

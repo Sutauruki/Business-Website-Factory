@@ -1,11 +1,14 @@
 /**
- * Demo switcher shown at the top of every demo page. Uses <details>
- * dropdowns with plain links, so it needs no JavaScript.
+ * Demo switcher shown at the top of every demo page: business → template →
+ * version (when the template has several) → order flow. Uses <details>
+ * dropdowns with plain links; only the order flow needs JavaScript.
  * Not rendered on your client's website.
  */
 import Link from "next/link";
-import { templateList } from "@/config/templates";
+import { FlowSwitch } from "@/components/commerce/flow-switch";
+import { templateList, templateSlug, templateVersions } from "@/config/templates";
 import { demoList } from "@/data/demos";
+import { orderFlow } from "@/lib/commerce";
 import type { ResolvedSite } from "@/lib/resolve-site";
 
 const panel =
@@ -26,6 +29,8 @@ export function DemoBar({ site }: { site: ResolvedSite }) {
   if (!site.demo) return null;
   const current = site.template.id;
   const slug = site.demo.slug;
+  const versions = templateVersions(current);
+  const currentSlug = templateSlug(current, site.version.id);
 
   return (
     <aside aria-label="Demo controls" className="relative z-50 bg-[#0d0e10] font-sans text-white" style={{ fontFamily: "var(--font-inter), system-ui, sans-serif" }}>
@@ -47,7 +52,7 @@ export function DemoBar({ site }: { site: ResolvedSite }) {
             {demoList.map((demo) => (
               <li key={demo.slug}>
                 <Link
-                  href={`/demo/${demo.slug}/${current}`}
+                  href={`/demo/${demo.slug}/${currentSlug}`}
                   className={itemBase}
                   aria-current={demo.slug === slug ? "page" : undefined}
                 >
@@ -68,7 +73,7 @@ export function DemoBar({ site }: { site: ResolvedSite }) {
             {templateList.map((template) => (
               <li key={template.id}>
                 <Link
-                  href={`/demo/${slug}/${template.id}`}
+                  href={`/demo/${slug}/${template.id === site.demo?.recommended.template ? templateSlug(template.id, site.demo.recommended.version) : template.id}`}
                   className={itemBase}
                   aria-current={template.id === current ? "page" : undefined}
                 >
@@ -79,6 +84,34 @@ export function DemoBar({ site }: { site: ResolvedSite }) {
             ))}
           </ul>
         </details>
+
+        {versions.length > 1 ? (
+          <details className="group relative">
+            <summary className={trigger}>
+              <span className="text-white/60">Version:</span> {site.version.name}
+              <Chevron />
+            </summary>
+            <ul className={`${panel} right-0 w-80`}>
+              {versions.map((version) => (
+                <li key={version.id}>
+                  <Link
+                    href={`/demo/${slug}/${templateSlug(current, version.id)}`}
+                    className={itemBase}
+                    aria-current={version.id === site.version.id ? "page" : undefined}
+                  >
+                    <span>
+                      <span className="block">{version.name}</span>
+                      <span className="block text-[0.72rem] text-white/50">For {version.bestFor.slice(0, 3).join(", ").toLowerCase()}</span>
+                    </span>
+                    {version.id === site.version.id ? <span aria-hidden="true">✓</span> : null}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ) : null}
+
+        <FlowSwitch configured={orderFlow(site)} triggerClassName={trigger} panelClassName={panel} itemClassName={itemBase} />
       </div>
       <p className="border-t border-white/10 px-4 py-1.5 text-center text-[0.7rem] text-white/55">
         All names, reviews, prices and figures on this page are placeholder demo content.

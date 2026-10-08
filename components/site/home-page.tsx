@@ -1,11 +1,11 @@
 /** The home page: the template's hero followed by sections in configured order. */
 import { sectionComponents } from "@/components/sections";
-import { templateComponents } from "@/components/templates";
+import { getTemplateComponents } from "@/components/templates";
 import type { ResolvedSite } from "@/lib/resolve-site";
 import { SiteShell } from "./site-shell";
 
 export function HomePage({ site }: { site: ResolvedSite }) {
-  const { Hero } = templateComponents[site.template.id];
+  const { Hero } = getTemplateComponents(site);
   return (
     <SiteShell site={site}>
       <Hero site={site} />

@@ -10,7 +10,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { templateList } from "@/config/templates";
+import { templateList, templateSlug, templateVariants } from "@/config/templates";
 import { demoList } from "@/data/demos";
 import { fonts } from "@/lib/fonts";
 import { BrowserFrame, PhoneFrame } from "./device-frames";
@@ -25,10 +25,10 @@ const PURCHASE_LINKS: { label: string; href: string }[] = [
 export const showcaseMetadata: Metadata = {
   title: "Business Website Factory — Small-business websites, shipped in hours",
   description:
-    "A configuration-driven Next.js system with 6 premium templates and 10 business examples. WhatsApp, SEO and mobile-first design built in.",
+    `A configuration-driven Next.js system with 6 premium templates, extra Luxury versions and ${demoList.length} business examples. WhatsApp or Paystack checkout, SEO and mobile-first design built in.`,
   openGraph: {
     title: "Business Website Factory by Sutauruki",
-    description: "6 templates × 10 business types. Change the config, ship the site.",
+    description: `6 templates × ${demoList.length} business types. Change the config, ship the site.`,
     images: [{ url: "/showcase/luxury.jpg", width: 1280, height: 800 }],
   },
 };
@@ -40,36 +40,41 @@ const showcaseTheme = `:root{--brand-primary:#141416;--brand-primary-fg:#ffffff;
 const previewBusiness: Record<string, string> = {
   modern: "restaurant",
   editorial: "fashion",
-  minimal: "real-estate",
+  minimal: "realEstate",
   bold: "logistics",
   luxury: "salon",
   worship: "church",
 };
 
+/** Home page plus enabled inner pages, for every business × template version. */
+const demoPageCount = demoList.reduce((sum, demo) => sum + 1 + Object.values(demo.pages).filter(Boolean).length, 0) * templateVariants.length;
+
 const stats = [
-  { value: "6", label: "Distinct templates" },
-  { value: "10", label: "Business examples" },
+  { value: String(templateVariants.length), label: "Templates & versions" },
+  { value: String(demoList.length), label: "Business examples" },
   { value: "17", label: "Configurable sections" },
-  { value: "300", label: "Pre-rendered demo pages" },
+  { value: String(demoPageCount), label: "Pre-rendered demo pages" },
   { value: "0", label: "Paid services required" },
 ];
 
 const steps = [
-  { title: "Pick a template", text: "Browse the 60 demos with your client and choose the look.", code: 'template: "luxury"' },
+  { title: "Pick a template", text: `Browse the ${demoList.length * templateVariants.length} demos with your client and choose the look.`, code: 'templateVersion: "noir"' },
   { title: "Fill in the config", text: "Name, contacts, services, FAQs — typed files with autocomplete.", code: "config/business.ts" },
   { title: "Add photos & colours", text: "Drop images into /public/images and set two brand colours.", code: 'primary: "#2f4a3e"' },
   { title: "Deploy", text: "Push to GitHub and deploy on Vercel or Netlify in minutes.", code: "pnpm check && git push" },
 ];
 
 const included = [
-  "5 complete templates with unique headers, heroes and footers",
-  "15 sections that adapt to every template",
+  "6 complete templates with unique headers, heroes and footers",
+  "17 sections that adapt to every template",
   "Optional About, Services, Gallery and Contact pages",
   "WhatsApp buttons with pre-filled messages",
   "Contact form that works without a backend",
   "SEO metadata, sitemap, robots.txt and structured data",
   "Accessible mobile menu, FAQ and forms",
-  "10 complete business examples to start from",
+  `${demoList.length} complete business examples to start from`,
+  "Luxury in four versions: Classic, Noir, Heritage and Atelier",
+  "WhatsApp-first ordering, or a Paystack checkout with emailed orders",
   "Detailed docs and a client content checklist",
   "Commercial licence for unlimited client projects",
 ];
@@ -240,7 +245,7 @@ export function Showcase() {
             <div className="hero-enter">
               <p className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[0.8rem] text-ink-fg/80">
                 <span className="rounded-full bg-accent px-2 py-0.5 text-[0.68rem] font-semibold text-accent-fg">v1.0</span>
-                6 templates · 10 industries · WhatsApp-first
+                6 templates · {demoList.length} industries · WhatsApp or Paystack
               </p>
               <h1
                 id="hero-title"
@@ -336,7 +341,9 @@ export function Showcase() {
         <div className="container-site">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
-              <Eyebrow>Ten industries · 60 live demos</Eyebrow>
+              <Eyebrow>
+                {demoList.length} industries · {demoList.length * templateVariants.length} live demos
+              </Eyebrow>
               <h2 id="demos-title" className="mt-5 text-[2.3rem] leading-[1.05] font-semibold tracking-[-0.04em] sm:text-6xl">
                 Start from a business that already looks finished.
               </h2>
@@ -349,7 +356,7 @@ export function Showcase() {
           <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-flow-dense lg:grid-cols-3 lg:[&>li:nth-child(1)]:col-span-2 lg:[&>li:nth-child(7)]:col-span-2">
             {demoList.map((demo) => (
               <li key={demo.slug} className="group flex flex-col overflow-hidden rounded-[1.4rem] border border-line bg-bg transition-shadow hover:shadow-[0_24px_50px_-30px_rgba(0,0,0,0.35)]">
-                <Link href={`/demo/${demo.slug}/${demo.recommendedTemplate}`} className="flex flex-1 flex-col">
+                <Link href={`/demo/${demo.slug}/${templateSlug(demo.recommendedTemplate, demo.recommendedVersion)}`} className="flex flex-1 flex-col">
                   {/* Grows to fill rows stretched by the wide cards instead of leaving a gap. */}
                   <div className="relative aspect-[16/10] flex-1 overflow-hidden bg-surface">
                     <Image
@@ -371,7 +378,7 @@ export function Showcase() {
                     {templateList.map((template) => (
                       <li key={template.id}>
                         <Link
-                          href={`/demo/${demo.slug}/${template.id}`}
+                          href={`/demo/${demo.slug}/${template.id === demo.recommendedTemplate ? templateSlug(template.id, demo.recommendedVersion) : template.id}`}
                           className={`inline-flex h-8 items-center rounded-full border px-3 text-[0.78rem] font-medium transition-colors ${
                             template.id === demo.recommendedTemplate ? "border-fg bg-fg text-bg" : "border-line hover:border-fg/50"
                           }`}

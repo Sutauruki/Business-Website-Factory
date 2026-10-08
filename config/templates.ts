@@ -7,6 +7,23 @@
  */
 import type { FontKey, SectionId, TemplateId } from "@/lib/types";
 
+/**
+ * A version is an alternative look for a template: its own header, hero,
+ * footer, palette and fonts, while every section keeps working. Pick one with
+ * `templateVersion` in `config/site.ts`.
+ */
+export interface TemplateVersion {
+  /** URL-safe id, e.g. "noir". The first version of a template is its default. */
+  id: string;
+  name: string;
+  description: string;
+  bestFor: string[];
+  /** Overrides the template's font pairing. */
+  fonts?: { display: FontKey; body: FontKey };
+  /** Overrides the template's corner rounding. */
+  radius?: TemplateDefinition["radius"];
+}
+
 export interface TemplateDefinition {
   id: TemplateId;
   name: string;
@@ -19,6 +36,8 @@ export interface TemplateDefinition {
   radius: "none" | "small" | "medium" | "large";
   /** Home page section order used when `sections.order` is "template". */
   defaultOrder: SectionId[];
+  /** Alternative looks. The first entry is the default ("classic"). */
+  versions?: TemplateVersion[];
 }
 
 export const templates: Record<TemplateId, TemplateDefinition> = {
@@ -160,6 +179,41 @@ export const templates: Record<TemplateId, TemplateDefinition> = {
       "contact",
       "newsletter",
     ],
+    versions: [
+      {
+        id: "classic",
+        name: "Classic",
+        description: "The original Luxury look: full-screen photography, a refined serif and fine gold-style details on deep tones.",
+        bestFor: ["Shortlets", "Fashion", "Salons & spas"],
+      },
+      {
+        id: "noir",
+        name: "Noir",
+        description:
+          "Pure black and monochrome. A wide modern sans, a centred hero with the product floating on a reflection, hairline rules and quiet arrow links. Feels like a supercar launch.",
+        bestFor: ["Car detailing", "Auto dealers", "Barbers", "Tech & gadgets", "Photographers"],
+        fonts: { display: "unbounded", body: "manrope" },
+        radius: "small",
+      },
+      {
+        id: "heritage",
+        name: "Heritage",
+        description:
+          "Warm ivory and bronze with ornamental dividers, a framed hero, a hanging tab menu and rooms laid out with price tables. Feels like a grand hotel.",
+        bestFor: ["Hotels", "Shortlets", "Restaurants", "Event halls", "Weddings"],
+        fonts: { display: "marcellus", body: "jost" },
+        radius: "large",
+      },
+      {
+        id: "atelier",
+        name: "Atelier",
+        description:
+          "Charcoal spotlight for a hero product: a big bold headline with a light second line, a vertical label, callout lines and a solid buy button with the price on it.",
+        bestFor: ["Watches & jewellery", "Fragrance", "Fashion", "Premium products", "Gadgets"],
+        fonts: { display: "outfit", body: "outfit" },
+        radius: "none",
+      },
+    ],
   },
   worship: {
     id: "worship",
@@ -196,3 +250,31 @@ export const templateList: TemplateDefinition[] = Object.values(templates);
 export function isTemplateId(value: string): value is TemplateId {
   return value in templates;
 }
+
+/** Id of the default version of every template. */
+export const DEFAULT_VERSION = "classic";
+
+/** The versions of a template (a single "classic" entry when it has none). */
+export function templateVersions(id: TemplateId): TemplateVersion[] {
+  const template = templates[id];
+  return (
+    template.versions ?? [{ id: DEFAULT_VERSION, name: "Classic", description: template.description, bestFor: template.bestFor }]
+  );
+}
+
+/** URL segment for a template version: "luxury" for the default, "luxury-noir" otherwise. */
+export function templateSlug(id: TemplateId, version?: string): string {
+  return version && version !== DEFAULT_VERSION ? `${id}-${version}` : id;
+}
+
+/** Reverse of `templateSlug`, or `null` for an unknown template or version. */
+export function parseTemplateSlug(slug: string): { templateId: TemplateId; version: string } | null {
+  const [id, version = DEFAULT_VERSION] = slug.split(/-(.*)/s);
+  if (!isTemplateId(id)) return null;
+  return templateVersions(id).some((v) => v.id === version) ? { templateId: id, version } : null;
+}
+
+/** Every template × version combination, e.g. for static demo pages. */
+export const templateVariants = templateList.flatMap((template) =>
+  templateVersions(template.id).map((version) => ({ template, version, slug: templateSlug(template.id, version.id) })),
+);

@@ -19,6 +19,13 @@ const wordmarkStyles: Record<TemplateId, string> = {
   worship: "font-display text-[1.2rem] font-extrabold tracking-[-0.025em] sm:text-[1.4rem]",
 };
 
+/** Wordmarks of template versions, keyed "<template>:<version>". */
+const versionWordmarks: Record<string, string> = {
+  "luxury:noir": "font-display text-[0.95rem] font-medium tracking-[-0.02em] sm:text-[1.05rem]",
+  "luxury:heritage": "font-display text-[1.15rem] tracking-[0.04em] sm:text-[1.35rem]",
+  "luxury:atelier": "font-display text-[1.1rem] font-semibold uppercase tracking-[0.06em] sm:text-[1.3rem]",
+};
+
 interface WordmarkProps {
   site: ResolvedSite;
   /** Use the light logo variant (for dark backgrounds). */
@@ -44,7 +51,7 @@ export function Wordmark({ site, onDark, className, asText }: WordmarkProps) {
       preload
     />
   ) : (
-    <span className={cn(cross ? "flex items-center gap-1.5" : "block", "leading-[1.05] text-balance", wordmarkStyles[site.template.id])}>
+    <span className={cn(cross ? "flex items-center gap-1.5" : "block", "leading-[1.05] text-balance", versionWordmarks[`${site.template.id}:${site.version.id}`] ?? wordmarkStyles[site.template.id])}>
       {cross ? <Icon name="cross" className="size-[1.4em] shrink-0" strokeWidth={2.2} /> : null}
       {business.name}
     </span>

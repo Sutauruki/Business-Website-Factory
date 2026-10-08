@@ -6,6 +6,11 @@ All notable changes to Business Website Factory are documented here. This projec
 
 ### Added
 
+- **Template versions** (`templateVersion` in `config/site.ts`): alternative looks for a template with their own header, hero, footer, palette, fonts and buttons. Luxury now has **Classic**, **Noir** (black monochrome, Unbounded), **Heritage** (ivory and bronze with ornaments, Marcellus) and **Atelier** (charcoal product spotlight, Outfit). Demo URLs: `/demo/<business>/luxury-noir`; the demo bar has a **Version** menu.
+- **Order flow** (`config/commerce.ts`): keep WhatsApp-first ordering or switch to a **Paystack checkout** — bag, details form, Paystack payment, `/api/orders` server verification against config prices and order emails to the business and customer via Resend. The demo bar's **Order flow** menu previews either flow on any demo with a simulated payment and the emails that would be sent.
+- Three new business examples with photographic images: **Car Detailing** (Luxury · Noir), **Hotel** (Luxury · Heritage) and **Watches & Fragrance** (Luxury · Atelier, checkout flow).
+- Unbounded and Marcellus fonts.
+
 - **Worship template** (`template: "worship"`): split navigation around a centred wordmark (with a cross for churches), a centred hero with a handwritten eyebrow and a spinning call-to-action badge, paper-grain and chalkboard textures, ministry cards with meeting day and time, a pastors spotlight, donation cards, contact cards with icon circles and a footer led by a contact strip. Now the recommended template for the Church demo.
 - **Videos section** (`content.videos`): sermons, livestreams or tutorials linking to YouTube, with an optional channel button. Works in every template.
 - **Quote section** (`content.quote`): a large scripture verse, motto or standout quote, optionally over a photo. Works in every template.
@@ -21,6 +26,9 @@ All notable changes to Business Website Factory are documented here. This projec
 - Hero images use Next.js 16's `preload` with high fetch priority (replacing the deprecated `priority` prop).
 
 ### Fixed
+
+- The showcase's Minimal preview linked to a missing demo (`real-estate` instead of `realEstate`).
+- Cleaning, Events and Church now have photographic demo images (the earlier run stopped at the pollinations.ai limit).
 
 - Emphasised words in the Modern newsletter title were invisible (brand colour on a brand-colour box).
 - `pnpm typecheck` (and `pnpm check`) failed on a fresh checkout because Next's route types had not been generated yet.

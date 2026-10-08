@@ -38,9 +38,10 @@ Other guides: [CUSTOMIZATION.md](./CUSTOMIZATION.md) (deep dive) · [DEPLOYMENT.
 - **17 reusable sections** — About, Services, Features, Products, Pricing, Gallery, Testimonials, Statistics, Team, FAQ, Blog/news, Videos/sermons, Quote/scripture banner, Location/map, Contact, Newsletter and CTA banner — plus Announcement bar, Navbar, Mobile menu, Footer, Breadcrumbs, Social links and a floating WhatsApp button.
 - **Optional inner pages** — `/about`, `/services`, `/gallery` and `/contact`, each switchable on or off.
 - **WhatsApp built in** — enter a number in any format; every button generates a correct `wa.me` link with a pre-filled message.
+- **Optional Paystack checkout** — switch `config/commerce.ts` to `flow: "checkout"` and products and price plans get a bag, online payment and emailed orders and receipts. Preview either flow on any demo with the **Order flow** menu.
 - **SEO** — titles, descriptions, keywords, canonical URLs, Open Graph, X/Twitter cards, favicon, `robots.txt`, `sitemap.xml` and LocalBusiness structured data.
 - **Accessible and fast** — semantic HTML, keyboard-friendly menu, visible focus states, labelled forms, optimised images and almost no client-side JavaScript.
-- **No backend required** — no database, CMS, login or paid services. Host it anywhere that runs Next.js.
+- **No backend required** — no database, CMS, login or paid services. Host it anywhere that runs Next.js. (The optional checkout uses one small API route plus your Paystack and Resend accounts.)
 
 ---
 
@@ -108,6 +109,7 @@ config/                  ★ EVERYTHING YOU CUSTOMISE LIVES HERE ★
   navigation.ts          Menu links, menu button, which inner pages exist
   sections.ts            Home page section order and visibility
   seo.ts                 Search engine and social sharing settings
+  commerce.ts            Order flow: WhatsApp (default) or Paystack checkout
   templates.ts           Template descriptions (rarely edited)
 data/demos/              The 10 demo businesses — great starting points
 lib/                     Helpers: types, WhatsApp links, SEO, theme, routing
@@ -258,7 +260,23 @@ template: "editorial", // "modern" | "editorial" | "minimal" | "bold" | "luxury"
 | **Luxury**    | Full-screen imagery, refined serif, dark tones                               | Shortlets, salons & spas, events, fashion  |
 | **Worship**   | Paper & chalk textures, handwritten accents, ministry cards, sermon wall     | Churches, ministries, charities, NGOs      |
 
-Try any combination in demo mode at `/demo/<business>/<template>`.
+### Template versions
+
+Some templates come in several **versions** — the same sections with a different header, hero, footer, palette and fonts. Luxury has four:
+
+```ts
+template: "luxury",
+templateVersion: "noir", // "classic" | "noir" | "heritage" | "atelier"
+```
+
+| Luxury version | Look                                                                                   | Great for                                 |
+| -------------- | -------------------------------------------------------------------------------------- | ----------------------------------------- |
+| **Classic**    | Full-screen photography, refined serif, gold details on deep tones                      | Shortlets, salons & spas, fashion         |
+| **Noir**       | Pure black monochrome, wide modern sans, centred hero with the product on a reflection  | Car detailing, auto, barbers, gadgets     |
+| **Heritage**   | Ivory and bronze, hanging tab menu, framed hero, ornaments, rooms with rate tables      | Hotels, shortlets, restaurants, weddings  |
+| **Atelier**    | Charcoal spotlight on one product, bold/light headline, callout lines, price on button  | Watches, jewellery, fragrance, premium retail |
+
+Try any combination in demo mode at `/demo/<business>/<template>` — versions use `/demo/<business>/luxury-noir`. The demo bar's **Version** menu appears once a template with versions is selected.
 
 ## 13. Adding and removing sections
 

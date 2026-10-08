@@ -6,6 +6,7 @@
 import type { ResolvedSite } from "@/lib/resolve-site";
 import type { SectionHeading, TemplateId } from "@/lib/types";
 import { cn, pad } from "@/lib/utils";
+import { Ornament } from "./ornament";
 import { RichTitle } from "./rich-title";
 
 export type SectionTone = "default" | "surface" | "dark" | "primary";
@@ -205,6 +206,58 @@ export function SectionHeader({
         </div>
         {split ? <p className={cn("max-w-md leading-relaxed lg:pb-2", mutedText)}>{heading.intro}</p> : null}
         {aside ? <div className="shrink-0">{aside}</div> : null}
+      </div>
+    );
+  }
+
+  if (t === "luxury" && site.version.id === "noir") {
+    // A label over a full-width hairline, then the title and intro side by side.
+    return (
+      <div className={cn("mb-12 sm:mb-16", centered && "text-center", className)}>
+        {heading.eyebrow ? (
+          <p className={cn("border-b pb-5 text-sm", onDark ? "border-ink-fg/15 text-ink-fg/70" : "border-line text-muted")}>{heading.eyebrow}</p>
+        ) : null}
+        <div className={cn("mt-8 grid gap-5", centered ? "justify-items-center" : heading.intro && !stacked && "lg:grid-cols-2 lg:items-start lg:gap-16")}>
+          <Tag id={`${id}-title`} className="text-[1.75rem] leading-[1.2] font-normal tracking-[-0.03em] sm:text-[2.4rem]">
+            <RichTitle text={heading.title} template={t} tone={onDark ? "dark" : "light"} />
+          </Tag>
+          {heading.intro ? <p className={cn("max-w-md text-[0.95rem] leading-relaxed", !centered && "lg:justify-self-end", mutedText)}>{heading.intro}</p> : null}
+        </div>
+        {aside ? <div className="mt-8">{aside}</div> : null}
+      </div>
+    );
+  }
+
+  if (t === "luxury" && site.version.id === "heritage") {
+    // Centred capitals with a scrolled ornament underneath.
+    return (
+      <div className={cn("mx-auto mb-12 max-w-3xl text-center sm:mb-16", className)}>
+        {heading.eyebrow ? <p className={cn("text-[0.72rem] tracking-[0.26em] uppercase", mutedText)}>{heading.eyebrow}</p> : null}
+        <Tag id={`${id}-title`} className="mt-3 text-[1.8rem] leading-[1.15] tracking-[0.03em] uppercase sm:text-[2.4rem]">
+          <RichTitle text={heading.title} template={t} tone={onDark ? "dark" : "light"} />
+        </Tag>
+        <Ornament className="mx-auto mt-4 text-accent" />
+        {heading.intro ? <p className={cn("mx-auto mt-5 max-w-xl leading-relaxed", mutedText)}>{heading.intro}</p> : null}
+        {aside ? <div className="mt-6">{aside}</div> : null}
+      </div>
+    );
+  }
+
+  if (t === "luxury" && site.version.id === "atelier") {
+    // Gold bar label, a bold title whose *emphasis* turns light.
+    return (
+      <div className={cn("mb-12 max-w-3xl sm:mb-16", centered && "mx-auto text-center", className)}>
+        {heading.eyebrow ? (
+          <p className={cn("flex items-center gap-3 text-[0.72rem] font-medium tracking-[0.3em] text-accent uppercase", centered && "justify-center")}>
+            <span aria-hidden="true" className="h-5 w-[3px] bg-accent" />
+            {heading.eyebrow}
+          </p>
+        ) : null}
+        <Tag id={`${id}-title`} className="mt-5 text-[2.3rem] leading-[1.04] font-semibold tracking-[-0.025em] sm:text-[3.4rem]">
+          <RichTitle text={heading.title} template={t} tone={onDark ? "dark" : "light"} />
+        </Tag>
+        {heading.intro ? <p className={cn("mt-5 max-w-xl leading-relaxed", centered && "mx-auto", mutedText)}>{heading.intro}</p> : null}
+        {aside ? <div className="mt-8">{aside}</div> : null}
       </div>
     );
   }

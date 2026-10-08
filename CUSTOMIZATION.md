@@ -282,6 +282,25 @@ For a lean client project:
 - **Section spacing and headings**: `components/ui/section.tsx`.
 - **Design tokens**: `styles/globals.css` maps theme colours to Tailwind classes (`bg-primary`, `text-muted`, `border-line`, `rounded-card`…).
 
+## Advanced: adding a template version
+
+A version re-skins an existing template without touching its sections:
+
+1. Add an entry to the template's `versions` list in `config/templates.ts` (id, name, description, optional `fonts` and `radius`).
+2. Create `components/templates/<template>-<version>.tsx` exporting a Header, Hero and Footer, and register them in `versionComponents` in `components/templates/index.tsx`.
+3. Optional: give it a palette in `lib/theme.ts` (see `luxuryVersionColors`), its own buttons in `components/ui/button.tsx` (`versionStyles`), a wordmark in `components/shared/wordmark.tsx`, and section layouts by checking `site.version.id` (e.g. the Noir and Heritage branches in `components/sections/services.tsx`). Anything you don't customise falls back to the template.
+
+The demo pages, demo bar and `templateVersion` setting pick the new version up automatically.
+
+## Ordering: WhatsApp or Paystack checkout
+
+`config/commerce.ts` chooses how visitors order:
+
+- `flow: "whatsapp"` (default) — every order button opens WhatsApp with the item and price pre-filled.
+- `flow: "checkout"` — product and pricing-plan buttons become **Add to bag** / **Pay now**. Visitors pay with Paystack and the order is emailed to the business (`orderEmail`) and the customer. Service bookings and enquiries still go to WhatsApp, and the bag offers "send this order on WhatsApp" as a fallback.
+
+Prices are read from your price labels (`"₦8,500"`, `"From ₦45,000"` → 45,000). Labels without a number (`"Ask us"`) and plans with their own `cta` stay on WhatsApp. Set-up steps are in [DEPLOYMENT.md](./DEPLOYMENT.md#online-payments-optional). In demo mode, the **Order flow** menu previews either flow on any demo with a simulated payment.
+
 ## Advanced: adding a new section
 
 1. Add the id to `SectionId` in `lib/types.ts` and its content type to `SiteContent`.

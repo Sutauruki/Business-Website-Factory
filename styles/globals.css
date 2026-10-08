@@ -290,6 +290,16 @@ html:has(dialog[open]) {
 [data-images="template"][data-template="luxury"] main img {
   filter: saturate(0.82) contrast(1.08) brightness(0.92);
 }
+/* Luxury versions: Noir is monochrome, Heritage keeps photos warm and natural. */
+[data-images="template"][data-template="luxury"][data-version="noir"] main img {
+  filter: grayscale(1) contrast(1.12) brightness(0.95);
+}
+[data-images="template"][data-template="luxury"][data-version="heritage"] main img {
+  filter: saturate(1.04) sepia(0.06);
+}
+[data-images="template"][data-template="luxury"][data-version="atelier"] main img {
+  filter: contrast(1.06);
+}
 [data-images="template"][data-template="bold"] main img {
   filter: saturate(1.2) contrast(1.05);
 }
@@ -337,4 +347,51 @@ html:has(dialog[open]) {
   .spin-slow {
     animation: bwf-spin 18s linear infinite;
   }
+}
+
+/*
+ * Luxury versions — title emphasis
+ * ────────────────────────────────
+ * Classic Luxury sets *emphasis* in gold italics. The versions use fonts
+ * without italics, so emphasis changes weight or colour instead.
+ */
+[data-version="noir"] :is(h1, h2, h3) em {
+  font-style: normal;
+  color: inherit;
+  opacity: 0.55;
+}
+[data-version="atelier"] :is(h1, h2, h3) em {
+  font-style: normal;
+  font-weight: 300;
+  color: inherit;
+}
+/* Their fonts have no true italics, so quotes and captions stay upright. */
+[data-version="noir"] .italic,
+[data-version="atelier"] .italic,
+[data-version="heritage"] .italic {
+  font-style: normal;
+}
+[data-version="heritage"] :is(h1, h2, h3) em {
+  font-style: normal;
+  color: var(--brand-accent);
+}
+
+/*
+ * Order flow
+ * ──────────
+ * Order buttons carry both labels. The site wrapper's `data-flow` decides
+ * which one shows: WhatsApp wording by default, checkout wording when the
+ * site (or the demo switcher) uses the Paystack checkout.
+ */
+.flow-wa {
+  display: contents;
+}
+.flow-pay {
+  display: none;
+}
+[data-flow="checkout"] .flow-wa {
+  display: none;
+}
+[data-flow="checkout"] .flow-pay {
+  display: contents;
 }
