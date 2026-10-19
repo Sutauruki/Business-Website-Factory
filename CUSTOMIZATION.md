@@ -288,7 +288,7 @@ A version re-skins an existing template without touching its sections:
 
 1. Add an entry to the template's `versions` list in `config/templates.ts` (id, name, description, optional `fonts` and `radius`).
 2. Create `components/templates/<template>-<version>.tsx` exporting a Header, Hero and Footer, and register them in `versionComponents` in `components/templates/index.tsx`.
-3. Optional: give it a palette in `lib/theme.ts` (see `luxuryVersionColors`), its own buttons in `components/ui/button.tsx` (`versionStyles`), a wordmark in `components/shared/wordmark.tsx`, and section layouts by checking `site.version.id` (e.g. the Noir and Heritage branches in `components/sections/services.tsx`). Anything you don't customise falls back to the template.
+3. Optional: give it a palette in `lib/theme.ts` (`versionPalettes`), its own buttons in `components/ui/button.tsx` (`versionStyles`), a wordmark in `components/shared/wordmark.tsx`, and section layouts by checking `site.version.id` (e.g. the Noir and Heritage branches in `components/sections/services.tsx`). Anything you don't customise falls back to the template.
 
 The demo pages, demo bar and `templateVersion` setting pick the new version up automatically.
 

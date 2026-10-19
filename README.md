@@ -262,11 +262,13 @@ template: "editorial", // "modern" | "editorial" | "minimal" | "bold" | "luxury"
 
 ### Template versions
 
-Some templates come in several **versions** — the same sections with a different header, hero, footer, palette and fonts. Luxury has four:
+Some templates come in several **versions** — the same sections with a different header, hero, footer, palette and fonts. Modern and Editorial have three each and Luxury has four:
 
 ```ts
 template: "luxury",
-templateVersion: "noir", // "classic" | "noir" | "heritage" | "atelier"
+templateVersion: "noir", // Luxury: "classic" | "noir" | "heritage" | "atelier"
+                         // Modern: "classic" | "bento" | "studio"
+                         // Editorial: "classic" | "gazette" | "folio"
 ```
 
 | Luxury version | Look                                                                                   | Great for                                 |
@@ -276,7 +278,19 @@ templateVersion: "noir", // "classic" | "noir" | "heritage" | "atelier"
 | **Heritage**   | Ivory and bronze, hanging tab menu, framed hero, ornaments, rooms with rate tables      | Hotels, shortlets, restaurants, weddings  |
 | **Atelier**    | Charcoal spotlight on one product, bold/light headline, callout lines, price on button  | Watches, jewellery, fragrance, premium retail |
 
-Try any combination in demo mode at `/demo/<business>/<template>` — versions use `/demo/<business>/luxury-noir`. The demo bar's **Version** menu appears once a template with versions is selected.
+| Modern version | Look                                                                                 | Great for                                  |
+| -------------- | ------------------------------------------------------------------------------------ | ------------------------------------------ |
+| **Classic**    | Split hero with a floating info card, soft rounded cards, dark footer                | Restaurants, salons, cleaning              |
+| **Bento**      | Grey canvas, white rounded tiles, floating pill menu, bento-grid hero and features   | Schools, clinics, logistics, tech services |
+| **Studio**     | Dark, brand-colour glow, centred launch hero, gradient emphasis, glowing photo frame | Events, gyms, gadgets, creative studios    |
+
+| Editorial version | Look                                                                                     | Great for                                  |
+| ----------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------ |
+| **Classic**       | Masthead, serif headlines, numbered sections, hairline rules, pull quotes                | Fashion, restaurants, schools              |
+| **Gazette**       | Broadsheet front page: double rules, drop-cap lead, "in this issue", newspaper columns | Schools, churches, community groups, firms |
+| **Folio**         | Fashion-magazine cover: giant Bodoni masthead over the photo, cover lines, lookbook     | Fashion, beauty, photographers, boutiques  |
+
+Try any combination in demo mode at `/demo/<business>/<template>` — versions use `/demo/<business>/luxury-noir`, `/demo/<business>/modern-bento`, `/demo/<business>/editorial-folio`… The demo bar's **Version** menu appears once a template with versions is selected.
 
 ## 13. Adding and removing sections
 

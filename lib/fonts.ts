@@ -14,6 +14,7 @@
  * two fonts for a slightly faster first paint.
  */
 import {
+  Bodoni_Moda,
   Bricolage_Grotesque,
   Caveat_Brush,
   Cormorant_Garamond,
@@ -28,6 +29,7 @@ import {
   Montserrat,
   Outfit,
   Playfair_Display,
+  Space_Grotesk,
   Unbounded,
 } from "next/font/google";
 import type { FontKey } from "./types";
@@ -75,6 +77,15 @@ const playfair = Playfair_Display({
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap", preload: false });
 const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat", display: "swap", preload: false });
 const unbounded = Unbounded({ subsets: ["latin"], variable: "--font-unbounded", display: "swap", preload: false });
+const bodoni = Bodoni_Moda({
+  subsets: ["latin"],
+  variable: "--font-bodoni",
+  display: "swap",
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  preload: false,
+});
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", display: "swap", preload: false });
 const marcellus = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-marcellus", display: "swap", preload: false });
 
 /**
@@ -104,6 +115,8 @@ export const fonts: Record<FontKey, { variable: string; cssVar: string; label: s
   montserrat: { variable: montserrat.variable, cssVar: "--font-montserrat", label: "Montserrat" },
   unbounded: { variable: unbounded.variable, cssVar: "--font-unbounded", label: "Unbounded" },
   marcellus: { variable: marcellus.variable, cssVar: "--font-marcellus", label: "Marcellus" },
+  bodoni: { variable: bodoni.variable, cssVar: "--font-bodoni", label: "Bodoni Moda" },
+  spaceGrotesk: { variable: spaceGrotesk.variable, cssVar: "--font-space-grotesk", label: "Space Grotesk" },
 };
 
 /** All font variable class names — applied once on `<html>`. */

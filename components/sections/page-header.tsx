@@ -22,6 +22,72 @@ interface PageHeaderProps {
 export function PageHeader({ site, name, path, title, intro, image }: PageHeaderProps) {
   const t = site.template.id;
 
+  if (t === "editorial" && site.version.id === "gazette") {
+    return (
+      <header className="container-site pt-10 pb-12 sm:pt-12 sm:pb-16">
+        <Breadcrumbs site={site} current={name} path={path} className="text-[0.72rem] font-semibold tracking-[0.16em] uppercase" />
+        <div className="mt-6 border-t-[3px] border-double border-fg pt-6 text-center">
+          <h1 className="mx-auto max-w-5xl font-display text-[2.6rem] leading-[1] font-bold tracking-[-0.025em] sm:text-7xl">
+            <RichTitle text={title} template={t} />
+          </h1>
+          {intro ? <p className="mx-auto mt-5 max-w-2xl font-display text-xl leading-snug text-muted italic">{intro}</p> : null}
+        </div>
+      </header>
+    );
+  }
+
+  if (t === "editorial" && site.version.id === "folio") {
+    return (
+      <header className="border-b border-fg">
+        <div className="container-site grid gap-8 py-12 sm:py-16 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <Breadcrumbs site={site} current={name} path={path} className="text-[0.7rem] tracking-[0.3em] uppercase" />
+            <h1 className="mt-8 font-display text-[3rem] leading-[0.92] font-normal tracking-[-0.035em] uppercase sm:text-8xl">
+              <RichTitle text={title} template={t} />
+            </h1>
+          </div>
+          {intro ? <p className="max-w-sm leading-relaxed text-muted lg:col-span-4">{intro}</p> : null}
+        </div>
+      </header>
+    );
+  }
+
+  if (t === "modern" && site.version.id === "bento") {
+    return (
+      <header className="container-site pt-6 pb-4 sm:pt-8">
+        <div className="grid gap-3 lg:grid-cols-12">
+          <div className="flex flex-col justify-end rounded-[1.75rem] bg-surface p-8 ring-1 ring-line sm:p-10 lg:col-span-7">
+            <Breadcrumbs site={site} current={name} path={path} className="text-sm text-muted" />
+            <h1 className="mt-6 text-[2.4rem] leading-[1.04] font-semibold tracking-[-0.045em] sm:text-6xl">
+              <RichTitle text={title} template={t} />
+            </h1>
+            {intro ? <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{intro}</p> : null}
+          </div>
+          {image ? (
+            <div className="relative min-h-56 overflow-hidden rounded-[1.75rem] lg:col-span-5">
+              <Media image={image} sizes="(min-width: 1024px) 40vw, 100vw" decorative priority className="absolute inset-0" />
+            </div>
+          ) : null}
+        </div>
+      </header>
+    );
+  }
+
+  if (t === "modern" && site.version.id === "studio") {
+    return (
+      <header data-tone="dark" className="relative isolate overflow-hidden border-b border-line bg-bg text-fg">
+        <div aria-hidden="true" className="absolute top-[-10rem] left-1/2 -z-10 h-80 w-[48rem] max-w-[160vw] -translate-x-1/2 rounded-full bg-primary/25 blur-[110px]" />
+        <div className="container-site py-16 text-center sm:py-24">
+          <Breadcrumbs site={site} current={name} path={path} className="flex justify-center text-sm text-muted" />
+          <h1 className="mx-auto mt-6 max-w-4xl font-display text-[2.5rem] leading-[1.04] font-semibold tracking-[-0.045em] sm:text-6xl">
+            <RichTitle text={title} template={t} tone="dark" />
+          </h1>
+          {intro ? <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted">{intro}</p> : null}
+        </div>
+      </header>
+    );
+  }
+
   if (t === "luxury" && site.version.id === "heritage") {
     // A framed photo card with the title centred on it, like the hero.
     return (

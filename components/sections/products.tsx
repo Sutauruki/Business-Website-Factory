@@ -27,6 +27,44 @@ export function ProductsSection({ site, index }: SectionProps) {
   const payLabel = site.commerce?.addLabel ?? "Add to bag";
   const heading = { eyebrow: products.eyebrow, title: products.title, intro: products.intro };
 
+  if (t === "editorial" && site.version.id === "folio") {
+    // A lookbook: tall photos, a look number and an italic Didone name.
+    return (
+      <Section site={site} id="products">
+        <div className="container-site">
+          <SectionHeader site={site} id="products" heading={heading} index={index} />
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4">
+            {products.items.map((item, i) => {
+              const link = orderLink(site, item);
+              return (
+                <li key={item.name} className={cn("group", i % 4 === 1 && "lg:mt-16", i % 4 === 3 && "lg:mt-8")}>
+                  <Media image={item.image} aspect="aspect-[3/4]" sizes="(min-width: 1024px) 25vw, 50vw" imageClassName="transition-transform duration-700 group-hover:scale-[1.03]" />
+                  <p className="mt-4 text-[0.68rem] tracking-[0.3em] text-muted uppercase">
+                    Look {String(i + 1).padStart(2, "0")}
+                    {item.tag ? ` · ${item.tag}` : ""}
+                  </p>
+                  <h3 className="mt-1 font-display text-2xl leading-tight italic">{item.name}</h3>
+                  <div className="mt-2 flex items-baseline justify-between gap-3 text-sm">
+                    <span>{item.price}</span>
+                    <SmartLink
+                      href={link.href}
+                      external={link.external}
+                      {...link.attr}
+                      className="text-[0.68rem] tracking-[0.25em] uppercase underline underline-offset-4 hover:text-primary"
+                    >
+                      <FlowLabel whatsapp={label} pay={payLabel} />
+                      <span className="sr-only"> {item.name}</span>
+                    </SmartLink>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </Section>
+    );
+  }
+
   if (t === "editorial") {
     return (
       <Section site={site} id="products" tone="surface">

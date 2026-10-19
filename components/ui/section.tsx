@@ -106,6 +106,83 @@ export function SectionHeader({
   const mutedText = onDark ? "opacity-75" : "text-muted";
   const centered = align === "center";
 
+  if (t === "editorial" && site.version.id === "gazette") {
+    // A kicker between double rules, a bold headline and an italic standfirst.
+    return (
+      <div className={cn("mb-12 border-t-[3px] border-double pt-4 sm:mb-14", onDark ? "border-ink-fg" : "border-fg", centered && "text-center", className)}>
+        <div className={cn("flex items-baseline gap-6 text-[0.7rem] font-semibold tracking-[0.18em] uppercase", centered ? "justify-center" : "justify-between")}>
+          <span className={onDark ? "text-accent" : "text-primary"}>{heading.eyebrow}</span>
+          {index !== undefined && !centered ? <span className={mutedText}>Section {String.fromCharCode(65 + (index % 26))}</span> : null}
+        </div>
+        <Tag id={`${id}-title`} className={cn("mt-4 max-w-4xl text-[2.1rem] leading-[1.04] font-bold tracking-[-0.02em] sm:text-[3.2rem]", centered && "mx-auto")}>
+          <RichTitle text={heading.title} template={t} tone={onDark ? "dark" : "light"} />
+        </Tag>
+        {heading.intro ? (
+          <p className={cn("mt-4 max-w-2xl font-display text-lg leading-snug italic sm:text-xl", centered && "mx-auto", mutedText)}>{heading.intro}</p>
+        ) : null}
+        {aside ? <div className="mt-6">{aside}</div> : null}
+      </div>
+    );
+  }
+
+  if (t === "editorial" && site.version.id === "folio") {
+    // Feature number, a very large Didone title and the intro set to one side.
+    return (
+      <div className={cn("mb-12 sm:mb-16", centered ? "mx-auto max-w-3xl text-center" : "grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-10", className)}>
+        <p className={cn("text-[0.7rem] font-medium tracking-[0.3em] uppercase lg:col-span-2 lg:self-start lg:pt-4", mutedText)}>
+          {index !== undefined ? `No. ${pad(index)}` : null}
+          {index !== undefined && heading.eyebrow ? <br /> : null}
+          {heading.eyebrow}
+        </p>
+        <Tag id={`${id}-title`} className={cn("text-[2.6rem] leading-[0.98] font-normal tracking-[-0.03em] sm:text-6xl lg:text-[4.6rem]", centered ? "mt-4" : "lg:col-span-7")}>
+          <RichTitle text={heading.title} template={t} tone={onDark ? "dark" : "light"} />
+        </Tag>
+        {heading.intro ? <p className={cn("max-w-sm leading-relaxed", centered ? "mx-auto mt-5" : "lg:col-span-3", mutedText)}>{heading.intro}</p> : null}
+        {aside ? <div className={centered ? "mt-6" : "lg:col-span-12"}>{aside}</div> : null}
+      </div>
+    );
+  }
+
+  if (t === "modern" && site.version.id === "bento") {
+    // A pill label and a tight semibold title, intro opposite.
+    return (
+      <div className={cn("mb-10 flex flex-col gap-5 sm:mb-12 md:flex-row md:items-end md:justify-between", centered && "items-center text-center md:flex-col md:items-center", className)}>
+        <div className={cn("max-w-2xl", centered && "mx-auto")}>
+          {heading.eyebrow ? (
+            <p className={cn("mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-medium ring-1", onDark ? "ring-ink-fg/20" : "bg-surface ring-line")}>
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
+              {heading.eyebrow}
+            </p>
+          ) : null}
+          <Tag id={`${id}-title`} className="text-[2rem] leading-[1.08] font-semibold tracking-[-0.035em] sm:text-[2.75rem]">
+            <RichTitle text={heading.title} template={t} tone={onDark ? "dark" : "light"} />
+          </Tag>
+        </div>
+        {heading.intro ? <p className={cn("max-w-md leading-relaxed", centered && "mx-auto", mutedText)}>{heading.intro}</p> : null}
+        {aside}
+      </div>
+    );
+  }
+
+  if (t === "modern" && site.version.id === "studio") {
+    // A glowing pill label over a large, tight title.
+    return (
+      <div className={cn("mb-12 sm:mb-16", centered ? "mx-auto max-w-3xl text-center" : "max-w-3xl", className)}>
+        {heading.eyebrow ? (
+          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-current/15 bg-current/5 px-3.5 py-1 text-sm">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-primary shadow-[0_0_10px_2px_var(--brand-primary)]" />
+            <span className={mutedText}>{heading.eyebrow}</span>
+          </p>
+        ) : null}
+        <Tag id={`${id}-title`} className="text-[2.2rem] leading-[1.05] font-semibold tracking-[-0.04em] sm:text-[3.2rem]">
+          <RichTitle text={heading.title} template={t} tone={onDark ? "dark" : "light"} />
+        </Tag>
+        {heading.intro ? <p className={cn("mt-5 text-lg leading-relaxed", centered && "mx-auto max-w-xl", mutedText)}>{heading.intro}</p> : null}
+        {aside ? <div className="mt-8">{aside}</div> : null}
+      </div>
+    );
+  }
+
   if (t === "editorial") {
     return (
       <div className={cn("mb-12 border-t pt-6 sm:mb-16", onDark ? "border-ink-fg/25" : "border-fg", className)}>

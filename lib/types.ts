@@ -515,7 +515,9 @@ export type FontKey =
   | "outfit"
   | "montserrat"
   | "unbounded"
-  | "marcellus";
+  | "marcellus"
+  | "bodoni"
+  | "spaceGrotesk";
 
 export interface ThemeColors {
   /** Main brand colour — buttons, links, highlights. */

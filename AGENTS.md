@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Business Website Factory — guide for coding agents
 
-A configuration-driven Next.js 16 / React 19 / Tailwind 4 system that turns one typed config into a small-business website. One codebase ships 6 templates (Luxury in 4 versions), 13 demo businesses and 17 sections. Buyers customise sites by editing config, so **every change you make should keep the site configurable rather than hard-coding one client's look or content.**
+A configuration-driven Next.js 16 / React 19 / Tailwind 4 system that turns one typed config into a small-business website. One codebase ships 6 templates (Modern and Editorial in 3 versions each, Luxury in 4), 13 demo businesses and 17 sections. Buyers customise sites by editing config, so **every change you make should keep the site configurable rather than hard-coding one client's look or content.**
 
 Human docs: `README.md` (overview), `CUSTOMIZATION.md` (every option), `DEPLOYMENT.md` (hosting, payments). Read the relevant section before changing behaviour they describe, and update them when you change it.
 
@@ -27,13 +27,13 @@ components/templates/index.tsx              getTemplateComponents(site) → Head
 components/sections/*.tsx                   one component per SectionId; branches on site.template.id and site.version.id
 ```
 
-- Routes: `/` (showcase in demo mode, else the client site), `/[page]` inner pages, `/demo/<business>/<templateSlug>[/<page>]` where `templateSlug` is `luxury` or `luxury-noir` (`templateSlug` / `parseTemplateSlug` in `config/templates.ts`). All demo pages are statically generated from `templateVariants × demoList` — keep them static (no `searchParams` or cookies in server components; per-visitor demo state lives in client components, see the order flow).
+- Routes: `/` (showcase in demo mode, else the client site), `/[page]` inner pages, `/demo/<business>/<templateSlug>[/<page>]` where `templateSlug` is `luxury` or `luxury-noir` (`modern-bento`, `editorial-folio`…) (`templateSlug` / `parseTemplateSlug` in `config/templates.ts`). All demo pages are statically generated from `templateVariants × demoList` — keep them static (no `searchParams` or cookies in server components; per-visitor demo state lives in client components, see the order flow).
 - `config/site.ts` → `demoMode`, `template`, `templateVersion`. `config/index.ts` assembles `siteConfig`.
 
 ## Where to make a change (least invasive first)
 
 1. **Content** — `config/content.ts` (client) or `data/demos/<slug>.ts` (demo). Titles support `*emphasis*`, rendered by `RichTitle`.
-2. **Theme** — `config/theme.ts`: brand colours, `fonts`, `radius`, `surfaces: "template" | "brand"`, `imageStyle`. Templates and versions derive their surface palettes from the brand colours in `lib/theme.ts` (`templateColors`, `luxuryVersionColors`).
+2. **Theme** — `config/theme.ts`: brand colours, `fonts`, `radius`, `surfaces: "template" | "brand"`, `imageStyle`. Templates and versions derive their surface palettes from the brand colours in `lib/theme.ts` (`templateColors`, `versionPalettes`).
 3. **Sections** — order and visibility in `config/sections.ts`; inner pages in `config/navigation.ts`; which sections each inner page shows in `components/site/inner-page.tsx`.
 4. **Template version** — a new look for an existing template (recipe below). Prefer this over a new template when the sections can stay the same.
 5. **Section layout** — a branch inside a section component for a template or version.
@@ -44,10 +44,11 @@ If a buyer would plausibly want to change something per client, expose it as a t
 ## Styling rules
 
 - Use the theme tokens, never raw hex, in sections and templates: `bg-bg text-fg`, `bg-surface`, `text-muted`, `border-line`, `bg-ink text-ink-fg` (the template's "dark" band), `bg-primary text-primary-fg`, `bg-accent text-accent-fg`, radii `rounded-btn / rounded-card / rounded-media / rounded-chip`, fonts `font-display` / body. Raw colours are acceptable only for overlays on photos and third-party marks (WhatsApp green, Paystack).
-- **Never assume `ink` is dark.** In Luxury · Heritage `ink` is a light sand band with brown `ink-fg`. Text on a dark *section* uses `text-ink-fg`; text on a *photo* uses explicit white with a gradient overlay.
+- **Never assume `ink` is dark, or that `bg` is light.** In Luxury · Heritage `ink` is a light sand band with brown `ink-fg`; Modern · Studio and the dark Luxury versions have a dark `bg`, so brand-coloured text may need a lift (see the Studio `.text-primary` rule in `globals.css`). Text on a dark *section* uses `text-ink-fg`; text on a *photo* uses explicit white with a gradient overlay.
 - `Section` (`components/ui/section.tsx`) gives template spacing, tone (`default | surface | dark | primary`) and `data-reveal`; `SectionHeader` gives the template's heading style. Use them so new sections inherit every template and version automatically.
 - Buttons: `CtaButton` for config CTAs, `buttonClass(template, variant, tone, className, version)` for custom links. Per-version button styles live in `versionStyles` in `components/ui/button.tsx`.
 - Tailwind conflict trap: `buttonClass` includes `inline-flex`, so `hidden sm:inline-flex` does not hide it — use `max-sm:hidden`.
+- Current versions: `modern:bento|studio`, `editorial:gazette|folio`, `luxury:noir|heritage|atelier`. Their files are `components/templates/<template>-<version>.tsx`.
 - Version fonts without true italics (Unbounded, Outfit, Marcellus): `styles/globals.css` turns `*emphasis*` and `.italic` upright per `data-version`. Add a rule there when a new version's font lacks italics.
 - Image treatments per template/version are CSS filters keyed on `data-template` / `data-version` / `data-images` in `globals.css`.
 
@@ -63,7 +64,7 @@ If a buyer would plausibly want to change something per client, expose it as a t
 **Add a template version** (e.g. `luxury:aurora`)
 1. Add `{ id, name, description, bestFor, fonts?, radius? }` to the template's `versions` in `config/templates.ts`. The first entry is the default.
 2. Create `components/templates/<template>-<version>.tsx` exporting Header, Hero and Footer (copy `luxury-noir.tsx`); register them in `versionComponents` in `components/templates/index.tsx`.
-3. Optional, each falls back to the template when omitted: palette (`lib/theme.ts`), buttons (`versionStyles`), wordmark (`versionWordmarks` in `components/shared/wordmark.tsx`), heading style (`SectionHeader`), page header (`components/sections/page-header.tsx`), section layouts (`if (t === "luxury" && site.version.id === "…")` placed **before** the template's generic branch), CSS in `globals.css`.
+3. Optional, each falls back to the template when omitted: palette (`versionPalettes` in `lib/theme.ts`), buttons (`versionStyles`), wordmark (`versionWordmarks` in `components/shared/wordmark.tsx`), heading style (`SectionHeader`), page header (`components/sections/page-header.tsx`), section layouts (`if (t === "luxury" && site.version.id === "…")` placed **before** the template's generic branch — TypeScript narrows `t` after an early `if (t === "editorial") return`, so a version check placed after it won't compile), CSS in `globals.css`.
 4. Demo routes, the demo bar's Version menu and `templateVersion` pick it up automatically. Check it with at least two businesses, desktop and mobile.
 
 **Add a business type (demo)**

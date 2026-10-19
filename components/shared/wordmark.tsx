@@ -21,6 +21,10 @@ const wordmarkStyles: Record<TemplateId, string> = {
 
 /** Wordmarks of template versions, keyed "<template>:<version>". */
 const versionWordmarks: Record<string, string> = {
+  "editorial:gazette": "font-display text-[1.55rem] font-black tracking-[-0.015em] sm:text-[1.9rem]",
+  "editorial:folio": "font-display text-[1.05rem] font-medium uppercase tracking-[0.22em] sm:text-[1.2rem]",
+  "modern:bento": "font-display text-[1.1rem] font-semibold tracking-[-0.03em]",
+  "modern:studio": "font-display text-[1.15rem] font-bold tracking-[-0.03em]",
   "luxury:noir": "font-display text-[0.95rem] font-medium tracking-[-0.02em] sm:text-[1.05rem]",
   "luxury:heritage": "font-display text-[1.15rem] tracking-[0.04em] sm:text-[1.35rem]",
   "luxury:atelier": "font-display text-[1.1rem] font-semibold uppercase tracking-[0.06em] sm:text-[1.3rem]",
