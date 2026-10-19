@@ -11,12 +11,16 @@ import type { ResolvedSite } from "@/lib/resolve-site";
 import type { TemplateId } from "@/lib/types";
 import { BoldFooter, BoldHeader, BoldHero } from "./bold";
 import { EditorialFooter, EditorialHeader, EditorialHero } from "./editorial";
+import { FolioFooter, FolioHeader, FolioHero } from "./editorial-folio";
+import { GazetteFooter, GazetteHeader, GazetteHero } from "./editorial-gazette";
 import { LuxuryFooter, LuxuryHeader, LuxuryHero } from "./luxury";
 import { AtelierFooter, AtelierHeader, AtelierHero } from "./luxury-atelier";
 import { HeritageFooter, HeritageHeader, HeritageHero } from "./luxury-heritage";
 import { NoirFooter, NoirHeader, NoirHero } from "./luxury-noir";
 import { MinimalFooter, MinimalHeader, MinimalHero } from "./minimal";
 import { ModernFooter, ModernHeader, ModernHero } from "./modern";
+import { BentoFooter, BentoHeader, BentoHero } from "./modern-bento";
+import { StudioFooter, StudioHeader, StudioHero } from "./modern-studio";
 import { WorshipFooter, WorshipHeader, WorshipHero } from "./worship";
 
 type SiteComponent = (props: { site: ResolvedSite }) => React.ReactNode;
@@ -33,6 +37,10 @@ export const templateComponents: Record<TemplateId, TemplateParts> = {
 
 /** Header, hero and footer of template versions, keyed "<template>:<version>". */
 const versionComponents: Record<string, TemplateParts> = {
+  "modern:bento": { Header: BentoHeader, Hero: BentoHero, Footer: BentoFooter },
+  "modern:studio": { Header: StudioHeader, Hero: StudioHero, Footer: StudioFooter },
+  "editorial:gazette": { Header: GazetteHeader, Hero: GazetteHero, Footer: GazetteFooter },
+  "editorial:folio": { Header: FolioHeader, Hero: FolioHero, Footer: FolioFooter },
   "luxury:noir": { Header: NoirHeader, Hero: NoirHero, Footer: NoirFooter },
   "luxury:heritage": { Header: HeritageHeader, Hero: HeritageHero, Footer: HeritageFooter },
   "luxury:atelier": { Header: AtelierHeader, Hero: AtelierHero, Footer: AtelierFooter },

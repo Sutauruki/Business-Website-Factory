@@ -21,6 +21,33 @@ export function ServicesSection({ site, index, context = "home" }: SectionProps)
   const viewAll = context === "home" ? pageHref(site, "services") : null;
   const heading = { eyebrow: services.eyebrow, title: services.title, intro: services.intro };
 
+  if (t === "editorial" && site.version.id === "gazette") {
+    // Newspaper columns with rules between them; each service is a short article.
+    return (
+      <Section site={site} id="services">
+        <div className="container-site">
+          <SectionHeader site={site} id="services" heading={heading} index={index} aside={viewAll ? <ArrowLink href={viewAll}>All services</ArrowLink> : null} />
+          <div className="gap-10 [column-rule:1px_solid_var(--brand-border)] sm:columns-2 lg:columns-3">
+            {services.items.map((item) => {
+              const link = enquiryLink(site, item);
+              return (
+                <article key={item.title} className="mb-10 break-inside-avoid">
+                  {item.image ? <Media image={item.image} aspect="aspect-[3/2]" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" /> : null}
+                  <h3 className="mt-4 font-display text-2xl leading-tight font-bold">{item.title}</h3>
+                  {item.price ? <p className="mt-1 text-[0.72rem] font-semibold tracking-[0.14em] text-primary uppercase">{item.price}</p> : null}
+                  <p className="mt-2 leading-relaxed text-muted">{item.description}</p>
+                  <SmartLink href={link.href} external={link.external} className="mt-3 inline-block text-sm font-semibold underline underline-offset-4 hover:text-primary">
+                    Enquire<span className="sr-only"> about {item.title}</span> →
+                  </SmartLink>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </Section>
+    );
+  }
+
   if (t === "editorial") {
     return (
       <Section site={site} id="services">

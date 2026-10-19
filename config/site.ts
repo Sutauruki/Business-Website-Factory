@@ -6,7 +6,7 @@
  *  1. Set `demoMode` to `false` to show your client's website (built from the
  *     other files in this folder) instead of the product showcase.
  *  2. Pick a `template`: "modern" | "editorial" | "minimal" | "bold" | "luxury" | "worship",
- *     and optionally a `templateVersion` (Luxury: "classic" | "noir" | "heritage" | "atelier").
+ *     and optionally a `templateVersion` (see config/templates.ts for each template's versions).
  *  3. Set NEXT_PUBLIC_SITE_URL in `.env.local` (and on your host) to the live
  *     domain so SEO tags, the sitemap and social previews use the right URL.
  */
@@ -24,8 +24,9 @@ export const siteSettings: { demoMode: boolean; template: TemplateId; templateVe
   template: "modern",
 
   /**
-   * Optional version of the template, when it has several. Luxury has
-   * "classic" (default), "noir", "heritage" and "atelier". See config/templates.ts.
+   * Optional version of the template, when it has several ("classic" is the
+   * default). Modern: "bento" | "studio". Editorial: "gazette" | "folio".
+   * Luxury: "noir" | "heritage" | "atelier". See config/templates.ts.
    */
   templateVersion: "classic",
 

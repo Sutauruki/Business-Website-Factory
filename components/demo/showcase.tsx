@@ -25,7 +25,7 @@ const PURCHASE_LINKS: { label: string; href: string }[] = [
 export const showcaseMetadata: Metadata = {
   title: "Business Website Factory — Small-business websites, shipped in hours",
   description:
-    `A configuration-driven Next.js system with 6 premium templates, extra Luxury versions and ${demoList.length} business examples. WhatsApp or Paystack checkout, SEO and mobile-first design built in.`,
+    `A configuration-driven Next.js system with 6 premium templates, extra template versions and ${demoList.length} business examples. WhatsApp or Paystack checkout, SEO and mobile-first design built in.`,
   openGraph: {
     title: "Business Website Factory by Sutauruki",
     description: `6 templates × ${demoList.length} business types. Change the config, ship the site.`,
@@ -73,7 +73,7 @@ const included = [
   "SEO metadata, sitemap, robots.txt and structured data",
   "Accessible mobile menu, FAQ and forms",
   `${demoList.length} complete business examples to start from`,
-  "Luxury in four versions: Classic, Noir, Heritage and Atelier",
+  "Template versions: Modern Bento & Studio, Editorial Gazette & Folio, Luxury Noir, Heritage & Atelier",
   "WhatsApp-first ordering, or a Paystack checkout with emailed orders",
   "Detailed docs and a client content checklist",
   "Commercial licence for unlimited client projects",

@@ -6,6 +6,10 @@ All notable changes to Business Website Factory are documented here. This projec
 
 ### Added
 
+- **Modern versions**: **Bento** (white rounded tiles on a grey canvas, floating pill menu, bento-grid hero and feature tiles; Geist) and **Studio** (dark with a brand-colour glow, centred launch hero, gradient emphasis, glowing photo frame; Space Grotesk). `/demo/<business>/modern-bento`, `/demo/<business>/modern-studio`.
+- **Editorial versions**: **Gazette** (broadsheet front page with double rules, drop-cap lead, "in this issue" column and newspaper-column services; Playfair Display) and **Folio** (fashion-magazine cover with a giant Bodoni masthead, cover lines, numbered features and a lookbook product grid; Bodoni Moda). `/demo/<business>/editorial-gazette`, `/demo/<business>/editorial-folio`.
+- Bodoni Moda and Space Grotesk fonts.
+
 - **Template versions** (`templateVersion` in `config/site.ts`): alternative looks for a template with their own header, hero, footer, palette, fonts and buttons. Luxury now has **Classic**, **Noir** (black monochrome, Unbounded), **Heritage** (ivory and bronze with ornaments, Marcellus) and **Atelier** (charcoal product spotlight, Outfit). Demo URLs: `/demo/<business>/luxury-noir`; the demo bar has a **Version** menu.
 - **Order flow** (`config/commerce.ts`): keep WhatsApp-first ordering or switch to a **Paystack checkout** — bag, details form, Paystack payment, `/api/orders` server verification against config prices and order emails to the business and customer via Resend. The demo bar's **Order flow** menu previews either flow on any demo with a simulated payment and the emails that would be sent.
 - Three new business examples with photographic images: **Car Detailing** (Luxury · Noir), **Hotel** (Luxury · Heritage) and **Watches & Fragrance** (Luxury · Atelier, checkout flow).

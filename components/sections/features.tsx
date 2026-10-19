@@ -1,7 +1,7 @@
 import { Icon } from "@/components/ui/icon";
 import { Media } from "@/components/ui/media";
 import { Section, SectionHeader } from "@/components/ui/section";
-import { pad } from "@/lib/utils";
+import { cn, pad } from "@/lib/utils";
 import type { SectionProps } from "./shared";
 
 export function FeaturesSection({ site, index }: SectionProps) {
@@ -9,6 +9,37 @@ export function FeaturesSection({ site, index }: SectionProps) {
   if (!features) return null;
   const t = site.template.id;
   const heading = { eyebrow: features.eyebrow, title: features.title, intro: features.intro };
+
+  if (t === "modern" && site.version.id === "bento") {
+    // Bento tiles: the first feature spans two columns and gets the brand colour.
+    return (
+      <Section site={site} id="features">
+        <div className="container-site">
+          <SectionHeader site={site} id="features" heading={heading} />
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {features.items.map((item, i) => (
+              <li
+                key={item.title}
+                data-tone={i === 0 ? "primary" : undefined}
+                className={cn(
+                  "flex flex-col justify-between gap-10 rounded-[1.75rem] p-7",
+                  i === 0 ? "bg-primary text-primary-fg sm:col-span-2 lg:row-span-2" : "bg-surface ring-1 ring-line",
+                )}
+              >
+                <span className={cn("inline-flex size-12 items-center justify-center rounded-2xl", i === 0 ? "bg-primary-fg/15" : "bg-bg text-primary")}>
+                  <Icon name={item.icon ?? "sparkle"} />
+                </span>
+                <div>
+                  <h3 className={cn("font-semibold tracking-[-0.02em]", i === 0 ? "text-3xl sm:text-4xl" : "text-lg")}>{item.title}</h3>
+                  <p className={cn("mt-2 leading-relaxed", i === 0 ? "max-w-md text-lg opacity-85" : "text-muted")}>{item.description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+    );
+  }
 
   if (t === "editorial") {
     return (

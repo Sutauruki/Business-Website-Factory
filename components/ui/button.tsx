@@ -85,6 +85,46 @@ const styles: Record<TemplateId, Record<ButtonVariant, Record<ButtonTone, string
 
 /** Template versions with their own button personality, keyed "<template>:<version>". */
 const versionStyles: Record<string, Record<ButtonVariant, Record<ButtonTone, string>>> = {
+  "editorial:gazette": {
+    primary: {
+      light: "h-11 border-2 border-fg bg-fg px-6 text-[0.78rem] font-semibold tracking-[0.12em] text-bg uppercase hover:border-primary hover:bg-primary hover:text-primary-fg",
+      dark: "h-11 border-2 border-ink-fg bg-ink-fg px-6 text-[0.78rem] font-semibold tracking-[0.12em] text-ink uppercase hover:opacity-90",
+    },
+    secondary: {
+      light: "h-11 border-2 border-fg px-6 text-[0.78rem] font-semibold tracking-[0.12em] text-fg uppercase hover:bg-fg hover:text-bg",
+      dark: "h-11 border-2 border-ink-fg px-6 text-[0.78rem] font-semibold tracking-[0.12em] text-ink-fg uppercase hover:bg-ink-fg hover:text-ink",
+    },
+  },
+  "editorial:folio": {
+    primary: {
+      light: "h-12 bg-fg px-8 text-[0.72rem] font-medium tracking-[0.3em] text-bg uppercase hover:bg-primary hover:text-primary-fg",
+      dark: "h-12 bg-ink-fg px-8 text-[0.72rem] font-medium tracking-[0.3em] text-ink uppercase hover:bg-primary hover:text-primary-fg",
+    },
+    secondary: {
+      light: "h-12 px-0 text-[0.72rem] font-medium tracking-[0.3em] text-fg uppercase underline decoration-1 underline-offset-8 hover:text-primary",
+      dark: "h-12 px-0 text-[0.72rem] font-medium tracking-[0.3em] text-ink-fg uppercase underline decoration-1 underline-offset-8 hover:opacity-80",
+    },
+  },
+  "modern:bento": {
+    primary: {
+      light: "h-12 rounded-full bg-fg px-6 text-[0.95rem] font-medium text-bg hover:bg-primary hover:text-primary-fg",
+      dark: "h-12 rounded-full bg-ink-fg px-6 text-[0.95rem] font-medium text-ink hover:opacity-90",
+    },
+    secondary: {
+      light: "h-12 rounded-full bg-surface px-6 text-[0.95rem] font-medium text-fg ring-1 ring-line hover:ring-fg/30",
+      dark: "h-12 rounded-full px-6 text-[0.95rem] font-medium text-ink-fg ring-1 ring-ink-fg/25 hover:ring-ink-fg/60",
+    },
+  },
+  "modern:studio": {
+    primary: {
+      light: "h-12 rounded-full bg-primary px-7 text-[0.95rem] font-semibold text-primary-fg shadow-[0_0_36px_-8px_var(--brand-primary)] hover:brightness-110",
+      dark: "h-12 rounded-full bg-primary px-7 text-[0.95rem] font-semibold text-primary-fg shadow-[0_0_36px_-8px_var(--brand-primary)] hover:brightness-110",
+    },
+    secondary: {
+      light: "h-12 rounded-full border border-fg/15 bg-fg/5 px-7 text-[0.95rem] font-medium text-fg hover:bg-fg/10",
+      dark: "h-12 rounded-full border border-ink-fg/15 bg-ink-fg/5 px-7 text-[0.95rem] font-medium text-ink-fg hover:bg-ink-fg/10",
+    },
+  },
   "luxury:noir": {
     primary: {
       light: "h-11 rounded-btn border border-fg px-5 text-sm font-medium text-fg hover:bg-fg hover:text-bg",

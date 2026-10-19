@@ -73,7 +73,10 @@ export function mix(a: string, b: string, amount: number): string {
  * dark sections change so the templates feel genuinely different.
  */
 export function templateColors(colors: ThemeColors, template: TemplateDefinition["id"], version = "classic"): ThemeColors {
-  if (template === "luxury" && version !== "classic") return luxuryVersionColors(colors, version);
+  if (version !== "classic") {
+    const palette = versionPalettes[`${template}:${version}`];
+    if (palette) return palette(colors);
+  }
   switch (template) {
     case "modern":
       return {
@@ -135,7 +138,61 @@ export function templateColors(colors: ThemeColors, template: TemplateDefinition
   }
 }
 
-/** Surface palettes of the Luxury versions (see config/templates.ts). */
+/**
+ * Surface palettes of template versions (see config/templates.ts), keyed
+ * "<template>:<version>". Versions without an entry use the template's palette.
+ */
+const versionPalettes: Record<string, (colors: ThemeColors) => ThemeColors> = {
+  "luxury:noir": (colors) => luxuryVersionColors(colors, "noir"),
+  "luxury:heritage": (colors) => luxuryVersionColors(colors, "heritage"),
+  "luxury:atelier": (colors) => luxuryVersionColors(colors, "atelier"),
+  // Newsprint: warm paper, true-black ink and printed rules.
+  "editorial:gazette": (colors) => ({
+    ...colors,
+    background: "#f4f0e6",
+    surface: "#ebe5d6",
+    foreground: "#121110",
+    muted: "#4f4b43",
+    border: "#cec6b2",
+    ink: "#121110",
+  }),
+  // Gallery white and black; the brand colour is used as a spot colour.
+  "editorial:folio": (colors) => ({
+    ...colors,
+    background: "#ffffff",
+    surface: "#f3f1ed",
+    foreground: "#0a0a0a",
+    muted: "#5e5e5c",
+    border: "#e4e2dd",
+    ink: "#0a0a0a",
+  }),
+  // A grey canvas so white tiles ("surface") stand out.
+  "modern:bento": (colors) => ({
+    ...colors,
+    background: "#efefec",
+    surface: "#ffffff",
+    foreground: "#141414",
+    muted: "#5c5c58",
+    border: "#e0e0db",
+    ink: mix(colors.primary, "#05070a", 0.82),
+  }),
+  // Near-black tinted with the brand colour.
+  "modern:studio": (colors) => {
+    const base = mix(colors.primary, "#05060a", 0.9);
+    const text = "#f3f4f6";
+    return {
+      ...colors,
+      background: base,
+      surface: mix(base, "#ffffff", 0.05),
+      foreground: text,
+      muted: "#a3a6ae",
+      border: mix(text, base, 0.86),
+      ink: mix(base, "#000000", 0.45),
+    };
+  },
+};
+
+/** Surface palettes of the Luxury versions. */
 function luxuryVersionColors(colors: ThemeColors, version: string): ThemeColors {
   switch (version) {
     // Pure black and monochrome: the accent becomes a soft silver.

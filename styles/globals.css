@@ -371,6 +371,18 @@ html:has(dialog[open]) {
 [data-version="heritage"] .italic {
   font-style: normal;
 }
+/* Studio: brand-coloured text is lifted so it stays readable on the dark background. */
+[data-version="studio"] .text-primary {
+  color: color-mix(in srgb, var(--brand-primary) 55%, white);
+}
+
+/* Studio: emphasis glows in a brand gradient. */
+[data-version="studio"] :is(h1, h2) em {
+  background: linear-gradient(100deg, var(--brand-primary), var(--brand-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 [data-version="heritage"] :is(h1, h2, h3) em {
   font-style: normal;
   color: var(--brand-accent);

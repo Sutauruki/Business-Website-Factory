@@ -68,6 +68,32 @@ export const templates: Record<TemplateId, TemplateDefinition> = {
       "location",
       "newsletter",
     ],
+    versions: [
+      {
+        id: "classic",
+        name: "Classic",
+        description: "The original Modern look: split hero with a floating info card, soft rounded cards and a dark footer.",
+        bestFor: ["Restaurants", "Salons", "Cleaning services"],
+      },
+      {
+        id: "bento",
+        name: "Bento",
+        description:
+          "A soft grey canvas with white rounded tiles. A floating pill menu, a bento-grid hero that packs the headline, photo, hours and highlights into one view, and bento-style feature tiles. Feels like a polished app.",
+        bestFor: ["Schools", "Clinics", "Logistics", "Consultancies", "Tech services"],
+        fonts: { display: "geist", body: "geist" },
+        radius: "large",
+      },
+      {
+        id: "studio",
+        name: "Studio",
+        description:
+          "Dark and glowing. A deep background tinted by the brand colour, a centred launch-style hero with gradient emphasis, a glowing photo frame and pill buttons. Feels like a product launch.",
+        bestFor: ["Event planners", "Gadgets & tech", "Gyms", "Creative studios", "Nightlife"],
+        fonts: { display: "spaceGrotesk", body: "inter" },
+        radius: "large",
+      },
+    ],
   },
   editorial: {
     id: "editorial",
@@ -94,6 +120,32 @@ export const templates: Record<TemplateId, TemplateDefinition> = {
       "contact",
       "newsletter",
       "cta",
+    ],
+    versions: [
+      {
+        id: "classic",
+        name: "Classic",
+        description: "The original Editorial look: a masthead, serif headlines, numbered sections, hairline rules and pull quotes.",
+        bestFor: ["Fashion brands", "Restaurants", "Schools"],
+      },
+      {
+        id: "gazette",
+        name: "Gazette",
+        description:
+          "A broadsheet front page on newsprint. A dated masthead with double rules, a front-page hero with a drop-cap lead and an 'in this issue' column, column-ruled services and kicker headings.",
+        bestFor: ["Schools", "Churches", "Restaurants", "Community groups", "Law & consulting"],
+        fonts: { display: "playfair", body: "instrumentSans" },
+        radius: "none",
+      },
+      {
+        id: "folio",
+        name: "Folio",
+        description:
+          "A fashion-magazine cover. A giant Bodoni masthead over a full-bleed photo with cover lines, numbered features and a lookbook product grid. Pure black and white with the brand colour as a spot colour.",
+        bestFor: ["Fashion", "Beauty & salons", "Photographers", "Events", "Boutiques"],
+        fonts: { display: "bodoni", body: "instrumentSans" },
+        radius: "none",
+      },
     ],
   },
   minimal: {
